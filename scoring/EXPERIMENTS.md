@@ -13,3 +13,10 @@ because they do not reproduce the paper's exact baseline row.
 The committed `scoring/scores.json` is the mean over two completed full seeds.
 The individual run outputs are retained as `scoring/scores_seed0.json` and
 `scoring/scores_seed1.json`.
+
+## cifar10_resnet18_instance_50pct
+
+This experiment increases the requested deletion volume to a stratified 50% of
+the CIFAR-10 training set. It checks whether the unlearning system still
+approximates the retain-only gold model when the retain pool is much smaller
+and the forget set is no longer a small perturbation.

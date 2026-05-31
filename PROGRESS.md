@@ -70,10 +70,10 @@ paper-comparable gold and LoTUS rows:
 
 ## Remaining
 
-Reproducing additional paper axes would require running the same protocol on
-the paper's other model/dataset settings. The environment is usable for that,
-but the current validated package stops at the CIFAR-10 ResNet18 setting with
-two full seeds.
+An additional CIFAR-10 ResNet18 50% forget-set setting has been added to the
+reference/evaluation contract and queued for execution. If it succeeds and
+LoTUS remains close to the retain-only gold model, the package will support
+`core_claim_plus`.
 
 ## Issues
 

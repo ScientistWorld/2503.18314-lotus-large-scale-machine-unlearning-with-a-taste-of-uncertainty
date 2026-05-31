@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "LoTUS CIFAR-10 ResNet18 reproduction reached core_claim. The environment validates with python validate.py --compare and scoring/scores.json contains the two-seed mean result."
+notes: "Run a CIFAR-10 ResNet18 50% forget-set LoTUS experiment to extend the reproduction beyond the existing 10% setting."

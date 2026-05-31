@@ -88,7 +88,7 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
     return {
         name: {key: metrics[key] for key in score_keys}
         for name, metrics in results.items()
-    }
+    }, float(metadata["forget_fraction"])
 
 
 def compute_method_metrics(model, gold, original_val_probs, original_val_labels, loaders, device):
@@ -114,10 +114,11 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
-    results = evaluate_run(args.run_dir, args.data_root, args.batch_size)
+    results, forget_fraction = evaluate_run(args.run_dir, args.data_root, args.batch_size)
+    forget_pct = int(round(forget_fraction * 100))
     scores = {
         "experiments": {
-            "cifar10_resnet18_instance_10pct": {
+            f"cifar10_resnet18_instance_{forget_pct}pct": {
                 "results": results,
             }
         }

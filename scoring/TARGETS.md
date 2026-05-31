@@ -7,6 +7,13 @@ instances while approximating a retain-only gold model.
 - **Metric:** `avg_gap` (lower is better)
 - **How to run:** `bash scripts/evaluate.sh --run-dir checkpoints/cifar10_resnet18_seed0`
 
+## Extension: cifar10_resnet18_instance_50pct
+
+Tests the same unlearning goal after scaling the forget set to 50% of the
+CIFAR-10 training data, matching the paper's higher-forgetting setting.
+- **Metric:** `avg_gap` (lower is better)
+- **How to run:** `bash scripts/evaluate.sh --run-dir checkpoints/cifar10_resnet18_50pct_seed0`
+
 ## Constraint: distributional_unlearning
 
 Checks whether predictions on forgotten samples match the gold model at the
