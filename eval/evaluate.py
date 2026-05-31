@@ -84,7 +84,7 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
             metrics["retain_subset_fraction"] = 1.0
             metrics["unlearn_epochs"] = 0
 
-    score_keys = ["avg_gap", "jsd_forget", "retain_subset_fraction", "unlearn_epochs"]
+    score_keys = ["avg_gap", "jsd_forget", "rf_jsd", "retain_subset_fraction", "unlearn_epochs"]
     return {
         name: {key: metrics[key] for key in score_keys}
         for name, metrics in results.items()

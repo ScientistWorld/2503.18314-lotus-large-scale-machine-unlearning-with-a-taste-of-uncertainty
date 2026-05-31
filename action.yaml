@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Audited packaging paths; CIFAR-10 public fetch in scripts/download.sh matches method/eval data paths and URL resolves."
+notes: "Regenerate public scores from existing full checkpoints with RF-JSD included, then run validate.py --compare."

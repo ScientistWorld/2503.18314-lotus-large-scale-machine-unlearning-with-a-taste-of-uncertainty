@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-31 18:30] - core_claim_plus
+- Patched the standalone evaluator to emit `rf_jsd`, matching the declared
+  reference metrics and scoring targets.
+- Prepared a CPU evaluation job to regenerate the public `scores.json` from
+  existing completed full checkpoints and validate the score file.
+
 ### [2026-05-31 18:10] - core_claim_plus
 - Re-evaluation job `4a71accf-976` completed successfully with corrected paper-code-compatible JSD and MIA metrics.
 - Corrected scores reproduce the CIFAR-10 ResNet18 10% forget setting and the 50% forget extension at paper-comparable scale.

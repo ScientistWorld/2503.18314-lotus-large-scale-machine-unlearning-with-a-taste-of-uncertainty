@@ -21,6 +21,13 @@ distribution level, not just by top-1 accuracy.
 - **Metric:** `jsd_forget` (lower is better)
 - **How to run:** same evaluator as above.
 
+## Constraint: retrain_free_distributional_unlearning
+
+Checks whether forgotten-sample predictions resemble unseen-sample predictions
+using the paper's gold-free class-wise divergence metric.
+- **Metric:** `rf_jsd` (lower is better)
+- **How to run:** same evaluator as above.
+
 ## Constraint: limited_retain_access
 
 Checks that the submitted method does not improve by using the full retain set

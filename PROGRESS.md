@@ -19,6 +19,10 @@ unlearning batches use the same train-time augmentation family as the
 original/gold training loaders, while metrics still evaluate on deterministic
 non-augmented splits.
 
+The standalone evaluator has also been aligned with the train/test evaluators
+so the public `scoring/scores.json` includes RF-JSD, the paper's retrain-free
+distributional constraint metric.
+
 ## Results
 
 Smoke job `c3ee6b20-77f` completed successfully. It trained original, gold,
