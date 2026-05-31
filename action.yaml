@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Validated core_claim_plus: LoTUS runs on full CIFAR-10 ResNet18 10% and 50% instance-unlearning settings; scores.json avg_gap is 0.0308/0.0657 with 0.3 retain access; split scores pass validate.py --compare."
+notes: "Re-run split scoring after excluding finetune diagnostic checkpoints from the official train/test score contract."

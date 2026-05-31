@@ -19,6 +19,7 @@ from eval.models import ResNet18
 
 
 SLICE = "test"
+EXCLUDED_DIAGNOSTIC_ARTIFACTS = {"finetune"}
 SCORE_KEYS = (
     "avg_gap",
     "jsd_forget",
@@ -93,7 +94,7 @@ def discover_run_dirs(checkpoints_root: Path) -> list[Path]:
 def method_artifacts(run_dir: Path) -> dict[str, Path]:
     artifacts = {}
     for path in sorted(run_dir.glob("*.pt")):
-        if path.name == "original.pt":
+        if path.name == "original.pt" or path.stem in EXCLUDED_DIAGNOSTIC_ARTIFACTS:
             continue
         method_name = "gold_standard" if path.stem == "gold" else path.stem
         artifacts[method_name] = path
