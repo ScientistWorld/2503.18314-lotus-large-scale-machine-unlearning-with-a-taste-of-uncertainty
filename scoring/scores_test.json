@@ -37,7 +37,7 @@
         },
         "gold_standard": {
           "avg_gap": 0.0,
-          "jsd_forget": -3.8440938596889275e-15,
+          "jsd_forget": 0.0,
           "retain_subset_fraction": 1.0,
           "rf_jsd": 0.0011813095770776272,
           "unlearn_epochs": 0.0
