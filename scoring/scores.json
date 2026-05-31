@@ -4,13 +4,13 @@
       "results": {
         "gold_standard": {
           "avg_gap": 0.0,
-          "jsd_forget": 8.646752151092452e-12,
+          "jsd_forget": 2.2913935289123333e-17,
           "retain_subset_fraction": 1.0,
           "unlearn_epochs": 0.0
         },
         "lotus": {
-          "avg_gap": 0.018141664564609528,
-          "jsd_forget": 0.03572368994355202,
+          "avg_gap": 0.030761100351810455,
+          "jsd_forget": 1.2100867024855688e-05,
           "retain_subset_fraction": 0.3,
           "unlearn_epochs": 10.0
         }
@@ -20,13 +20,13 @@
       "results": {
         "gold_standard": {
           "avg_gap": 0.0,
-          "jsd_forget": -3.058499417271654e-12,
+          "jsd_forget": 5.928080360037731e-15,
           "retain_subset_fraction": 1.0,
           "unlearn_epochs": 0.0
         },
         "lotus": {
-          "avg_gap": 0.05473834276199341,
-          "jsd_forget": 0.06523708254098892,
+          "avg_gap": 0.06574000418186188,
+          "jsd_forget": 4.876836555922637e-06,
           "retain_subset_fraction": 0.3,
           "unlearn_epochs": 10.0
         }
