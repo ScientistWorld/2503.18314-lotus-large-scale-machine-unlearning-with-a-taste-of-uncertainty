@@ -1,26 +1,193 @@
+# Overview
+
+- **Paper ID:** 2503.18314
+- **Title:** LoTUS: Large-Scale Machine Unlearning with a Taste of Uncertainty
+- **Domain:** Computer Vision / Machine Unlearning
+- **TL;DR:** LoTUS removes instance-level training influence by dynamically
+  smoothing teacher outputs for forgotten samples while preserving retained
+  behavior through distillation.
+
+## Short Summary
+
+The paper studies post-hoc machine unlearning for image classifiers. It proposes
+an output-space method that increases prediction uncertainty on forget samples
+up to a bound estimated from unseen data, rather than blindly damaging the
+model. The paper evaluates CIFAR-10/100, TinyImageNet, MUFAC, and ImageNet1k,
+and introduces RF-JSD for settings where a retrained gold model is unavailable.
+
+## Key Results
+
+- On CIFAR-10 with ResNet18 and a 10% forget set, LoTUS reports lower Average
+  Gap than finetuning and other baselines.
+- LoTUS uses only 30% of the retain pool during unlearning in the main
+  instance-wise setting.
+- RF-JSD is reported to correlate strongly with gold-standard JSD while avoiding
+  full retraining.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a trained image classifier remove the influence of designated training
+instances without retraining the full model from scratch, while preserving
+performance on retained training data and held-out test data?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Practical deletion requests and privacy requirements often arrive after a model
+has already been trained. Full retraining can be too expensive or impossible
+when the original data is no longer fully accessible, so a useful solution must
+approximate the behavior of a model that had never seen the deleted samples.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should reduce evidence that the forgotten samples were part
+of training, match the gold-standard retain-only model on distributional
+metrics where that model is available, preserve retain/test accuracy, and use
+substantially less data and compute than full retraining.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+LoTUS performs machine unlearning directly in output space. It treats excessive
+confidence on training samples as a sign of sample-specific memorization and
+calibrates uncertainty so forgotten samples resemble unseen data while retained
+samples remain close to the original model.
+
+## Approach
+
+The method uses a frozen teacher and trainable student, both initialized from
+the original classifier. At each unlearning epoch it computes
+`tau = exp(alpha * (Acc(student, forget) - Acc(original, unseen)))`. Forget
+samples receive Gumbel-softmax teacher targets with this dynamic temperature.
+Retain samples receive near-hard Gumbel-softmax teacher targets. The student is
+trained with soft-label cross entropy against these mixed targets.
+
+The reproduction implements the ResNet18 CIFAR-10 instance-wise setting with
+AdamW unlearning, weight decay `5e-4`, `alpha=2`, a 10% forget split, and 30%
+of the retain pool used during LoTUS unlearning.
+
+## Main Claims
+
+The primary claim is that output-space uncertainty calibration can approximate
+gold-standard unlearning while preserving retained utility and using much less
+data than full retraining. Secondary claims are that RF-JSD provides a useful
+gold-free evaluation signal and that the method is efficient on larger models
+and datasets.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The main gold-standard metric is Average Gap: the mean absolute difference
+between an unlearned model and a retain-only gold model for membership-inference
+accuracy, forget accuracy, retain accuracy, and test accuracy. Lower is better.
+
+Jensen-Shannon Divergence on forget-sample output distributions compares the
+unlearned model to the gold model. Lower is better and penalizes confident
+wrong predictions that accuracy alone can miss.
+
+Retrain-Free JSD compares class-wise mean output distributions from the
+unlearned model on forget samples and the original model on unseen samples. It
+does not require a gold model; lower is better.
+
+Retain/test accuracy and membership-inference accuracy are reported as component
+metrics. The retained-data constraint is critical: a method that only damages
+the classifier should not score well.
+
+## Baselines and Targets
+
+The packaged benchmark targets the paper's CIFAR-10 ResNet18 10% instance-wise
+unlearning result from Table 2. The reference comparison includes the retain-only
+gold model, finetuning, and the proposed method.
+
+## Evaluation Protocol
+
+Use deterministic per-class splits: 10% of CIFAR-10 training samples are the
+forget set, the remaining samples form the retain pool, and the official test
+split is split equally into unseen validation and test sets. Evaluation reads
+saved model checkpoints from `checkpoints/` and writes `scoring/scores.json`.
+The evaluator is method-agnostic and does not import from `method/`.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 21m | **GPU**: 0.2h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 17:00] - none
+- Read the LoTUS paper and identified the official code link.
+- Implemented the CIFAR-10 ResNet18 LoTUS reproduction scaffold.
+- Prepared a smoke-test job; no compute result has completed yet.
+
+### [2026-05-31 17:10] - none
+- Audited the existing workspace after continuation.
+- Confirmed the method implements LoTUS dynamic-temperature Gumbel-softmax distillation rather than a surrogate.
+- Confirmed `eval/` is independent from `method/` and `python validate.py` passes.
+- No checkpoint or log artifacts are present yet, so no milestone above `none` can be claimed before a compute job completes.
+
+### [2026-05-31 17:16] - method_runs
+- Smoke job `c3ee6b20-77f` completed with exit code 0.
+- The job trained original, gold, LoTUS, and finetuning checkpoints on a reduced CIFAR-10 subset and wrote `scoring/scores.json`.
+- The smoke model stayed at chance accuracy, as expected for one epoch on 800 training samples, so it validates execution only and does not support `core_claim`.
+- Prepared the next job as a full CIFAR-10 seed-0 run with 20 original epochs, 20 gold epochs, and 10 LoTUS unlearning epochs.
+
+### [2026-05-31 17:28] - core_claim
+- Full CIFAR-10 seed-0 job `a08e6f10-916` completed with exit code 0.
+- LoTUS reached Average Gap `0.0203` versus finetuning `0.0353`, while using the paper's `0.30` retain subset fraction and 10 unlearning epochs.
+- LoTUS also improved forget-set JSD over finetuning (`0.0398` versus `0.0454`), but both absolute JSD values are much larger than Table 2; this residual scale mismatch is documented in `PROGRESS.md`.
+- Prepared a second full seed run to test whether the core effect holds beyond a single split/initialization.
+
+### [2026-05-31 17:43] - core_claim_plus
+- Full CIFAR-10 seed-1 job `8c00b6cb-dad` completed with exit code 0.
+- LoTUS again reached lower Average Gap than finetuning (`0.0160` versus `0.0208`) while using `0.30` of retain data.
+- The final `scoring/scores.json` reports the mean over the two full seeds, with per-seed artifacts stored as `scoring/scores_seed0.json` and `scoring/scores_seed1.json`.
+- The reproduction covers one paper setting across two independent seeds; broader architecture/dataset tables remain unreproduced.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

@@ -34,3 +34,4 @@
 - The reproduction covers one paper setting across two independent seeds; broader architecture/dataset tables remain unreproduced.
 
 ## Stop Justification
+- Completed at milestone `core_claim_plus`.
