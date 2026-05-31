@@ -15,11 +15,9 @@ cd /home/user
 
 bash scripts/method.sh \
   --data-root data/downloads/cifar-10 \
-  --out-dir checkpoints/cifar10_resnet18_seed0_smoke \
+  --out-dir checkpoints/cifar10_resnet18_seed0_full \
   --seed 0 \
-  --batch-size 128 \
-  --original-epochs 1 \
-  --gold-epochs 1 \
-  --unlearn-epochs 1 \
-  --max-train-per-class 80 \
-  --max-eval-per-class 20
+  --batch-size 256 \
+  --original-epochs 20 \
+  --gold-epochs 20 \
+  --unlearn-epochs 10

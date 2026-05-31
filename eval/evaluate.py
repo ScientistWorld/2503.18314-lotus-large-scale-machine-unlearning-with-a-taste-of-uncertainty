@@ -54,7 +54,7 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     original = load_model(run_dir / "original.pt", device)
     gold = load_model(run_dir / "gold.pt", device)
-    methods = {"gold_standard": gold, "original": original}
+    methods = {"gold_standard": gold}
     for name in ["finetune", "lotus"]:
         if (run_dir / f"{name}.pt").exists():
             methods[name] = load_model(run_dir / f"{name}.pt", device)
@@ -78,20 +78,21 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
             abs(metrics[key] - gap_reference[key])
             for key in ["mia_accuracy", "forget_accuracy", "retain_accuracy", "test_accuracy"]
         ) / 4.0
-        metrics["retain_subset_fraction"] = float(metadata["retain_subset_fraction"])
-        metrics["unlearn_epochs"] = int(cfg["unlearn_epochs"])
+        if name == "lotus":
+            metrics["retain_subset_fraction"] = float(metadata["retain_subset_fraction"])
+            metrics["unlearn_epochs"] = int(cfg["unlearn_epochs"])
+        elif name == "finetune":
+            metrics["retain_subset_fraction"] = 1.0
+            metrics["unlearn_epochs"] = int(cfg["unlearn_epochs"])
+        else:
+            metrics["retain_subset_fraction"] = 1.0
+            metrics["unlearn_epochs"] = 0
 
-    timings = metadata.get("timing", {})
-    for name, seconds_key in [
-        ("lotus", "lotus_seconds"),
-        ("finetune", "finetune_seconds"),
-        ("gold_standard", "gold_seconds"),
-        ("original", "original_seconds"),
-    ]:
-        if name in results and seconds_key in timings:
-            results[name]["unlearning_time_minutes"] = timings[seconds_key] / 60.0
-
-    return results
+    score_keys = ["avg_gap", "jsd_forget", "retain_subset_fraction", "unlearn_epochs"]
+    return {
+        name: {key: metrics[key] for key in score_keys}
+        for name, metrics in results.items()
+    }
 
 
 def compute_method_metrics(model, gold, original_val_probs, original_val_labels, loaders, device):

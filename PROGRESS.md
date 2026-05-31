@@ -22,14 +22,21 @@ non-augmented splits.
 
 ## Results
 
-No compute job has completed yet. The next submitted job is a small smoke test
-with reduced samples and one epoch per stage, intended to establish
-`method_runs`.
+Smoke job `c3ee6b20-77f` completed successfully. It trained original, gold,
+LoTUS, and finetuning checkpoints on 800 CIFAR-10 training samples and wrote
+`scoring/scores.json`. The run stayed near chance accuracy (`0.10` forget,
+retain, and test accuracy for gold/original), so it only establishes
+`method_runs`, not the core claim.
+
+After the smoke run, the evaluator was tightened so `scoring/scores.json`
+contains only metrics declared in `scoring/reference.json` and does not score
+wall-clock timings or the original pre-unlearning model. `python validate.py
+--compare` passes on the smoke scores.
 
 ## Remaining
 
-Run the smoke test, fix any container or runtime issues, then submit a full
-CIFAR-10 ResNet18 run with the paper's 10 unlearning epochs. After that,
+Run the full CIFAR-10 ResNet18 seed-0 experiment with 20 original epochs,
+20 gold epochs, and the paper's 10 LoTUS unlearning epochs. After that,
 compare LoTUS against finetuning and decide whether more seeds are needed for
 `core_claim`.
 
