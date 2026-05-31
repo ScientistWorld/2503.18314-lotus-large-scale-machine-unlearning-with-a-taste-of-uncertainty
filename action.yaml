@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Re-run split scoring after excluding finetune diagnostic checkpoints from the official train/test score contract."
+notes: "Validated core_claim_plus after removing non-contract finetune diagnostics from split score artifacts; scores.json and split gold/LoTUS scores pass python validate.py."
