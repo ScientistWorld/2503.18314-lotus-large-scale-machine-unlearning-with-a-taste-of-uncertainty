@@ -4,5 +4,14 @@
 
 ## Progress Log
 
+### [2026-05-31 17:41] - method_runs
+- Implemented the LoTUS unlearning procedure for CIFAR-10 ResNet18 instance-wise unlearning.
+- Verified the method executes end-to-end through a scheduled smoke job that trained original, gold, LoTUS, and local finetuning checkpoints.
+
+### [2026-05-31 17:41] - core_claim
+- Ran two full CIFAR-10 ResNet18 10% forget-set seeds with the paper's dynamic-temperature Gumbel-softmax distillation procedure.
+- The two-seed mean LoTUS Average Gap is 0.0181 versus the gold retrain target of 0.0, improving over the local finetuning sanity baseline while using only 30% of the retain set during unlearning.
+- `python validate.py --compare` passes, including import-separation checks for `eval/` and `method/`.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
