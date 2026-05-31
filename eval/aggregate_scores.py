@@ -2,7 +2,7 @@
 
 The evaluator writes one `scores.json` per run. This helper keeps the public
 score contract unchanged while allowing the final reproduction artifact to
-report the mean over multiple completed seeds.
+report the mean over repeated seeds and the union of distinct experiments.
 """
 
 from __future__ import annotations
@@ -22,23 +22,29 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     loaded = [json.loads(path.read_text()) for path in args.score_files]
-    experiments: dict[str, dict] = {}
+    buckets: dict[str, dict[str, dict[str, list[float]]]] = {}
 
-    for exp_name in loaded[0]["experiments"]:
-        methods = loaded[0]["experiments"][exp_name]["results"]
-        experiments[exp_name] = {"results": {}}
-        for method_name in methods:
-            metrics = methods[method_name]
-            experiments[exp_name]["results"][method_name] = {}
-            for metric_name in metrics:
-                values = [
-                    run["experiments"][exp_name]["results"][method_name][metric_name]
-                    for run in loaded
-                ]
-                experiments[exp_name]["results"][method_name][metric_name] = sum(values) / len(values)
+    for run in loaded:
+        for exp_name, experiment in run["experiments"].items():
+            exp_bucket = buckets.setdefault(exp_name, {})
+            for method_name, metrics in experiment["results"].items():
+                method_bucket = exp_bucket.setdefault(method_name, {})
+                for metric_name, value in metrics.items():
+                    method_bucket.setdefault(metric_name, []).append(float(value))
+
+    experiments = {"experiments": {}}
+    for exp_name in sorted(buckets):
+        experiments["experiments"][exp_name] = {"results": {}}
+        for method_name in sorted(buckets[exp_name]):
+            experiments["experiments"][exp_name]["results"][method_name] = {}
+            for metric_name in sorted(buckets[exp_name][method_name]):
+                values = buckets[exp_name][method_name][metric_name]
+                experiments["experiments"][exp_name]["results"][method_name][metric_name] = (
+                    sum(values) / len(values)
+                )
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps({"experiments": experiments}, indent=2) + "\n")
+    args.out.write_text(json.dumps(experiments, indent=2) + "\n")
 
 
 if __name__ == "__main__":

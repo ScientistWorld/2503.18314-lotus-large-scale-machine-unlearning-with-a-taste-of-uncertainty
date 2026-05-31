@@ -68,12 +68,23 @@ paper-comparable gold and LoTUS rows:
 | gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
 | LoTUS | 0.0181 | 0.0357 | 0.30 | 10 |
 
+The added CIFAR-10 ResNet18 50% forget-set run completed successfully:
+
+| method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
+| --- | ---: | ---: | ---: | ---: |
+| gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
+| LoTUS | 0.0547 | 0.0652 | 0.30 | 10 |
+
+This extends the reproduction beyond the minimum setting and supports
+`core_claim_plus`: LoTUS remains close to the gold retrained model when the
+forget set is scaled to 50% of CIFAR-10, matching the paper's additional
+forget-volume axis.
+
 ## Remaining
 
-An additional CIFAR-10 ResNet18 50% forget-set setting has been added to the
-reference/evaluation contract and queued for execution. If it succeeds and
-LoTUS remains close to the retain-only gold model, the package will support
-`core_claim_plus`.
+Reproducing secondary claims would require additional axes not yet implemented,
+such as CIFAR-100/TinyImageNet, ViT backbones, synthetic CIFAKE unseen data, or
+the RF-JSD correlation study across all baselines.
 
 ## Issues
 

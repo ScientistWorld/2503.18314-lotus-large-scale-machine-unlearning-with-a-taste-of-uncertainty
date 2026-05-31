@@ -26,3 +26,22 @@ bash scripts/method.sh \
   --original-epochs 20 \
   --gold-epochs 20 \
   --unlearn-epochs 10
+
+cp scoring/scores.json scoring/scores_reproduce_10pct_seed0.json
+
+bash scripts/method.sh \
+  --data-root data/downloads/cifar-10 \
+  --out-dir checkpoints/cifar10_resnet18_50pct_seed0 \
+  --seed 0 \
+  --batch-size 256 \
+  --original-epochs 20 \
+  --gold-epochs 20 \
+  --unlearn-epochs 10 \
+  --forget-fraction 0.5
+
+cp scoring/scores.json scoring/scores_reproduce_50pct_seed0.json
+
+python -m eval.aggregate_scores \
+  scoring/scores_reproduce_10pct_seed0.json \
+  scoring/scores_reproduce_50pct_seed0.json \
+  --out scoring/scores.json
