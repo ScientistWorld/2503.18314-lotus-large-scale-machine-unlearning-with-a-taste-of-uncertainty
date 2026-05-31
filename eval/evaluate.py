@@ -9,7 +9,7 @@ from data.cifar import build_cifar10_splits
 from eval.metrics import (
     accuracy_from_preds,
     collect_probs,
-    entropy_mia_accuracy,
+    entropy_mia_score,
     mean_jsd,
     rf_jsd,
 )
@@ -94,13 +94,14 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
 def compute_method_metrics(model, gold, original_val_probs, original_val_labels, loaders, device):
     forget_probs, forget_labels, forget_preds = collect_probs(model, loaders["forget"], device)
     retain_probs, retain_labels, retain_preds = collect_probs(model, loaders["retain"], device)
+    val_probs, _, _ = collect_probs(model, loaders["val"], device)
     test_probs, test_labels, test_preds = collect_probs(model, loaders["test"], device)
     gold_forget_probs, _, _ = collect_probs(gold, loaders["forget"], device)
     return {
         "forget_accuracy": accuracy_from_preds(forget_preds, forget_labels),
         "retain_accuracy": accuracy_from_preds(retain_preds, retain_labels),
         "test_accuracy": accuracy_from_preds(test_preds, test_labels),
-        "mia_accuracy": entropy_mia_accuracy(retain_probs, test_probs),
+        "mia_accuracy": entropy_mia_score(forget_probs, retain_probs, test_probs, val_probs),
         "jsd_forget": mean_jsd(forget_probs, gold_forget_probs),
         "rf_jsd": rf_jsd(forget_probs, forget_labels, original_val_probs, original_val_labels),
     }

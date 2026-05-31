@@ -13,12 +13,28 @@ set -e
 
 cd /home/user
 
-bash scripts/method.sh \
+bash scripts/evaluate.sh \
+  --run-dir checkpoints/cifar10_resnet18_seed0_full \
   --data-root data/downloads/cifar-10 \
-  --out-dir checkpoints/cifar10_resnet18_50pct_seed0 \
-  --seed 0 \
-  --batch-size 256 \
-  --original-epochs 20 \
-  --gold-epochs 20 \
-  --unlearn-epochs 10 \
-  --forget-fraction 0.5
+  --batch-size 512 \
+  --out scoring/scores_audit_10pct_seed0.json
+
+bash scripts/evaluate.sh \
+  --run-dir checkpoints/cifar10_resnet18_seed1_full \
+  --data-root data/downloads/cifar-10 \
+  --batch-size 512 \
+  --out scoring/scores_audit_10pct_seed1.json
+
+bash scripts/evaluate.sh \
+  --run-dir checkpoints/cifar10_resnet18_50pct_seed0 \
+  --data-root data/downloads/cifar-10 \
+  --batch-size 512 \
+  --out scoring/scores_audit_50pct_seed0.json
+
+python -m eval.aggregate_scores \
+  scoring/scores_audit_10pct_seed0.json \
+  scoring/scores_audit_10pct_seed1.json \
+  scoring/scores_audit_50pct_seed0.json \
+  --out scoring/scores.json
+
+python validate.py --compare

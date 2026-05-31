@@ -88,20 +88,19 @@ the RF-JSD correlation study across all baselines.
 
 ## Issues
 
+Continuation audit on 2026-05-31 found that the previous `jsd_forget` values
+were not comparable to the paper tables. The paper's released code normalizes
+the whole prediction matrix before computing JSD, while the workspace evaluator
+used samplewise JSD and averaged over examples. The audit also found that the
+MIA component of Avg Gap was computed as retain-vs-test threshold attack
+accuracy rather than the paper-code forget membership score. Both evaluator
+issues have been patched, and the next submitted job re-evaluates the existing
+checkpoints to regenerate `scoring/scores.json`.
+
 The login node lacks the Python ML stack, so validation requiring PyTorch must
 run in the scheduled container. CIFAR-10 is available in `shared/datasets` and
 symlinked into `data/downloads` for this machine; `scripts/download.sh` contains
 the verified portable fetch for fresh clones.
-
-The two-seed Average Gap result is numerically plausible and favorable compared
-with the paper's LoTUS Table 2 value (`0.035`). The raw forget-set JSD is not:
-the evaluator implements the paper's samplewise JSD definition, but the
-reproduced two-seed mean LoTUS JSD (`0.0357`) and local finetuning JSD
-(`0.0389`) are far above the paper's raw Table 2 values (`0.000032` and
-`0.000103`). The ordering still matches the paper, but the absolute scale
-remains an open residual mismatch, likely tied to independently trained
-original/gold checkpoints and reduced training schedule rather than a shortcut
-in the method.
 
 The packaged finetuning checkpoint is intentionally scored as
 `finetune_local`, not `finetune`, because its Average Gap is much lower than
