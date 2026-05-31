@@ -23,13 +23,13 @@
 
 ### [2026-05-31 17:28] - core_claim
 - Full CIFAR-10 seed-0 job `a08e6f10-916` completed with exit code 0.
-- LoTUS reached Average Gap `0.0203` versus finetuning `0.0353`, while using the paper's `0.30` retain subset fraction and 10 unlearning epochs.
-- LoTUS also improved forget-set JSD over finetuning (`0.0398` versus `0.0454`), but both absolute JSD values are much larger than Table 2; this residual scale mismatch is documented in `PROGRESS.md`.
+- LoTUS reached Average Gap `0.0203` versus the local finetuning sanity baseline `0.0353`, while using the paper's `0.30` retain subset fraction and 10 unlearning epochs.
+- LoTUS also improved forget-set JSD over the local finetuning sanity baseline (`0.0398` versus `0.0454`), but both absolute JSD values are much larger than Table 2; this residual scale mismatch is documented in `PROGRESS.md`.
 - Prepared a second full seed run to test whether the core effect holds beyond a single split/initialization.
 
 ### [2026-05-31 17:43] - core_claim_plus
 - Full CIFAR-10 seed-1 job `8c00b6cb-dad` completed with exit code 0.
-- LoTUS again reached lower Average Gap than finetuning (`0.0160` versus `0.0208`) while using `0.30` of retain data.
+- LoTUS again reached lower Average Gap than the local finetuning sanity baseline (`0.0160` versus `0.0208`) while using `0.30` of retain data.
 - The final `scoring/scores.json` reports the mean over the two full seeds, with per-seed artifacts stored as `scoring/scores_seed0.json` and `scoring/scores_seed1.json`.
 - The reproduction covers one paper setting across two independent seeds; broader architecture/dataset tables remain unreproduced.
 

@@ -55,9 +55,8 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
     original = load_model(run_dir / "original.pt", device)
     gold = load_model(run_dir / "gold.pt", device)
     methods = {"gold_standard": gold}
-    for name in ["finetune", "lotus"]:
-        if (run_dir / f"{name}.pt").exists():
-            methods[name] = load_model(run_dir / f"{name}.pt", device)
+    if (run_dir / "lotus.pt").exists():
+        methods["lotus"] = load_model(run_dir / "lotus.pt", device)
 
     original_val_probs, original_val_labels, _ = collect_probs(original, loaders["val"], device)
     gold_metrics = compute_method_metrics(
@@ -80,9 +79,6 @@ def evaluate_run(run_dir: Path, data_root: Path, batch_size: int):
         ) / 4.0
         if name == "lotus":
             metrics["retain_subset_fraction"] = float(metadata["retain_subset_fraction"])
-            metrics["unlearn_epochs"] = int(cfg["unlearn_epochs"])
-        elif name == "finetune":
-            metrics["retain_subset_fraction"] = 1.0
             metrics["unlearn_epochs"] = int(cfg["unlearn_epochs"])
         else:
             metrics["retain_subset_fraction"] = 1.0

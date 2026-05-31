@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim_plus
-notes: "Two full CIFAR-10 ResNet18 seeds completed. LoTUS beats finetuning on Average Gap while using 30% retain data; JSD ordering also favors LoTUS, with absolute JSD scale mismatch documented."
+notes: "Two full CIFAR-10 ResNet18 seeds completed. LoTUS beats the local finetuning sanity baseline on Average Gap while using 30% retain data; absolute JSD scale mismatch and baseline-key correction documented."

@@ -8,12 +8,6 @@
           "retain_subset_fraction": 1.0,
           "unlearn_epochs": 0
         },
-        "finetune": {
-          "avg_gap": 0.020788908004760742,
-          "jsd_forget": 0.032334327697753906,
-          "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 10
-        },
         "lotus": {
           "avg_gap": 0.016027778387069702,
           "jsd_forget": 0.031650982797145844,
