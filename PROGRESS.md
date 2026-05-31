@@ -46,13 +46,30 @@ standard 50k CIFAR-10 training set, a 10% instance forget split, ResNet18,
 This supports the core claim on the primary metric: LoTUS is closer to the
 gold retrained model than finetuning while using only the paper's 30% retain
 subset during unlearning. A copy of the seed-0 score artifact is stored in
-`scoring/scores_seed0.json` before launching the next seed.
+`scoring/scores_seed0.json`.
+
+Full CIFAR-10 seed-1 job `8c00b6cb-dad` also completed successfully:
+
+| method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
+| --- | ---: | ---: | ---: | ---: |
+| gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
+| finetune | 0.0208 | 0.0323 | 1.00 | 10 |
+| LoTUS | 0.0160 | 0.0317 | 0.30 | 10 |
+
+The final `scoring/scores.json` is the mean over seed 0 and seed 1:
+
+| method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
+| --- | ---: | ---: | ---: | ---: |
+| gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
+| finetune | 0.0281 | 0.0389 | 1.00 | 10 |
+| LoTUS | 0.0181 | 0.0357 | 0.30 | 10 |
 
 ## Remaining
 
-Run a second full CIFAR-10 seed to check whether the LoTUS advantage holds
-across another split and initialization. If it does, update the milestone to
-`core_claim_plus`; otherwise diagnose the seed sensitivity before wrapping up.
+Reproducing additional paper axes would require running the same protocol on
+the paper's other model/dataset settings. The environment is usable for that,
+but the current validated package stops at the CIFAR-10 ResNet18 setting with
+two full seeds.
 
 ## Issues
 
@@ -61,14 +78,14 @@ run in the scheduled container. CIFAR-10 is available in `shared/datasets` and
 symlinked into `data/downloads` for this machine; `scripts/download.sh` contains
 the verified portable fetch for fresh clones.
 
-The seed-0 Average Gap result is numerically plausible and favorable compared
+The two-seed Average Gap result is numerically plausible and favorable compared
 with the paper's LoTUS Table 2 value (`0.035`). The raw forget-set JSD is not:
 the evaluator implements the paper's samplewise JSD definition, but the
-reproduced LoTUS JSD (`0.0398`) and finetuning JSD (`0.0454`) are far above the
-paper's raw Table 2 values (`0.000032` and `0.000103`). The ordering still
-matches the paper, but the absolute scale remains an open residual mismatch,
-likely tied to independently trained original/gold checkpoints and reduced
-training schedule rather than a shortcut in the method.
+reproduced two-seed mean LoTUS JSD (`0.0357`) and finetuning JSD (`0.0389`) are
+far above the paper's raw Table 2 values (`0.000032` and `0.000103`). The
+ordering still matches the paper, but the absolute scale remains an open
+residual mismatch, likely tied to independently trained original/gold
+checkpoints and reduced training schedule rather than a shortcut in the method.
 
 ## Deviations from Paper
 
@@ -76,7 +93,7 @@ The first submitted job is a smoke test with smaller data and fewer epochs; it
 is only for execution validation and does not support a milestone above
 `method_runs`.
 
-The full seed-0 run uses the paper's CIFAR-10 ResNet18 10% forget setting and
-10 LoTUS unlearning epochs, but trains original and gold checkpoints for 20
+The two full runs use the paper's CIFAR-10 ResNet18 10% forget setting and
+10 LoTUS unlearning epochs, but train original and gold checkpoints for 20
 epochs rather than exactly matching the authors' full training recipe. This is
 the main documented scale deviation for the current reproduction.

@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Run a second full CIFAR-10 ResNet18 LoTUS seed to test robustness beyond the seed-0 core-claim result."
+action: done
+milestone: core_claim_plus
+notes: "Two full CIFAR-10 ResNet18 seeds completed. LoTUS beats finetuning on Average Gap while using 30% retain data; JSD ordering also favors LoTUS, with absolute JSD scale mismatch documented."

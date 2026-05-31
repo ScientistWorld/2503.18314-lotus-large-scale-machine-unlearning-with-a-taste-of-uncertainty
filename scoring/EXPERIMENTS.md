@@ -7,3 +7,7 @@ vision benchmark: remove a stratified 10% subset of training instances from a
 trained ResNet18 classifier while preserving utility on retained and held-out
 data. It compares the submitted checkpoint to a retain-only gold model and a
 simple finetuning baseline, using both accuracy-gap and distributional metrics.
+
+The committed `scoring/scores.json` is the mean over two completed full seeds.
+The individual run outputs are retained as `scoring/scores_seed0.json` and
+`scoring/scores_seed1.json`.
