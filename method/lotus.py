@@ -131,12 +131,12 @@ def run_lotus(original_model, loaders, cfg: RunConfig, device: torch.device):
     student = copy.deepcopy(original_model).to(device)
     optimizer = AdamW(student.parameters(), lr=cfg.unlearn_lr, weight_decay=cfg.weight_decay)
 
-    retain_dataset = loaders["retain"].dataset
+    retain_dataset = loaders["retain_aug"].dataset
     rng = np.random.default_rng(cfg.seed)
     retain_count = max(1, int(round(len(retain_dataset) * cfg.retain_subset_fraction)))
     retain_indices = rng.choice(len(retain_dataset), size=retain_count, replace=False).tolist()
     retain_subset = Subset(retain_dataset, retain_indices)
-    unlearn_dataset = UnlearningData(loaders["forget"].dataset, retain_subset)
+    unlearn_dataset = UnlearningData(loaders["forget_aug"].dataset, retain_subset)
     unlearn_loader = make_loader(unlearn_dataset, cfg.batch_size, shuffle=True)
 
     acc_orig_unseen = accuracy(teacher, loaders["val"], device)
@@ -186,6 +186,7 @@ def run_experiment(cfg: RunConfig, run_baseline: bool = True):
     loaders = {
         "train": make_loader(splits["train"], cfg.batch_size, shuffle=True),
         "train_eval": make_loader(splits["train_eval"], cfg.batch_size, shuffle=False),
+        "forget_aug": make_loader(splits["forget_aug"], cfg.batch_size, shuffle=True),
         "forget": make_loader(splits["forget"], cfg.batch_size, shuffle=False),
         "retain": make_loader(splits["retain"], cfg.batch_size, shuffle=False),
         "retain_aug": make_loader(splits["retain_aug"], cfg.batch_size, shuffle=True),

@@ -136,6 +136,7 @@ def build_cifar10_splits(
     return {
         "train": Subset(train_aug, train_indices),
         "train_eval": Subset(train_base, train_indices),
+        "forget_aug": Subset(train_aug, forget_indices),
         "forget": Subset(train_base, forget_indices),
         "retain": Subset(train_base, retain_indices),
         "retain_aug": Subset(train_aug, retain_indices),

@@ -14,6 +14,12 @@ RF-JSD, and writes `scoring/scores.json`.
 On continuation audit, `python validate.py` passes. No completed job artifacts
 or scores are present yet.
 
+The audit identified one fidelity issue: LoTUS unlearning batches were using
+non-augmented CIFAR samples. This has been fixed so the forget and retain
+unlearning batches use the same train-time augmentation family as the
+original/gold training loaders, while metrics still evaluate on deterministic
+non-augmented splits.
+
 ## Results
 
 No compute job has completed yet. The next submitted job is a small smoke test
