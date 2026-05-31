@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Smoke-test audited LoTUS CIFAR-10 ResNet18 pipeline on a small subset with augmented unlearning batches: train original/gold, run one LoTUS epoch, and evaluate artifacts."
+test: false
+milestone: method_runs
+notes: "Run full CIFAR-10 ResNet18 seed-0 LoTUS reproduction: 20 original epochs, 20 gold epochs, 10 unlearning epochs, then evaluate for core_claim."

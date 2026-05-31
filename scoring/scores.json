@@ -4,21 +4,21 @@
       "results": {
         "gold_standard": {
           "avg_gap": 0.0,
-          "jsd_forget": 1.0658141459917976e-15,
+          "jsd_forget": 2.5319519050825967e-11,
           "retain_subset_fraction": 1.0,
           "unlearn_epochs": 0
         },
         "finetune": {
-          "avg_gap": 0.005404585972428322,
-          "jsd_forget": 0.2825377881526947,
+          "avg_gap": 0.03531111776828766,
+          "jsd_forget": 0.04538891837000847,
           "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 1
+          "unlearn_epochs": 10
         },
         "lotus": {
-          "avg_gap": 0.0003472212702035904,
-          "jsd_forget": 0.628550112247467,
+          "avg_gap": 0.020255550742149353,
+          "jsd_forget": 0.03979639708995819,
           "retain_subset_fraction": 0.3,
-          "unlearn_epochs": 1
+          "unlearn_epochs": 10
         }
       }
     }
