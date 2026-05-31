@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run full CIFAR-10 ResNet18 seed-0 LoTUS reproduction: 20 original epochs, 20 gold epochs, 10 unlearning epochs, then evaluate for core_claim."
+milestone: core_claim
+notes: "Run a second full CIFAR-10 ResNet18 LoTUS seed to test robustness beyond the seed-0 core-claim result."

@@ -15,8 +15,8 @@ cd /home/user
 
 bash scripts/method.sh \
   --data-root data/downloads/cifar-10 \
-  --out-dir checkpoints/cifar10_resnet18_seed0_full \
-  --seed 0 \
+  --out-dir checkpoints/cifar10_resnet18_seed1_full \
+  --seed 1 \
   --batch-size 256 \
   --original-epochs 20 \
   --gold-epochs 20 \
