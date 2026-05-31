@@ -19,7 +19,13 @@ from eval.models import ResNet18
 
 
 SLICE = "test"
-SCORE_KEYS = ("avg_gap", "jsd_forget", "retain_subset_fraction", "unlearn_epochs")
+SCORE_KEYS = (
+    "avg_gap",
+    "jsd_forget",
+    "rf_jsd",
+    "retain_subset_fraction",
+    "unlearn_epochs",
+)
 
 
 def make_loader(dataset, batch_size: int) -> DataLoader:

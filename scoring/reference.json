@@ -5,10 +5,31 @@
       "weight": 0.6,
       "primary_metric": "avg_gap",
       "metrics": {
-        "avg_gap": {"higher_is_better": false, "coefficient": -1.0},
-        "jsd_forget": {"higher_is_better": false, "coefficient": -0.5},
-        "retain_subset_fraction": {"higher_is_better": false, "coefficient": -0.2},
-        "unlearn_epochs": {"higher_is_better": false, "coefficient": -0.1}
+        "avg_gap": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean absolute gap to the retain-only gold model across membership attack, forget, retain, and held-out accuracy."
+        },
+        "jsd_forget": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Jensen-Shannon divergence between the submitted model and the retain-only gold model on forgotten samples."
+        },
+        "rf_jsd": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Retrain-free class-wise Jensen-Shannon divergence between forgotten samples and unseen samples, checking a gold-free unlearning signal."
+        },
+        "retain_subset_fraction": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Fraction of retain data used by the unlearning step, penalizing improvements that rely on unrestricted retain-set access."
+        },
+        "unlearn_epochs": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Number of unlearning epochs, penalizing improvements that come only from a larger update budget."
+        }
       },
       "results": {
         "gold_standard": {
@@ -39,10 +60,31 @@
       "weight": 0.4,
       "primary_metric": "avg_gap",
       "metrics": {
-        "avg_gap": {"higher_is_better": false, "coefficient": -1.0},
-        "jsd_forget": {"higher_is_better": false, "coefficient": -0.5},
-        "retain_subset_fraction": {"higher_is_better": false, "coefficient": -0.2},
-        "unlearn_epochs": {"higher_is_better": false, "coefficient": -0.1}
+        "avg_gap": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean absolute gap to the retain-only gold model across membership attack, forget, retain, and held-out accuracy."
+        },
+        "jsd_forget": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Jensen-Shannon divergence between the submitted model and the retain-only gold model on forgotten samples."
+        },
+        "rf_jsd": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Retrain-free class-wise Jensen-Shannon divergence between forgotten samples and unseen samples, checking a gold-free unlearning signal."
+        },
+        "retain_subset_fraction": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Fraction of retain data used by the unlearning step, penalizing improvements that rely on unrestricted retain-set access."
+        },
+        "unlearn_epochs": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Number of unlearning epochs, penalizing improvements that come only from a larger update budget."
+        }
       },
       "results": {
         "gold_standard": {
