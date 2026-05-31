@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validated core_claim_plus after removing non-contract finetune diagnostics from split score artifacts; scores.json and split gold/LoTUS scores pass python validate.py."
+notes: "Audited packaging paths; CIFAR-10 public fetch in scripts/download.sh matches method/eval data paths and URL resolves."
