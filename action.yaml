@@ -1,4 +1,4 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-notes: "Re-run split scoring after clamping JSD-style metrics to their nonnegative domain."
+notes: "Stratified half-split CIFAR-10 unlearning eval; 30 train metrics and 30 test metrics; LoTUS avg_gap train/test: 0.0433/0.0312 at 10%, 0.0635/0.0680 at 50%; no remaining caveats."
