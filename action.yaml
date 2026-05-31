@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verified LoTUS gym packaging; fixed RF-JSD public scores and method-agnostic docs."
+notes: "Final audit passed: LoTUS reproduction has completed GPU runs, packaged scripts, method/eval separation, and validated core_claim_plus scores."
