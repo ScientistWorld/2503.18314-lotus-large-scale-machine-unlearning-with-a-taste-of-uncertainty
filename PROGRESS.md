@@ -11,6 +11,9 @@ The evaluator is separate from `method/`: it loads saved checkpoints, rebuilds
 the same data splits from `data/`, computes Average Gap components, JSD,
 RF-JSD, and writes `scoring/scores.json`.
 
+On continuation audit, `python validate.py` passes. No completed job artifacts
+or scores are present yet.
+
 ## Results
 
 No compute job has completed yet. The next submitted job is a small smoke test
