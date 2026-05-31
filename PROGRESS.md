@@ -60,20 +60,21 @@ Full CIFAR-10 seed-1 job `8c00b6cb-dad` also completed successfully:
 The local finetuning rows above are diagnostic only. They are not included in
 the official `scoring/scores.json`, because their metric profile does not match
 the paper's finetuning baseline closely enough to use the same reference key.
-The final `scoring/scores.json` is the mean over seed 0 and seed 1 for the
+After the continuation audit fixed the JSD and MIA evaluator, the final
+`scoring/scores.json` is the mean over seed 0 and seed 1 for the
 paper-comparable gold and LoTUS rows:
 
 | method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
 | --- | ---: | ---: | ---: | ---: |
 | gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
-| LoTUS | 0.0181 | 0.0357 | 0.30 | 10 |
+| LoTUS | 0.0308 | 0.000012 | 0.30 | 10 |
 
 The added CIFAR-10 ResNet18 50% forget-set run completed successfully:
 
 | method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
 | --- | ---: | ---: | ---: | ---: |
 | gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
-| LoTUS | 0.0547 | 0.0652 | 0.30 | 10 |
+| LoTUS | 0.0657 | 0.0000049 | 0.30 | 10 |
 
 This extends the reproduction beyond the minimum setting and supports
 `core_claim_plus`: LoTUS remains close to the gold retrained model when the
@@ -94,8 +95,8 @@ the whole prediction matrix before computing JSD, while the workspace evaluator
 used samplewise JSD and averaged over examples. The audit also found that the
 MIA component of Avg Gap was computed as retain-vs-test threshold attack
 accuracy rather than the paper-code forget membership score. Both evaluator
-issues have been patched, and the next submitted job re-evaluates the existing
-checkpoints to regenerate `scoring/scores.json`.
+issues were patched, and job `4a71accf-976` regenerated `scoring/scores.json`
+with paper-comparable JSD scale and Avg Gap components.
 
 The login node lacks the Python ML stack, so validation requiring PyTorch must
 run in the scheduled container. CIFAR-10 is available in `shared/datasets` and
