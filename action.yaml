@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Stratified half-split CIFAR-10 unlearning eval; 30 train metrics and 30 test metrics; LoTUS avg_gap train/test: 0.0433/0.0312 at 10%, 0.0635/0.0680 at 50%; no remaining caveats."
+milestone: core_claim_plus
+notes: "Validated core_claim_plus: LoTUS runs on full CIFAR-10 ResNet18 10% and 50% instance-unlearning settings; scores.json avg_gap is 0.0308/0.0657 with 0.3 retain access; split scores pass validate.py --compare."
