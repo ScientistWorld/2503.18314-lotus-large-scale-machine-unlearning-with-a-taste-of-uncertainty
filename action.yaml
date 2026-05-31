@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Regenerate public scores from existing full checkpoints with RF-JSD included, then run validate.py --compare."
+notes: "Verified LoTUS gym packaging; fixed RF-JSD public scores and method-agnostic docs."

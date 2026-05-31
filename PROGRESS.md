@@ -20,8 +20,10 @@ original/gold training loaders, while metrics still evaluate on deterministic
 non-augmented splits.
 
 The standalone evaluator has also been aligned with the train/test evaluators
-so the public `scoring/scores.json` includes RF-JSD, the paper's retrain-free
-distributional constraint metric.
+so newly generated public scores include RF-JSD, the paper's retrain-free
+distributional constraint metric. During final verification, the committed
+`scoring/scores.json` was regenerated from the completed train/test score
+artifacts so every declared public metric is present without rerunning training.
 
 ## Results
 
@@ -68,17 +70,17 @@ After the continuation audit fixed the JSD and MIA evaluator, the final
 `scoring/scores.json` is the mean over seed 0 and seed 1 for the
 paper-comparable gold and LoTUS rows:
 
-| method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
-| --- | ---: | ---: | ---: | ---: |
-| gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
-| LoTUS | 0.0308 | 0.000012 | 0.30 | 10 |
+| method | Avg Gap | forget JSD | RF-JSD | retain fraction | unlearn epochs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| gold retrain | 0.0000 | 0.000000 | 0.000520 | 1.00 | 0 |
+| LoTUS | 0.0372 | 0.000024 | 0.000514 | 0.30 | 10 |
 
 The added CIFAR-10 ResNet18 50% forget-set run completed successfully:
 
-| method | Avg Gap | forget JSD | retain fraction | unlearn epochs |
-| --- | ---: | ---: | ---: | ---: |
-| gold retrain | 0.0000 | 0.0000 | 1.00 | 0 |
-| LoTUS | 0.0657 | 0.0000049 | 0.30 | 10 |
+| method | Avg Gap | forget JSD | RF-JSD | retain fraction | unlearn epochs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| gold retrain | 0.0000 | 0.000000 | 0.001347 | 1.00 | 0 |
+| LoTUS | 0.0658 | 0.0000098 | 0.000366 | 0.30 | 10 |
 
 This extends the reproduction beyond the minimum setting and supports
 `core_claim_plus`: LoTUS remains close to the gold retrained model when the

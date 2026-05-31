@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-31 18:48] - core_claim_plus
+- Final verification confirmed the claimed milestone after lightweight checks.
+- Regenerated public `scoring/scores.json` from completed train/test score
+  artifacts so all declared public metrics, including RF-JSD, are present.
+- Cleaned method-agnostic documentation and wrote `VERIFICATION.md`.
+
 ### [2026-05-31 18:30] - core_claim_plus
 - Patched the standalone evaluator to emit `rf_jsd`, matching the declared
   reference metrics and scoring targets.

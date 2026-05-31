@@ -3,7 +3,7 @@
 ## Model
 
 Use the packaged CIFAR-sized ResNet18 architecture with 10 output classes for
-the `cifar10_resnet18_instance_10pct` experiment. The benchmark is about
+both CIFAR-10 instance-wise unlearning experiments. The benchmark is about
 unlearning behavior, not improving results by switching to a larger or
 pretrained classifier.
 
@@ -15,9 +15,11 @@ external training images, labels, synthetic images, or test-time data.
 
 ## Unlearning Setting
 
-Keep the instance-wise 10% forget split fixed. Methods may change the
-unlearning procedure, but may not redefine which samples are forgotten or train
-on held-out validation/test samples.
+Keep the configured instance-wise forget split fixed for each experiment
+(10% for `cifar10_resnet18_instance_10pct`, 50% for
+`cifar10_resnet18_instance_50pct`). Methods may change the unlearning
+procedure, but may not redefine which samples are forgotten or train on
+held-out validation/test samples.
 
 ## Compliance Checklist
 

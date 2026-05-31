@@ -20,14 +20,15 @@ the classifier should not score well.
 
 ## Baselines and Targets
 
-The packaged benchmark targets the paper's CIFAR-10 ResNet18 10% instance-wise
-unlearning result from Table 2. The reference comparison includes the retain-only
-gold model, finetuning, and the proposed method.
+The packaged benchmark targets the paper's CIFAR-10 10% instance-wise
+unlearning result from Table 2. The reference comparison includes a retain-only
+gold model and a simple adaptation baseline.
 
 ## Evaluation Protocol
 
-Use deterministic per-class splits: 10% of CIFAR-10 training samples are the
-forget set, the remaining samples form the retain pool, and the official test
-split is split equally into unseen validation and test sets. Evaluation reads
-saved model checkpoints from `checkpoints/` and writes `scoring/scores.json`.
-The evaluator is method-agnostic and does not import from `method/`.
+Use deterministic per-class splits: a configured fraction of CIFAR-10 training
+samples is the forget set, the remaining samples form the retain pool, and the
+official test split is split equally into unseen validation and test sets.
+Evaluation reads saved model checkpoints from `checkpoints/` and writes
+`scoring/scores.json`. The evaluator is method-agnostic and does not import from
+`method/`.

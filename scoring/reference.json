@@ -2,6 +2,7 @@
   "experiments": {
     "cifar10_resnet18_instance_10pct": {
       "description": "CIFAR-10 ResNet18 instance-wise unlearning with 10% forget set, matching Table 2 for the reported ResNet18 setting.",
+      "notes": "Table 2 reports Avg Gap and JSD for this setting. RF-JSD is scored by this gym as an additional gold-free constraint metric, but the paper reports RF-JSD per-method values only for the large-scale setting and reports small-scale RF-JSD/JSD correlation separately.",
       "weight": 0.6,
       "primary_metric": "avg_gap",
       "metrics": {
@@ -57,6 +58,7 @@
     },
     "cifar10_resnet18_instance_50pct": {
       "description": "CIFAR-10 ResNet18 instance-wise unlearning with 50% forget set, matching the paper's scaled forget-set setting in Table 8.",
+      "notes": "Table 8 reports Avg Gap and JSD for this setting. RF-JSD is scored by this gym as an additional gold-free constraint metric, but the paper reports RF-JSD per-method values only for the large-scale setting and reports small-scale RF-JSD/JSD correlation separately.",
       "weight": 0.4,
       "primary_metric": "avg_gap",
       "metrics": {
