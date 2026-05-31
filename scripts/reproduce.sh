@@ -18,7 +18,11 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/method.sh \
+  --data-root data/downloads/cifar-10 \
+  --out-dir checkpoints/cifar10_resnet18_seed0 \
+  --seed 0 \
+  --batch-size 128 \
+  --original-epochs 20 \
+  --gold-epochs 20 \
+  --unlearn-epochs 10

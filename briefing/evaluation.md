@@ -1,15 +1,33 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The main gold-standard metric is Average Gap: the mean absolute difference
+between an unlearned model and a retain-only gold model for membership-inference
+accuracy, forget accuracy, retain accuracy, and test accuracy. Lower is better.
+
+Jensen-Shannon Divergence on forget-sample output distributions compares the
+unlearned model to the gold model. Lower is better and penalizes confident
+wrong predictions that accuracy alone can miss.
+
+Retrain-Free JSD compares class-wise mean output distributions from the
+unlearned model on forget samples and the original model on unseen samples. It
+does not require a gold model; lower is better.
+
+Retain/test accuracy and membership-inference accuracy are reported as component
+metrics. The retained-data constraint is critical: a method that only damages
+the classifier should not score well.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The packaged benchmark targets the paper's CIFAR-10 ResNet18 10% instance-wise
+unlearning result from Table 2. The reference comparison includes the retain-only
+gold model, finetuning, and the proposed method.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Use deterministic per-class splits: 10% of CIFAR-10 training samples are the
+forget set, the remaining samples form the retain pool, and the official test
+split is split equally into unseen validation and test sets. Evaluation reads
+saved model checkpoints from `checkpoints/` and writes `scoring/scores.json`.
+The evaluator is method-agnostic and does not import from `method/`.

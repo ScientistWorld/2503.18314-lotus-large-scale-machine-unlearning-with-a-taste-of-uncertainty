@@ -17,4 +17,14 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-finetune}"
+if [ "$name" != "finetune" ]; then
+  echo "Only the finetune baseline is packaged as a standalone baseline." >&2
+  exit 2
+fi
+if [ "$#" -gt 0 ]; then
+  shift
+fi
+
+python -m method.lotus --out-dir checkpoints/cifar10_resnet18_seed0 "$@"
+bash scripts/evaluate.sh --run-dir checkpoints/cifar10_resnet18_seed0

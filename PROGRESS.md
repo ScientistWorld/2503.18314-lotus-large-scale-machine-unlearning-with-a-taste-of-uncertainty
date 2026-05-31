@@ -2,36 +2,38 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The workspace now contains a LoTUS reproduction implementation for CIFAR-10
+ResNet18 instance-wise unlearning. The method code trains an original model, a
+retain-only gold model, runs LoTUS with dynamic Gumbel-softmax distillation, and
+also writes a finetuning baseline checkpoint.
+
+The evaluator is separate from `method/`: it loads saved checkpoints, rebuilds
+the same data splits from `data/`, computes Average Gap components, JSD,
+RF-JSD, and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted job is a small smoke test
+with reduced samples and one epoch per stage, intended to establish
+`method_runs`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the smoke test, fix any container or runtime issues, then submit a full
+CIFAR-10 ResNet18 run with the paper's 10 unlearning epochs. After that,
+compare LoTUS against finetuning and decide whether more seeds are needed for
+`core_claim`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The login node lacks the Python ML stack, so validation requiring PyTorch must
+run in the scheduled container. CIFAR-10 is available in `shared/datasets` and
+symlinked into `data/downloads` for this machine; `scripts/download.sh` contains
+the verified portable fetch for fresh clones.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The first submitted job is a smoke test with smaller data and fewer epochs; it
+is only for execution validation and does not support a milestone above
+`method_runs`. The full reproduction target remains CIFAR-10 ResNet18 with a
+10% forget split, 30% retain subset for LoTUS, and 10 unlearning epochs.

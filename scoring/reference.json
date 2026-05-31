@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "description": "CIFAR-10 ResNet18 instance-wise unlearning with 10% forget set, matching Table 2 for the reported ResNet18 setting.",
+      "weight": 1.0,
+      "primary_metric": "avg_gap",
+      "metrics": {
+        "avg_gap": {"higher_is_better": false, "coefficient": -1.0},
+        "jsd_forget": {"higher_is_better": false, "coefficient": -0.5},
+        "retain_subset_fraction": {"higher_is_better": false, "coefficient": -0.2},
+        "unlearn_epochs": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "gold_standard": {
+          "type": "baseline",
+          "avg_gap": 0.0,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 1.0,
+          "unlearn_epochs": 0
+        },
+        "finetune": {
+          "type": "baseline",
+          "avg_gap": 0.1375,
+          "jsd_forget": 0.000103,
+          "retain_subset_fraction": 1.0,
+          "unlearn_epochs": 10
+        },
+        "lotus": {
+          "type": "proposed",
+          "avg_gap": 0.035,
+          "jsd_forget": 0.000032,
+          "retain_subset_fraction": 0.3,
+          "unlearn_epochs": 10
+        }
+      }
+    }
+  }
+}

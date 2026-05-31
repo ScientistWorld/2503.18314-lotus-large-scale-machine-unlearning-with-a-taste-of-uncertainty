@@ -1,17 +1,21 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a trained image classifier remove the influence of designated training
+instances without retraining the full model from scratch, while preserving
+performance on retained training data and held-out test data?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Practical deletion requests and privacy requirements often arrive after a model
+has already been trained. Full retraining can be too expensive or impossible
+when the original data is no longer fully accessible, so a useful solution must
+approximate the behavior of a model that had never seen the deleted samples.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should reduce evidence that the forgotten samples were part
+of training, match the gold-standard retain-only model on distributional
+metrics where that model is available, preserve retain/test accuracy, and use
+substantially less data and compute than full retraining.
