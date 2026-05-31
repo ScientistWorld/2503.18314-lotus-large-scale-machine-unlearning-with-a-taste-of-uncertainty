@@ -104,17 +104,18 @@ the classifier should not score well.
 
 ## Baselines and Targets
 
-The packaged benchmark targets the paper's CIFAR-10 ResNet18 10% instance-wise
-unlearning result from Table 2. The reference comparison includes the retain-only
-gold model, finetuning, and the proposed method.
+The packaged benchmark targets the paper's CIFAR-10 10% instance-wise
+unlearning result from Table 2. The reference comparison includes a retain-only
+gold model and a simple adaptation baseline.
 
 ## Evaluation Protocol
 
-Use deterministic per-class splits: 10% of CIFAR-10 training samples are the
-forget set, the remaining samples form the retain pool, and the official test
-split is split equally into unseen validation and test sets. Evaluation reads
-saved model checkpoints from `checkpoints/` and writes `scoring/scores.json`.
-The evaluator is method-agnostic and does not import from `method/`.
+Use deterministic per-class splits: a configured fraction of CIFAR-10 training
+samples is the forget set, the remaining samples form the retain pool, and the
+official test split is split equally into unseen validation and test sets.
+Evaluation reads saved model checkpoints from `checkpoints/` and writes
+`scoring/scores.json`. The evaluator is method-agnostic and does not import from
+`method/`.
 
 ---
 
@@ -309,6 +310,42 @@ The evaluator is method-agnostic and does not import from `method/`.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-05-31 18:10] - core_claim_plus
+- Re-evaluation job `4a71accf-976` completed successfully with corrected paper-code-compatible JSD and MIA metrics.
+- Corrected scores reproduce the CIFAR-10 ResNet18 10% forget setting and the 50% forget extension at paper-comparable scale.
+- `python validate.py --compare` passes after aggregation.
+
+### [2026-05-31 18:05] - core_claim
+- Continuation audit found two evaluation fidelity issues: JSD used samplewise averaging instead of the released LoTUS repository's full-matrix `JSDiv`, and MIA used retain/test attack accuracy instead of the paper-code forget membership score.
+- Patched `eval/metrics.py` and `eval/evaluate.py`; submitted a re-evaluation job for the existing completed checkpoints to regenerate `scoring/scores.json`.
+
+### [2026-05-31 17:51] - core_claim_plus
+- Completed CIFAR-10 ResNet18 instance-wise LoTUS reproduction on the 10% forget setting with two full seeds.
+- Completed an additional 50% forget-set setting, extending the core claim across the paper's forget-volume axis.
+- `python validate.py --compare` passes, including score structure and eval/method separation checks.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 8 total (7 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 18:48] - core_claim_plus
+- Final verification confirmed the claimed milestone after lightweight checks.
+- Regenerated public `scoring/scores.json` from completed train/test score
+  artifacts so all declared public metrics, including RF-JSD, are present.
+- Cleaned method-agnostic documentation and wrote `VERIFICATION.md`.
+
+### [2026-05-31 18:30] - core_claim_plus
+- Patched the standalone evaluator to emit `rf_jsd`, matching the declared
+  reference metrics and scoring targets.
+- Prepared a CPU evaluation job to regenerate the public `scores.json` from
+  existing completed full checkpoints and validate the score file.
 
 ### [2026-05-31 18:10] - core_claim_plus
 - Re-evaluation job `4a71accf-976` completed successfully with corrected paper-code-compatible JSD and MIA metrics.
