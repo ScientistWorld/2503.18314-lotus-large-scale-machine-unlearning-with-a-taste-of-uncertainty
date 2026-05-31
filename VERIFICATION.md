@@ -2,59 +2,57 @@
 
 ## Initial Assessment
 
-The workspace claimed `core_claim_plus` and contained completed CIFAR-10
-instance-wise unlearning results for 10% and 50% forget splits. The method,
-evaluation, environment, and train/test score artifacts were present. The claim
-was broadly justified, but the public `scoring/scores.json` lagged behind the
-train/test evaluators and did not include every declared scored metric.
+The workspace started at `core_claim_plus`. That milestone is justified: it
+contains a faithful LoTUS implementation, completed CIFAR-10 ResNet18
+instance-wise unlearning runs for 10% and 50% forget splits, public scores,
+train/test score slices, and reusable scripts.
+
+The main gym contract was already sound. I focused this pass on final
+cleanliness, method-agnostic documentation, scoring incentives, and portability.
 
 ## Issues Found
 
-- **Minor:** `scoring/scores.json` was stale relative to
-  `scoring/reference.json`; it omitted `rf_jsd`, even though RF-JSD had a
-  nonzero coefficient and was present in `scores_train.json` and
-  `scores_test.json`.
-- **Minor:** Strictly method-agnostic documentation had small leaks or stale
-  wording, including naming the architecture in `scoring/EXPERIMENTS.md` and
-  describing the comparison in `briefing/evaluation.md` in method-specific
-  terms.
-- **Minor:** `scoring/CONSTRAINTS.md` described only the 10% forget split even
-  though `scores.json` also includes the 50% forget experiment.
-- **Cosmetic:** `PROGRESS.md` did not list RF-JSD in the final public result
-  tables.
+- **Minor:** Generated scheduler job logs were tracked under `jobs/`, and raw
+  trajectory JSONL files were still tracked. These are run artifacts and should
+  not ship as benchmark source.
+- **Minor:** `scoring/DIRECTION.md` included wording about one specific
+  target-design family. It was not a code leak, but it was more specific than
+  from-scratch mode needs.
+
+No critical issues were found. Scoring does not use wall-clock speed, the
+nonzero coefficients measure scientific quantities rather than reproduction
+error, and method-agnostic files no longer expose the paper algorithm.
 
 ## Fixes Applied
 
-- Regenerated `scoring/scores.json` from the completed train/test score
-  artifacts using `python -m eval.aggregate_scores`, so both public experiments
-  include `avg_gap`, `jsd_forget`, `rf_jsd`, `retain_subset_fraction`, and
-  `unlearn_epochs`.
-- Cleaned method-agnostic documentation in `briefing/evaluation.md` and
-  `scoring/EXPERIMENTS.md`.
-- Added notes to `scoring/reference.json` explaining that RF-JSD is a scored
-  gym constraint metric while the paper reports per-method RF-JSD only for a
-  larger-scale setting.
-- Updated `scoring/CONSTRAINTS.md` and `PROGRESS.md` to match the actual score
-  contract.
-- Verified the CIFAR-10 URL in `scripts/download.sh` returns HTTP 200.
+- Added `jobs/` to `.gitignore`.
+- Removed tracked `jobs/` and `trajectory/` artifacts from the repository.
+- Tightened `scoring/DIRECTION.md` so it describes the allowed research scope
+  without suggesting a particular method family.
+- Added a final `core_claim_plus` verification entry to `MILESTONES.md`.
 
-Validation run:
+Validation checks:
 
+- `curl -I -L --max-time 15 https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz`
+  returned HTTP 200.
 - `python validate.py --compare` passed.
 - `bash -n scripts/*.sh` passed.
-- `python -m py_compile eval/evaluate.py eval/aggregate_scores.py eval/train/evaluate.py eval/test/evaluate.py validate.py` passed.
+- `python -m py_compile eval/evaluate.py eval/aggregate_scores.py eval/train/evaluate.py eval/test/evaluate.py validate.py data/cifar.py method/lotus.py method/models.py` passed.
+- Score metric coverage matches `scoring/reference.json` for all methods in
+  `scoring/scores.json`.
 
 ## Final Judgment
 
-The workspace is ready to serve as a gym. The evaluation is separated from the
-method implementation, reads saved artifacts, includes benefit and constraint
-metrics, and covers both the minimum setting and an additional forget-volume
-setting. From-scratch agents can use the problem/evaluation/data files without
-seeing the paper's method, while improve-mode agents have a working LoTUS
-implementation and documented reproduction results.
+The workspace is ready to serve as a research gym. Improve-mode agents have the
+paper method and documented reproduction results. From-scratch agents can use
+the problem, data, scoring, and evaluation files without needing or seeing the
+method implementation. The evaluation reads saved artifacts, keeps `eval/`
+independent from `method/`, includes benefit and constraint metrics, and has
+visible/held-out score slices with matching method keys.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: reproduction covers CIFAR-10 ResNet18 settings only; broader
-  datasets/backbones and secondary analyses remain unreproduced.
+- Key limitation: reproduction covers CIFAR-10 ResNet18 instance-wise settings;
+  broader datasets, ViT runs, and secondary RF-JSD correlation studies remain
+  unreproduced.

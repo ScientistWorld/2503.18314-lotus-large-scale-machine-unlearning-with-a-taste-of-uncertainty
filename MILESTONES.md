@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-31 18:52] - core_claim_plus
+- Final verification confirmed the milestone is justified.
+- Cleaned generated job/trajectory artifacts from the tracked repo and tightened
+  method-safe direction wording for from-scratch gym use.
+- `python validate.py --compare` passes.
+
 ### [2026-05-31 18:48] - core_claim_plus
 - Final verification confirmed the claimed milestone after lightweight checks.
 - Regenerated public `scoring/scores.json` from completed train/test score

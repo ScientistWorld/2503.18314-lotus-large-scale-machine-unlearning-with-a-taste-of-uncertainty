@@ -14,10 +14,10 @@ sample-specific influence without full retraining or broad utility collapse.
 
 ## Approach Scope
 
-In-bounds work may alter teacher/student targets, uncertainty calibration,
-regularization, masking, optimization schedules, or other post-hoc unlearning
-steps. The method must remain an unlearning method applied to the existing
-classifier, not a fresh supervised-training benchmark.
+In-bounds work may alter the post-hoc unlearning procedure, regularization,
+calibration, sample weighting, masking, or optimization schedule. The method
+must remain an unlearning method applied to the existing classifier, not a
+fresh supervised-training benchmark.
 
 ## Out of Bounds
 
