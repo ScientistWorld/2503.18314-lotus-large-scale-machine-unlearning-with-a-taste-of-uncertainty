@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against all discovered final checkpoints to populate split scores."
+notes: "Retry split scoring after fixing module import path in evaluate_train.sh/evaluate_test.sh."

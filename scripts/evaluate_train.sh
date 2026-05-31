@@ -10,4 +10,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/train/evaluate.py --out scoring/scores_train.json "$@"
+python -m eval.train.evaluate --out scoring/scores_train.json "$@"

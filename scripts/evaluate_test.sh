@@ -10,4 +10,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/test/evaluate.py --out scoring/scores_test.json "$@"
+python -m eval.test.evaluate --out scoring/scores_test.json "$@"
