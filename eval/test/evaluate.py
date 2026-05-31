@@ -134,6 +134,10 @@ def method_budget(method_name: str, run_dir: Path, metadata: dict) -> dict[str, 
     }
 
 
+def nonnegative(value: float) -> float:
+    return max(0.0, float(value))
+
+
 def wanted_methods_by_experiment(train_scores: Path) -> dict[str, set[str]] | None:
     if not train_scores.exists():
         return None
@@ -161,8 +165,10 @@ def compute_method_metrics(model, gold, original_val_probs, original_val_labels,
         "retain_accuracy": accuracy_from_preds(retain_preds, retain_labels),
         "test_accuracy": accuracy_from_preds(test_preds, test_labels),
         "mia_accuracy": entropy_mia_score(forget_probs, retain_probs, test_probs, val_probs),
-        "jsd_forget": mean_jsd(forget_probs, gold_forget_probs),
-        "rf_jsd": rf_jsd(forget_probs, forget_labels, original_val_probs, original_val_labels),
+        "jsd_forget": nonnegative(mean_jsd(forget_probs, gold_forget_probs)),
+        "rf_jsd": nonnegative(
+            rf_jsd(forget_probs, forget_labels, original_val_probs, original_val_labels)
+        ),
     }
 
 
