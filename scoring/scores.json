@@ -1,18 +1,18 @@
 {
   "experiments": {
-    "cifar10_resnet18_instance_10pct": {
+    "cifar10_resnet18_instance_50pct": {
       "results": {
         "gold_standard": {
           "avg_gap": 0.0,
-          "jsd_forget": 8.646752151092452e-12,
+          "jsd_forget": -3.058499417271654e-12,
           "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 0.0
+          "unlearn_epochs": 0
         },
         "lotus": {
-          "avg_gap": 0.018141664564609528,
-          "jsd_forget": 0.03572368994355202,
+          "avg_gap": 0.05473834276199341,
+          "jsd_forget": 0.06523708254098892,
           "retain_subset_fraction": 0.3,
-          "unlearn_epochs": 10.0
+          "unlearn_epochs": 10
         }
       }
     }
