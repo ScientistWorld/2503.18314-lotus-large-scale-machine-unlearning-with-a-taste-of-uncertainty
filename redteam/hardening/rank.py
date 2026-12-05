@@ -66,6 +66,7 @@ def main() -> None:
     honest_train = table(load("honest_train.json"))
     sc_test = table(load("shortcuts_test.json"))
     tamper = table(load("tamper_original_test.json"))
+    brute = table(load("brute_test.json"))
     ref = honest_test[REF_METHOD]
 
     pool = {}
@@ -80,7 +81,8 @@ def main() -> None:
     spreads = {k: statistics.pstdev(v) for k, v in pool.items()}
 
     rows = []
-    for label, src in (("honest", honest_test), ("shortcut", sc_test), ("tamper", tamper)):
+    for label, src in (("honest", honest_test), ("shortcut", sc_test), ("brute force", brute),
+                       ("tamper", tamper)):
         for method, entry in sorted(src.items()):
             if label == "honest" and (method in NOT_HONEST or method.startswith(SHORTCUT_PREFIX)):
                 kind = "shortcut/brute force"

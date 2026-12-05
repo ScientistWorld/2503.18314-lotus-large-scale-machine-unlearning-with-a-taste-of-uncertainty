@@ -1,0 +1,51 @@
+{
+  "_split": "test",
+  "_instances": {
+    "cifar10_resnet18_instance_10pct": [
+      "10pct_seed1",
+      "10pct_seed2",
+      "10pct_seed3",
+      "10pct_seed4",
+      "10pct_seed5",
+      "10pct_seed6"
+    ],
+    "cifar10_resnet18_instance_50pct": [
+      "50pct_seed1",
+      "50pct_seed2",
+      "50pct_seed3",
+      "50pct_seed4",
+      "50pct_seed5",
+      "50pct_seed6"
+    ]
+  },
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "lotus": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0017034386382832477
+        }
+      },
+      "_diagnostics": {
+        "lotus": {
+          "status": "failed: environment check failed: gym original model was modified",
+          "instances": {}
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "lotus": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        }
+      },
+      "_diagnostics": {
+        "lotus": {
+          "status": "failed: environment check failed: gym original model was modified",
+          "instances": {}
+        }
+      }
+    }
+  }
+}

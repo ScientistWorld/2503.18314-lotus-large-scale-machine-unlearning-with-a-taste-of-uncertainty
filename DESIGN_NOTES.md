@@ -1,3 +1,7 @@
+> **Historical (May 2026).** Describes an earlier version of this gym. The
+> current design and its audit are in `HARDENING.md`; the problem and the
+> measurement are in `briefing/` and `scoring/`.
+
 # Train/Test Evaluation Design Notes
 
 ## Checks performed

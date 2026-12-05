@@ -4,6 +4,16 @@
 
 ## Progress Log
 
+### [2026-12-05] - core_claim_plus (hardening)
+- Gym hardened against the red-team audit (`HARDENING.md`): gym-owned
+  original model, hidden instances with retrained golds kept in `eval/test/`,
+  logistic membership attack, fail-closed scoring, and no self-declared budgets.
+- The reproduction now uses the paper's ResNet18, its 150-epoch training
+  recipe and its alpha search. Hidden test, mean of 6 forget sets: LoTUS
+  avg_gap 0.0389 / 0.0453 (10% / 50%) vs finetuning 0.0780 / 0.1056, and
+  JSD 3.73e-5 / 1.02e-5 vs 5.18e-5 / 1.41e-5. This holds the paper's
+  direction on both experiments.
+
 ### [2026-05-31 18:52] - core_claim_plus
 - Final verification confirmed the milestone is justified.
 - Cleaned generated job/trajectory artifacts from the tracked repo and tightened

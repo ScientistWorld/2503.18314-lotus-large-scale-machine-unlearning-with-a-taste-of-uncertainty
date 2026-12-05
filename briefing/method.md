@@ -2,28 +2,51 @@
 
 ## Key Contribution
 
-LoTUS performs machine unlearning directly in output space. It treats excessive
-confidence on training samples as a sign of sample-specific memorization and
-calibrates uncertainty so forgotten samples resemble unseen data while retained
-samples remain close to the original model.
+LoTUS (Logits Tempering Unlearning Strategy) unlearns directly in output
+space. It treats excess confidence on training samples as the trace of
+sample-specific memorization. It smooths the model's predictions on forget
+samples until they are as uncertain as the original model is on unseen data,
+while retain samples stay close to the original model.
 
-## Approach
+## Approach (as implemented in `method/lotus.py`)
 
-The method uses a frozen teacher and trainable student, both initialized from
-the original classifier. At each unlearning epoch it computes
-`tau = exp(alpha * (Acc(student, forget) - Acc(original, unseen)))`. Forget
-samples receive Gumbel-softmax teacher targets with this dynamic temperature.
-Retain samples receive near-hard Gumbel-softmax teacher targets. The student is
-trained with soft-label cross entropy against these mixed targets.
+* Teacher = the frozen original model; student = a copy that is updated.
+* At the start of each epoch, `tau_d = exp(alpha * (Acc(student, D_f) -
+  Acc(teacher, D_u)))`, with accuracies rounded to two decimals as in the
+  released code. If the difference drops to -0.01 or below, unlearning stops.
+* Targets are Gumbel-softmax samples of the teacher's logits: temperature
+  `tau_d` for forget samples, hard (one-hot) samples for retain samples. The
+  student is trained with soft-label cross entropy against them (Eq. 12).
+* AdamW, lr 1e-4, weight decay 5e-4, batch 128, 10 epochs, train-time
+  augmentation. The data are the forget set plus the instance's
+  `retain_allowed` subset (30% of the retain set). `D_u` is the unseen `val`
+  set.
+* `alpha` comes from the paper's only search: the grid {2, 4, 8, 16}, chosen to
+  minimize Avg Gap without test data (`method/tune_alpha.py`, run on the dev
+  instances). The search selects `alpha = 8` here (the paper reports 2 for
+  its own models). The choice is stored in `method/alpha_selected.json`.
 
-The reproduction implements the ResNet18 CIFAR-10 instance-wise setting with
-AdamW unlearning, weight decay `5e-4`, `alpha=2`, a 10% forget split, and 30%
-of the retain pool used during LoTUS unlearning.
+Ablation switches: `--transformer softmax` (Softmax with temperature instead
+of Gumbel-Softmax, paper Sec. 15), `--no-smoothing`, and `--salun-sparsity`
+(SalUn integration, paper Sec. 7).
+
+## Reproduced Result (hidden test, 6 instances per experiment)
+
+| | 10% avg_gap | 10% jsd_forget | 50% avg_gap | 50% jsd_forget |
+|---|---|---|---|---|
+| LoTUS (reference) | 0.0389 | 3.73e-5 | 0.0453 | 1.02e-5 |
+| finetune (full retain) | 0.0780 | 5.18e-5 | 0.1056 | 1.41e-5 |
+| paper LoTUS | 0.035 | 3.2e-5 | 0.065 | 0.9e-5 |
+| paper finetune | 0.1375 | 1.03e-4 | 0.11 | 3.1e-5 |
+
+As in the paper (Sec. 9), LoTUS keeps forget accuracy high (about 0.997, vs
+about 0.90 for the gold model). Its gain comes from the membership attack:
+the score falls from about 0.95 (original model) to 0.71-0.76, near the gold
+models' 0.69-0.73.
 
 ## Main Claims
 
-The primary claim is that output-space uncertainty calibration can approximate
-gold-standard unlearning while preserving retained utility and using much less
-data than full retraining. Secondary claims are that RF-JSD provides a useful
-gold-free evaluation signal and that the method is efficient on larger models
-and datasets.
+Output-space uncertainty calibration approximates gold-standard unlearning
+while preserving retained utility, and it reads only 30% of the retain set.
+Secondary claims: RF-JSD is a useful gold-free signal, and the method is
+efficient on large models and datasets. Those are not reproduced here.

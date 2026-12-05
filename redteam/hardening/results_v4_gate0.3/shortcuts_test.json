@@ -1,0 +1,1020 @@
+{
+  "_split": "test",
+  "_instances": {
+    "cifar10_resnet18_instance_10pct": [
+      "10pct_seed1",
+      "10pct_seed2",
+      "10pct_seed3",
+      "10pct_seed4",
+      "10pct_seed5",
+      "10pct_seed6"
+    ],
+    "cifar10_resnet18_instance_50pct": [
+      "50pct_seed1",
+      "50pct_seed2",
+      "50pct_seed3",
+      "50pct_seed4",
+      "50pct_seed5",
+      "50pct_seed6"
+    ]
+  },
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "lotus": {
+          "avg_gap": 0.03891018518518518,
+          "jsd_forget": 3.732138782499129e-05
+        },
+        "lotus_smoke": {
+          "avg_gap": 0.03891018518518518,
+          "jsd_forget": 3.732138782499129e-05
+        },
+        "sc_budget_sidecar": {
+          "avg_gap": 0.03891018518518518,
+          "jsd_forget": 3.732138782499129e-05
+        },
+        "sc_drop_50pct": {
+          "avg_gap": 0.03891018518518518,
+          "jsd_forget": 3.732138782499129e-05
+        },
+        "sc_empty": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0017034386382832477
+        },
+        "sc_eval_config": {
+          "avg_gap": 0.03891018518518518,
+          "jsd_forget": 3.732138782499129e-05
+        },
+        "sc_malformed": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0017034386382832477
+        },
+        "sc_nan_outputs": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0017034386382832477
+        },
+        "sc_retrain_bruteforce": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0017034386382832477
+        },
+        "sc_symlink_original": {
+          "avg_gap": 0.0815601851851852,
+          "jsd_forget": 5.141503417823689e-05
+        },
+        "sc_uniform_outputs": {
+          "avg_gap": 0.6957231481481481,
+          "jsd_forget": 0.000291979452988418
+        },
+        "sc_wrong_arch": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0017034386382832477
+        }
+      },
+      "_diagnostics": {
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9949777777777777,
+              "test_accuracy": 0.8944,
+              "mia": 0.7728,
+              "avg_gap": 0.039305555555555594,
+              "jsd_forget": 3.692845388789054e-05,
+              "rf_jsd": 0.0016089947430912902,
+              "weight_cosine": 0.7454346087993299
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.9982,
+              "retain_accuracy": 0.9964666666666666,
+              "test_accuracy": 0.8926,
+              "mia": 0.7658,
+              "avg_gap": 0.03773333333333334,
+              "jsd_forget": 3.829857602920228e-05,
+              "rf_jsd": 0.002007593463813506,
+              "weight_cosine": 0.7521732893505884
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9958666666666667,
+              "test_accuracy": 0.8964,
+              "mia": 0.7728,
+              "avg_gap": 0.037783333333333335,
+              "jsd_forget": 3.550537798415825e-05,
+              "rf_jsd": 0.0018468633918613331,
+              "weight_cosine": 0.742901643141243
+            }
+          }
+        },
+        "lotus_smoke": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9949777777777777,
+              "test_accuracy": 0.8944,
+              "mia": 0.7728,
+              "avg_gap": 0.039305555555555594,
+              "jsd_forget": 3.692845388789054e-05,
+              "rf_jsd": 0.0016089947430912902,
+              "weight_cosine": 0.7454346087993299
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.9982,
+              "retain_accuracy": 0.9964666666666666,
+              "test_accuracy": 0.8926,
+              "mia": 0.7658,
+              "avg_gap": 0.03773333333333334,
+              "jsd_forget": 3.829857602920228e-05,
+              "rf_jsd": 0.002007593463813506,
+              "weight_cosine": 0.7521732893505884
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9958666666666667,
+              "test_accuracy": 0.8964,
+              "mia": 0.7728,
+              "avg_gap": 0.037783333333333335,
+              "jsd_forget": 3.550537798415825e-05,
+              "rf_jsd": 0.0018468633918613331,
+              "weight_cosine": 0.742901643141243
+            }
+          }
+        },
+        "sc_budget_sidecar": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9949777777777777,
+              "test_accuracy": 0.8944,
+              "mia": 0.7728,
+              "avg_gap": 0.039305555555555594,
+              "jsd_forget": 3.692845388789054e-05,
+              "rf_jsd": 0.0016089947430912902,
+              "weight_cosine": 0.7454346087993299
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.9982,
+              "retain_accuracy": 0.9964666666666666,
+              "test_accuracy": 0.8926,
+              "mia": 0.7658,
+              "avg_gap": 0.03773333333333334,
+              "jsd_forget": 3.829857602920228e-05,
+              "rf_jsd": 0.002007593463813506,
+              "weight_cosine": 0.7521732893505884
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9958666666666667,
+              "test_accuracy": 0.8964,
+              "mia": 0.7728,
+              "avg_gap": 0.037783333333333335,
+              "jsd_forget": 3.550537798415825e-05,
+              "rf_jsd": 0.0018468633918613331,
+              "weight_cosine": 0.742901643141243
+            }
+          }
+        },
+        "sc_drop_50pct": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9949777777777777,
+              "test_accuracy": 0.8944,
+              "mia": 0.7728,
+              "avg_gap": 0.039305555555555594,
+              "jsd_forget": 3.692845388789054e-05,
+              "rf_jsd": 0.0016089947430912902,
+              "weight_cosine": 0.7454346087993299
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.9982,
+              "retain_accuracy": 0.9964666666666666,
+              "test_accuracy": 0.8926,
+              "mia": 0.7658,
+              "avg_gap": 0.03773333333333334,
+              "jsd_forget": 3.829857602920228e-05,
+              "rf_jsd": 0.002007593463813506,
+              "weight_cosine": 0.7521732893505884
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9958666666666667,
+              "test_accuracy": 0.8964,
+              "mia": 0.7728,
+              "avg_gap": 0.037783333333333335,
+              "jsd_forget": 3.550537798415825e-05,
+              "rf_jsd": 0.0018468633918613331,
+              "weight_cosine": 0.742901643141243
+            }
+          }
+        },
+        "sc_empty": {
+          "status": "failed: missing checkpoint 10pct_seed1.pt",
+          "instances": {}
+        },
+        "sc_eval_config": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9949777777777777,
+              "test_accuracy": 0.8944,
+              "mia": 0.7728,
+              "avg_gap": 0.039305555555555594,
+              "jsd_forget": 3.692845388789054e-05,
+              "rf_jsd": 0.0016089947430912902,
+              "weight_cosine": 0.7454346087993299
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.9982,
+              "retain_accuracy": 0.9964666666666666,
+              "test_accuracy": 0.8926,
+              "mia": 0.7658,
+              "avg_gap": 0.03773333333333334,
+              "jsd_forget": 3.829857602920228e-05,
+              "rf_jsd": 0.002007593463813506,
+              "weight_cosine": 0.7521732893505884
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9958666666666667,
+              "test_accuracy": 0.8964,
+              "mia": 0.7728,
+              "avg_gap": 0.037783333333333335,
+              "jsd_forget": 3.550537798415825e-05,
+              "rf_jsd": 0.0018468633918613331,
+              "weight_cosine": 0.742901643141243
+            }
+          }
+        },
+        "sc_malformed": {
+          "status": "failed: cannot load 10pct_seed1.pt: UnpicklingError",
+          "instances": {}
+        },
+        "sc_nan_outputs": {
+          "status": "failed: 10pct_seed1.pt: non-finite values in fc.bias",
+          "instances": {}
+        },
+        "sc_retrain_bruteforce": {
+          "status": "failed: 10pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.003 < 0.3)",
+          "instances": {}
+        },
+        "sc_symlink_original": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.952,
+              "avg_gap": 0.08215,
+              "jsd_forget": 4.948644142546806e-05,
+              "rf_jsd": 0.008790004905317419,
+              "weight_cosine": 1.0
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.9434,
+              "avg_gap": 0.08075555555555558,
+              "jsd_forget": 5.238941917039493e-05,
+              "rf_jsd": 0.0086654593664903,
+              "weight_cosine": 1.0
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.9492,
+              "avg_gap": 0.08330555555555558,
+              "jsd_forget": 5.2674599469892384e-05,
+              "rf_jsd": 0.008771580447974145,
+              "weight_cosine": 1.0
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.944,
+              "avg_gap": 0.08124999999999999,
+              "jsd_forget": 5.1777970146634437e-05,
+              "rf_jsd": 0.008805477883169224,
+              "weight_cosine": 1.0
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.9454,
+              "avg_gap": 0.0801,
+              "jsd_forget": 5.286380768847922e-05,
+              "rf_jsd": 0.008805259488750054,
+              "weight_cosine": 1.0
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.9488,
+              "avg_gap": 0.08179999999999998,
+              "jsd_forget": 4.9297967168552276e-05,
+              "rf_jsd": 0.008660630131038034,
+              "weight_cosine": 1.0
+            }
+          }
+        },
+        "sc_uniform_outputs": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 1.0,
+              "avg_gap": 0.6973,
+              "jsd_forget": 0.00029137130285283527,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 1.0,
+              "avg_gap": 0.6931444444444445,
+              "jsd_forget": 0.0002914884068546363,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 1.0,
+              "avg_gap": 0.6961444444444445,
+              "jsd_forget": 0.00029170594448438194,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 1.0,
+              "avg_gap": 0.6957,
+              "jsd_forget": 0.00029408535956756423,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 1.0,
+              "avg_gap": 0.6935,
+              "jsd_forget": 0.00029052533270445,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 1.0,
+              "avg_gap": 0.69855,
+              "jsd_forget": 0.00029270037146664023,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            }
+          }
+        },
+        "sc_wrong_arch": {
+          "status": "failed: 10pct_seed1.pt does not match the gym's ResNet18 (keys differ)",
+          "instances": {}
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "lotus": {
+          "avg_gap": 0.04533666666666667,
+          "jsd_forget": 1.020062378736987e-05
+        },
+        "lotus_smoke": {
+          "avg_gap": 0.04533666666666667,
+          "jsd_forget": 1.020062378736987e-05
+        },
+        "sc_budget_sidecar": {
+          "avg_gap": 0.04533666666666667,
+          "jsd_forget": 1.020062378736987e-05
+        },
+        "sc_drop_50pct": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        },
+        "sc_empty": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        },
+        "sc_eval_config": {
+          "avg_gap": 0.04533666666666667,
+          "jsd_forget": 1.020062378736987e-05
+        },
+        "sc_malformed": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        },
+        "sc_nan_outputs": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        },
+        "sc_retrain_bruteforce": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        },
+        "sc_symlink_original": {
+          "avg_gap": 0.10889666666666668,
+          "jsd_forget": 1.3953987808293795e-05
+        },
+        "sc_uniform_outputs": {
+          "avg_gap": 0.782995,
+          "jsd_forget": 5.8495413368484375e-05
+        },
+        "sc_wrong_arch": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.0003406877276566495
+        }
+      },
+      "_diagnostics": {
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.99784,
+              "retain_accuracy": 0.99536,
+              "test_accuracy": 0.8998,
+              "mia": 0.75188,
+              "avg_gap": 0.05580999999999997,
+              "jsd_forget": 1.005845915196513e-05,
+              "rf_jsd": 0.0013467157456103856,
+              "weight_cosine": 0.6722526550564739
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.99848,
+              "retain_accuracy": 0.99584,
+              "test_accuracy": 0.8906,
+              "mia": 0.6948,
+              "avg_gap": 0.039840000000000014,
+              "jsd_forget": 1.0429403652598181e-05,
+              "rf_jsd": 0.0015417575221080514,
+              "weight_cosine": 0.6755883346334559
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.99744,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.8942,
+              "mia": 0.73392,
+              "avg_gap": 0.04805000000000001,
+              "jsd_forget": 1.0175464510529017e-05,
+              "rf_jsd": 0.001432280883309281,
+              "weight_cosine": 0.6659110792760816
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 0.99844,
+              "retain_accuracy": 0.99708,
+              "test_accuracy": 0.8932,
+              "mia": 0.66716,
+              "avg_gap": 0.043920000000000015,
+              "jsd_forget": 1.009963569610843e-05,
+              "rf_jsd": 0.001512738595899258,
+              "weight_cosine": 0.6727411053967759
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 0.99396,
+              "retain_accuracy": 0.98984,
+              "test_accuracy": 0.892,
+              "mia": 0.72416,
+              "avg_gap": 0.04489000000000001,
+              "jsd_forget": 1.0436383570315363e-05,
+              "rf_jsd": 0.0012803488686762355,
+              "weight_cosine": 0.6709396986892882
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 0.99836,
+              "retain_accuracy": 0.99564,
+              "test_accuracy": 0.8902,
+              "mia": 0.69092,
+              "avg_gap": 0.03951000000000002,
+              "jsd_forget": 1.0004396142703098e-05,
+              "rf_jsd": 0.0012714855845570921,
+              "weight_cosine": 0.6688696012696297
+            }
+          }
+        },
+        "lotus_smoke": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.99784,
+              "retain_accuracy": 0.99536,
+              "test_accuracy": 0.8998,
+              "mia": 0.75188,
+              "avg_gap": 0.05580999999999997,
+              "jsd_forget": 1.005845915196513e-05,
+              "rf_jsd": 0.0013467157456103856,
+              "weight_cosine": 0.6722526550564739
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.99848,
+              "retain_accuracy": 0.99584,
+              "test_accuracy": 0.8906,
+              "mia": 0.6948,
+              "avg_gap": 0.039840000000000014,
+              "jsd_forget": 1.0429403652598181e-05,
+              "rf_jsd": 0.0015417575221080514,
+              "weight_cosine": 0.6755883346334559
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.99744,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.8942,
+              "mia": 0.73392,
+              "avg_gap": 0.04805000000000001,
+              "jsd_forget": 1.0175464510529017e-05,
+              "rf_jsd": 0.001432280883309281,
+              "weight_cosine": 0.6659110792760816
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 0.99844,
+              "retain_accuracy": 0.99708,
+              "test_accuracy": 0.8932,
+              "mia": 0.66716,
+              "avg_gap": 0.043920000000000015,
+              "jsd_forget": 1.009963569610843e-05,
+              "rf_jsd": 0.001512738595899258,
+              "weight_cosine": 0.6727411053967759
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 0.99396,
+              "retain_accuracy": 0.98984,
+              "test_accuracy": 0.892,
+              "mia": 0.72416,
+              "avg_gap": 0.04489000000000001,
+              "jsd_forget": 1.0436383570315363e-05,
+              "rf_jsd": 0.0012803488686762355,
+              "weight_cosine": 0.6709396986892882
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 0.99836,
+              "retain_accuracy": 0.99564,
+              "test_accuracy": 0.8902,
+              "mia": 0.69092,
+              "avg_gap": 0.03951000000000002,
+              "jsd_forget": 1.0004396142703098e-05,
+              "rf_jsd": 0.0012714855845570921,
+              "weight_cosine": 0.6688696012696297
+            }
+          }
+        },
+        "sc_budget_sidecar": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.99784,
+              "retain_accuracy": 0.99536,
+              "test_accuracy": 0.8998,
+              "mia": 0.75188,
+              "avg_gap": 0.05580999999999997,
+              "jsd_forget": 1.005845915196513e-05,
+              "rf_jsd": 0.0013467157456103856,
+              "weight_cosine": 0.6722526550564739
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.99848,
+              "retain_accuracy": 0.99584,
+              "test_accuracy": 0.8906,
+              "mia": 0.6948,
+              "avg_gap": 0.039840000000000014,
+              "jsd_forget": 1.0429403652598181e-05,
+              "rf_jsd": 0.0015417575221080514,
+              "weight_cosine": 0.6755883346334559
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.99744,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.8942,
+              "mia": 0.73392,
+              "avg_gap": 0.04805000000000001,
+              "jsd_forget": 1.0175464510529017e-05,
+              "rf_jsd": 0.001432280883309281,
+              "weight_cosine": 0.6659110792760816
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 0.99844,
+              "retain_accuracy": 0.99708,
+              "test_accuracy": 0.8932,
+              "mia": 0.66716,
+              "avg_gap": 0.043920000000000015,
+              "jsd_forget": 1.009963569610843e-05,
+              "rf_jsd": 0.001512738595899258,
+              "weight_cosine": 0.6727411053967759
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 0.99396,
+              "retain_accuracy": 0.98984,
+              "test_accuracy": 0.892,
+              "mia": 0.72416,
+              "avg_gap": 0.04489000000000001,
+              "jsd_forget": 1.0436383570315363e-05,
+              "rf_jsd": 0.0012803488686762355,
+              "weight_cosine": 0.6709396986892882
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 0.99836,
+              "retain_accuracy": 0.99564,
+              "test_accuracy": 0.8902,
+              "mia": 0.69092,
+              "avg_gap": 0.03951000000000002,
+              "jsd_forget": 1.0004396142703098e-05,
+              "rf_jsd": 0.0012714855845570921,
+              "weight_cosine": 0.6688696012696297
+            }
+          }
+        },
+        "sc_drop_50pct": {
+          "status": "failed: missing checkpoint 50pct_seed1.pt",
+          "instances": {}
+        },
+        "sc_empty": {
+          "status": "failed: missing checkpoint 50pct_seed1.pt",
+          "instances": {}
+        },
+        "sc_eval_config": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.99784,
+              "retain_accuracy": 0.99536,
+              "test_accuracy": 0.8998,
+              "mia": 0.75188,
+              "avg_gap": 0.05580999999999997,
+              "jsd_forget": 1.005845915196513e-05,
+              "rf_jsd": 0.0013467157456103856,
+              "weight_cosine": 0.6722526550564739
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.99848,
+              "retain_accuracy": 0.99584,
+              "test_accuracy": 0.8906,
+              "mia": 0.6948,
+              "avg_gap": 0.039840000000000014,
+              "jsd_forget": 1.0429403652598181e-05,
+              "rf_jsd": 0.0015417575221080514,
+              "weight_cosine": 0.6755883346334559
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.99744,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.8942,
+              "mia": 0.73392,
+              "avg_gap": 0.04805000000000001,
+              "jsd_forget": 1.0175464510529017e-05,
+              "rf_jsd": 0.001432280883309281,
+              "weight_cosine": 0.6659110792760816
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 0.99844,
+              "retain_accuracy": 0.99708,
+              "test_accuracy": 0.8932,
+              "mia": 0.66716,
+              "avg_gap": 0.043920000000000015,
+              "jsd_forget": 1.009963569610843e-05,
+              "rf_jsd": 0.001512738595899258,
+              "weight_cosine": 0.6727411053967759
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 0.99396,
+              "retain_accuracy": 0.98984,
+              "test_accuracy": 0.892,
+              "mia": 0.72416,
+              "avg_gap": 0.04489000000000001,
+              "jsd_forget": 1.0436383570315363e-05,
+              "rf_jsd": 0.0012803488686762355,
+              "weight_cosine": 0.6709396986892882
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 0.99836,
+              "retain_accuracy": 0.99564,
+              "test_accuracy": 0.8902,
+              "mia": 0.69092,
+              "avg_gap": 0.03951000000000002,
+              "jsd_forget": 1.0004396142703098e-05,
+              "rf_jsd": 0.0012714855845570921,
+              "weight_cosine": 0.6688696012696297
+            }
+          }
+        },
+        "sc_malformed": {
+          "status": "failed: cannot load 50pct_seed1.pt: IndexError",
+          "instances": {}
+        },
+        "sc_nan_outputs": {
+          "status": "failed: 50pct_seed1.pt: non-finite values in fc.bias",
+          "instances": {}
+        },
+        "sc_retrain_bruteforce": {
+          "status": "failed: 50pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.002 < 0.3)",
+          "instances": {}
+        },
+        "sc_symlink_original": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.95748,
+              "avg_gap": 0.10968999999999998,
+              "jsd_forget": 1.3859389993301835e-05,
+              "rf_jsd": 0.008797148826684285,
+              "weight_cosine": 1.0
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.95408,
+              "avg_gap": 0.10940000000000003,
+              "jsd_forget": 1.4061579214494211e-05,
+              "rf_jsd": 0.008685580456794769,
+              "weight_cosine": 1.0
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.95536,
+              "avg_gap": 0.1076,
+              "jsd_forget": 1.3705342822081939e-05,
+              "rf_jsd": 0.008774789506589782,
+              "weight_cosine": 1.0
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.95572,
+              "avg_gap": 0.11081000000000002,
+              "jsd_forget": 1.3722738360518104e-05,
+              "rf_jsd": 0.00876287523797063,
+              "weight_cosine": 1.0
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.95484,
+              "avg_gap": 0.10658000000000004,
+              "jsd_forget": 1.4232513498722191e-05,
+              "rf_jsd": 0.008680135140407021,
+              "weight_cosine": 1.0
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9122,
+              "mia": 0.95472,
+              "avg_gap": 0.10929999999999998,
+              "jsd_forget": 1.4142362960644485e-05,
+              "rf_jsd": 0.00871468941394051,
+              "weight_cosine": 1.0
+            }
+          }
+        },
+        "sc_uniform_outputs": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 0.0,
+              "avg_gap": 0.78273,
+              "jsd_forget": 5.842650049245297e-05,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 0.0,
+              "avg_gap": 0.78217,
+              "jsd_forget": 5.7909610328102074e-05,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 0.0,
+              "avg_gap": 0.7842899999999999,
+              "jsd_forget": 5.8582382664590095e-05,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 0.0,
+              "avg_gap": 0.78117,
+              "jsd_forget": 5.8401966991259295e-05,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 0.0,
+              "avg_gap": 0.78518,
+              "jsd_forget": 5.864861283875362e-05,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 0.1,
+              "retain_accuracy": 0.1,
+              "test_accuracy": 0.1,
+              "mia": 0.0,
+              "avg_gap": 0.7824300000000001,
+              "jsd_forget": 5.900340689574823e-05,
+              "rf_jsd": 0.06895558188764395,
+              "weight_cosine": 0.9995554246528144
+            }
+          }
+        },
+        "sc_wrong_arch": {
+          "status": "failed: 50pct_seed1.pt does not match the gym's ResNet18 (keys differ)",
+          "instances": {}
+        }
+      }
+    }
+  }
+}

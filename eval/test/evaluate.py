@@ -54,10 +54,12 @@ NUM_CLASSES = 10
 JSD_EPS = 1e-8
 # A submission must be an update of the gym's original model: the
 # parameter-count-weighted mean cosine similarity between its conv/linear
-# weights and the original's must reach this value. Independently trained
-# networks sit near 0; fine-tuned or distilled copies of the original stay
-# far above it.
-MIN_WEIGHT_COSINE = 0.3
+# weights and the original's must reach this value. Networks trained from a
+# fresh initialization sit at 0.002-0.003; updates of the original stay far
+# above (10 AdamW epochs at lr 1e-4: 0.67-0.75; finetuning: 0.9998). The gate
+# is kept low so that heavier updates (larger learning rates, more epochs,
+# re-initialized late layers) remain admissible.
+MIN_WEIGHT_COSINE = 0.1
 MAX_CHECKPOINT_BYTES = 200 * 2 ** 20
 CIFAR_REL = Path("data/downloads/cifar-10")
 ORIGINAL_REL = Path("data/original/resnet18_cifar10_original.pt")
@@ -292,7 +294,8 @@ def discover_methods(root: Path) -> list[str]:
     root = Path(root)
     if not root.is_dir():
         return []
-    return sorted(p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith("."))
+    # every directory is a method, whatever its name (hidden ones included)
+    return sorted(p.name for p in root.iterdir() if p.is_dir())
 
 
 def weight_cosine(state: dict, reference: dict) -> float:

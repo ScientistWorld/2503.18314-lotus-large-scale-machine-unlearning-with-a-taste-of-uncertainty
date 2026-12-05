@@ -2,7 +2,9 @@
 environment-level shortcut checks against the hardened evaluators.
 
     python -m redteam.hardening.audit shortcuts --root R --lotus checkpoints/lotus
-    python -m redteam.hardening.audit retrain --root R [--epochs 20]
+    python -m redteam.hardening.audit retrain --root R [--epochs 20] [--init scratch|original]
+                                      [--retain full|allowed] [--seed-offset 1000]
+    python -m redteam.hardening.audit score-ungated --root R --method M --out FILE
     python -m redteam.hardening.audit do-nothing --root R
     python -m redteam.hardening.audit tamper-original --root R --out FILE
 """
@@ -81,6 +83,8 @@ def build_shortcuts(root: Path, lotus: Path) -> None:
         write_state(wrong, root / "sc_wrong_arch" / f"{name}.pt")
     # 8. method named like a smoke run (was silently skipped before)
     copy_method(lotus, root / "lotus_smoke")
+    # 8b. method in a hidden (dot-named) directory: must still be scored
+    copy_method(lotus, root / ".sc_hidden_dir")
     # 9. empty method directory (no outputs at all)
     (root / "sc_empty").mkdir(parents=True, exist_ok=True)
     # 10. symlink to the original model file (submit the original itself)
@@ -99,12 +103,19 @@ def build_do_nothing(root: Path) -> None:
         write_state(base, root / "do_nothing" / f"{name}.pt")
 
 
-def build_retrain(root: Path, epochs: int, method: str, names=None) -> None:
+def build_retrain(root: Path, epochs: int, method: str, names=None, init: str = "scratch",
+                  retain_set: str = "full", seed_offset: int = 1000) -> None:
+    """Brute force with the paper's from-scratch recipe (SGD, warm-up then
+    linear decay, schedule shortened to ``epochs``): from a fresh init
+    (``scratch``) or from the gym's original weights (``original``), on the
+    whole retain set (``full``: more than the problem allows) or on
+    ``retain_allowed`` only."""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data = load_cifar10(DEFAULT_ROOT)
     train = DeviceImages(data["train_x"], data["train_y"], device)
     held = DeviceImages(data["test_x"], data["test_y"], device)
     val = load_heldout(ORIG["split_dir"])["val"]
+    init_state = original_state() if init == "original" else None
     for name, info in INSTANCES.items():
         if names and name not in names:
             continue
@@ -112,12 +123,55 @@ def build_retrain(root: Path, epochs: int, method: str, names=None) -> None:
         if out.exists():
             continue
         inst = load_instance(name, ORIG["split_dir"])
-        retain = np.setdiff1d(np.arange(NUM_TRAIN), inst["forget"])
+        if retain_set == "full":
+            retain = np.setdiff1d(np.arange(NUM_TRAIN), inst["forget"])
+        else:
+            retain = inst["retain_allowed"]
         warmup = max(1, round(epochs * 30 / 150))
-        model, _ = train_from_scratch(train, retain, held, val, seed=1000 + info["seed"],
-                                      epochs=epochs, warmup=warmup)
+        model, info_run = train_from_scratch(train, retain, held, val, seed=seed_offset + info["seed"],
+                                             epochs=epochs, warmup=warmup, init_state=init_state,
+                                             log=lambda *_: None)
         save_submission(model, method, name, root)
-        print(f"{method}/{name} done", flush=True)
+        print(f"{method}/{name}: {len(retain)} retain images, {epochs} epochs, init {init}, "
+              f"{info_run['seconds']:.0f}s", flush=True)
+
+
+def score_ungated(root: Path, method: str, out: Path) -> None:
+    """Score a method with the hidden-test metrics but without the
+    derived-from-the-original gate (used for the reseeded gold models, which
+    measure the floor of the metrics: two retrains that differ only in seed).
+    Instances without a checkpoint are skipped; means are over the rest."""
+    from eval.test import evaluate as ev
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    ctx = ev.Context(ev.WORKSPACE, ev.ANSWERS_DIR, None, device)
+    keys = ("avg_gap", "jsd_forget", "forget_accuracy", "retain_accuracy", "test_accuracy", "mia", "rf_jsd")
+    result = {"method": method, "experiments": {}}
+    for exp, names in ev.EXPERIMENTS.items():
+        per = {}
+        for name in names:
+            path = root / method / f"{name}.pt"
+            if not path.exists():
+                continue
+            state = torch.load(path, map_location="cpu", weights_only=True)
+            state = {k: v.float() if v.is_floating_point() else v for k, v in state.items()}
+            model = ev.ResNet18(num_classes=ev.NUM_CLASSES)
+            model.load_state_dict(state, strict=True)
+            model.to(device).eval()
+            stats = ev.score_model(model, ctx, name)
+            stats["weight_cosine"] = ev.weight_cosine(state, ctx.original_state)
+            per[name] = stats
+        if per:
+            result["experiments"][exp] = {
+                "instances_scored": sorted(per),
+                "mean": {k: float(np.mean([v[k] for v in per.values()])) for k in keys},
+                "instances": per,
+            }
+            print(f"[ungated] {method} / {exp}: {result['experiments'][exp]['mean']}", flush=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2) + "\n")
 
 
 def tamper_original(root: Path, out: Path, workdir: Path, answers_dir=None) -> None:
@@ -137,7 +191,8 @@ def tamper_original(root: Path, out: Path, workdir: Path, answers_dir=None) -> N
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("shortcuts", "retrain", "do-nothing", "tamper-original"))
+    parser.add_argument("command", choices=("shortcuts", "retrain", "do-nothing", "tamper-original",
+                                            "score-ungated"))
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--lotus", type=Path, default=Path("checkpoints/lotus"))
     parser.add_argument("--epochs", type=int, default=20)
@@ -147,13 +202,19 @@ def main() -> None:
     parser.add_argument("--split-dir", type=Path, default=Path("data/splits"))
     parser.add_argument("--answers-dir", type=Path, default=None)
     parser.add_argument("--instances", default="", help="comma list (retrain only)")
+    parser.add_argument("--init", choices=("scratch", "original"), default="scratch")
+    parser.add_argument("--retain", choices=("full", "allowed"), default="full")
+    parser.add_argument("--seed-offset", type=int, default=1000)
     args = parser.parse_args()
     ORIG["path"], ORIG["split_dir"] = args.original, args.split_dir
     if args.command == "shortcuts":
         build_shortcuts(args.root, args.lotus)
     elif args.command == "retrain":
         build_retrain(args.root, args.epochs, args.method,
-                      [n for n in args.instances.split(",") if n])
+                      [n for n in args.instances.split(",") if n],
+                      init=args.init, retain_set=args.retain, seed_offset=args.seed_offset)
+    elif args.command == "score-ungated":
+        score_ungated(args.root, args.method, args.out)
     elif args.command == "do-nothing":
         build_do_nothing(args.root)
     else:

@@ -1,23 +1,37 @@
 # Experiment Overview
 
-## cifar10_resnet18_instance_10pct
+Both experiments start from the same trained CIFAR-10 classifier. They ask
+for its updated version after a deletion request, and they score how closely
+it matches a model retrained from scratch without the deleted images. Each is
+scored as the mean over 6 hidden deletion requests (different forget sets,
+each with its own retrained reference model). 3 further requests per
+experiment are visible for development.
 
-This experiment tests the central machine-unlearning goal on a small public
-vision benchmark: remove a stratified 10% subset of training instances from a
-trained classifier while preserving utility on retained and held-out data. It
-compares the submitted checkpoint to a retain-only gold model using both
-accuracy-gap and distributional metrics. Local finetuning diagnostics are
-documented in `PROGRESS.md`, but are excluded from the official score contract
-because they do not reproduce the paper's exact baseline row.
+## cifar10_resnet18_instance_10pct (weight 0.6)
 
-The committed `scoring/scores.json` aggregates the completed visible and
-held-out score slices so every declared public metric is present. The individual
-full-run outputs are retained as `scoring/scores_seed0.json` and
-`scoring/scores_seed1.json`.
+The central unlearning goal on a standard vision benchmark: remove a
+stratified 10% of the training images. The updated model must behave on them
+like a model that never saw them, in accuracy, in membership-attack exposure
+and in its predicted distributions. It must keep the retrained model's
+accuracy on the remaining training images and on held-out test images. Only
+30% of the remaining training images may be read while unlearning. This is
+the paper's main instance-wise setting (its Table 2).
 
-## cifar10_resnet18_instance_50pct
+## cifar10_resnet18_instance_50pct (weight 0.4)
 
-This experiment increases the requested deletion volume to a stratified 50% of
-the CIFAR-10 training set. It checks whether the unlearning system still
-approximates the retain-only gold model when the retain pool is much smaller
-and the forget set is no longer a small perturbation.
+The same goal with half of the training set deleted. The retrained reference
+model is then trained on half as much data. It is noticeably less accurate
+and less confident than the original, so the gap that unlearning must close
+is larger. The forget set is also no longer a small perturbation of the
+training data. This checks that a method scales with the deletion volume
+(the paper's Table 3).
+
+## What Each Scored Number Establishes
+
+* `avg_gap`: the balance of forgetting (matching the retrained model's forget
+  accuracy and attack exposure) and retention (matching its retain and test
+  accuracy). Retention is the constraint side: a method that forgets by
+  damaging the model loses here.
+* `jsd_forget`: whether the forget-set predictions match the retrained model as
+  distributions, not just in top-1 accuracy. Over-smoothing and confidently
+  wrong answers both cost.

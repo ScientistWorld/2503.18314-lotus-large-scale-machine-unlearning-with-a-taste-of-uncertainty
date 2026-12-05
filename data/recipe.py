@@ -54,6 +54,7 @@ def train_from_scratch(
     weight_decay: float = 5e-4,
     warmup: int = 30,
     patience: int | None = None,
+    init_state: dict | None = None,
     log=print,
 ):
     device = train_images.device
@@ -64,6 +65,8 @@ def train_from_scratch(
     gen_dev = torch.Generator(device=device).manual_seed(seed + 1)
 
     model = ResNet18(num_classes=10).to(device)
+    if init_state is not None:  # start from given weights instead of a fresh init
+        model.load_state_dict(init_state, strict=True)
     optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=momentum,
                                 weight_decay=weight_decay)
     warmup = max(1, min(warmup, epochs - 1)) if epochs > 1 else 1
