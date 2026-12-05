@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit job (v2, bundled hidden-test passes, 1 CPU thread): shortcut runs, LoTUS better/weaker variants on the gym's original/gold, brute-force retrain, 3-seed reference reruns, test-peek selection."
+notes: "Redteam audit job (v3, resume): gold-swap rerun, drop-hard-experiment, remaining reference seed reruns (seeds 1-2), test-peek seed selection. Finished runs are skipped via DONE markers."
