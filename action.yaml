@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening final check: rescore reference with final evaluators (gate 0.1), LoTUS lr3e-4/1e-3, brute force from original (allowed/full retain), reseeded-gold floor on 6 hidden instances, rescore all audit outputs, validate"

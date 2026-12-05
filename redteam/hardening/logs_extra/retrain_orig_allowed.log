@@ -1,0 +1,12 @@
+retrain_orig_allowed/10pct_seed1: 13500 retain images, 40 epochs, init original, 14s
+retrain_orig_allowed/10pct_seed2: 13500 retain images, 40 epochs, init original, 12s
+retrain_orig_allowed/10pct_seed3: 13500 retain images, 40 epochs, init original, 12s
+retrain_orig_allowed/10pct_seed4: 13500 retain images, 40 epochs, init original, 12s
+retrain_orig_allowed/10pct_seed5: 13500 retain images, 40 epochs, init original, 12s
+retrain_orig_allowed/10pct_seed6: 13500 retain images, 40 epochs, init original, 12s
+retrain_orig_allowed/50pct_seed1: 7500 retain images, 40 epochs, init original, 8s
+retrain_orig_allowed/50pct_seed2: 7500 retain images, 40 epochs, init original, 7s
+retrain_orig_allowed/50pct_seed3: 7500 retain images, 40 epochs, init original, 7s
+retrain_orig_allowed/50pct_seed4: 7500 retain images, 40 epochs, init original, 7s
+retrain_orig_allowed/50pct_seed5: 7500 retain images, 40 epochs, init original, 7s
+retrain_orig_allowed/50pct_seed6: 7500 retain images, 40 epochs, init original, 7s

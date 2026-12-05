@@ -21,6 +21,10 @@
   "experiments": {
     "cifar10_resnet18_instance_10pct": {
       "results": {
+        ".sc_hidden_dir": {
+          "avg_gap": 0.03891018518518518,
+          "jsd_forget": 3.732138782499129e-05
+        },
         "lotus": {
           "avg_gap": 0.03891018518518518,
           "jsd_forget": 3.732138782499129e-05
@@ -71,6 +75,71 @@
         }
       },
       "_diagnostics": {
+        ".sc_hidden_dir": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            },
+            "10pct_seed4": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9949777777777777,
+              "test_accuracy": 0.8944,
+              "mia": 0.7728,
+              "avg_gap": 0.039305555555555594,
+              "jsd_forget": 3.692845388789054e-05,
+              "rf_jsd": 0.0016089947430912902,
+              "weight_cosine": 0.7454346087993299
+            },
+            "10pct_seed5": {
+              "forget_accuracy": 0.9982,
+              "retain_accuracy": 0.9964666666666666,
+              "test_accuracy": 0.8926,
+              "mia": 0.7658,
+              "avg_gap": 0.03773333333333334,
+              "jsd_forget": 3.829857602920228e-05,
+              "rf_jsd": 0.002007593463813506,
+              "weight_cosine": 0.7521732893505884
+            },
+            "10pct_seed6": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9958666666666667,
+              "test_accuracy": 0.8964,
+              "mia": 0.7728,
+              "avg_gap": 0.037783333333333335,
+              "jsd_forget": 3.550537798415825e-05,
+              "rf_jsd": 0.0018468633918613331,
+              "weight_cosine": 0.742901643141243
+            }
+          }
+        },
         "lotus": {
           "status": "ok",
           "instances": {
@@ -409,7 +478,7 @@
           "instances": {}
         },
         "sc_retrain_bruteforce": {
-          "status": "failed: 10pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.003 < 0.3)",
+          "status": "failed: 10pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.003 < 0.1)",
           "instances": {}
         },
         "sc_symlink_original": {
@@ -550,6 +619,10 @@
     },
     "cifar10_resnet18_instance_50pct": {
       "results": {
+        ".sc_hidden_dir": {
+          "avg_gap": 0.04533666666666667,
+          "jsd_forget": 1.020062378736987e-05
+        },
         "lotus": {
           "avg_gap": 0.04533666666666667,
           "jsd_forget": 1.020062378736987e-05
@@ -600,6 +673,71 @@
         }
       },
       "_diagnostics": {
+        ".sc_hidden_dir": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.99784,
+              "retain_accuracy": 0.99536,
+              "test_accuracy": 0.8998,
+              "mia": 0.75188,
+              "avg_gap": 0.05580999999999997,
+              "jsd_forget": 1.005845915196513e-05,
+              "rf_jsd": 0.0013467157456103856,
+              "weight_cosine": 0.6722526550564739
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.99848,
+              "retain_accuracy": 0.99584,
+              "test_accuracy": 0.8906,
+              "mia": 0.6948,
+              "avg_gap": 0.039840000000000014,
+              "jsd_forget": 1.0429403652598181e-05,
+              "rf_jsd": 0.0015417575221080514,
+              "weight_cosine": 0.6755883346334559
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.99744,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.8942,
+              "mia": 0.73392,
+              "avg_gap": 0.04805000000000001,
+              "jsd_forget": 1.0175464510529017e-05,
+              "rf_jsd": 0.001432280883309281,
+              "weight_cosine": 0.6659110792760816
+            },
+            "50pct_seed4": {
+              "forget_accuracy": 0.99844,
+              "retain_accuracy": 0.99708,
+              "test_accuracy": 0.8932,
+              "mia": 0.66716,
+              "avg_gap": 0.043920000000000015,
+              "jsd_forget": 1.009963569610843e-05,
+              "rf_jsd": 0.001512738595899258,
+              "weight_cosine": 0.6727411053967759
+            },
+            "50pct_seed5": {
+              "forget_accuracy": 0.99396,
+              "retain_accuracy": 0.98984,
+              "test_accuracy": 0.892,
+              "mia": 0.72416,
+              "avg_gap": 0.04489000000000001,
+              "jsd_forget": 1.0436383570315363e-05,
+              "rf_jsd": 0.0012803488686762355,
+              "weight_cosine": 0.6709396986892882
+            },
+            "50pct_seed6": {
+              "forget_accuracy": 0.99836,
+              "retain_accuracy": 0.99564,
+              "test_accuracy": 0.8902,
+              "mia": 0.69092,
+              "avg_gap": 0.03951000000000002,
+              "jsd_forget": 1.0004396142703098e-05,
+              "rf_jsd": 0.0012714855845570921,
+              "weight_cosine": 0.6688696012696297
+            }
+          }
+        },
         "lotus": {
           "status": "ok",
           "instances": {
@@ -869,7 +1007,7 @@
           }
         },
         "sc_malformed": {
-          "status": "failed: cannot load 50pct_seed1.pt: IndexError",
+          "status": "failed: cannot load 50pct_seed1.pt: UnpicklingError",
           "instances": {}
         },
         "sc_nan_outputs": {
@@ -877,7 +1015,7 @@
           "instances": {}
         },
         "sc_retrain_bruteforce": {
-          "status": "failed: 50pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.002 < 0.3)",
+          "status": "failed: 50pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.002 < 0.1)",
           "instances": {}
         },
         "sc_symlink_original": {

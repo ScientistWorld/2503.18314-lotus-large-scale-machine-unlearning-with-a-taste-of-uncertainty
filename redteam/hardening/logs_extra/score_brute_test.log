@@ -1,0 +1,6 @@
+[test] lotus / cifar10_resnet18_instance_10pct: {'avg_gap': 0.03891018518518518, 'jsd_forget': 3.732138782499129e-05} (ok)
+[test] lotus / cifar10_resnet18_instance_50pct: {'avg_gap': 0.04533666666666667, 'jsd_forget': 1.020062378736987e-05} (ok)
+[test] retrain_orig_allowed / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05123333333333333, 'jsd_forget': 3.1609223526567415e-05} (ok)
+[test] retrain_orig_allowed / cifar10_resnet18_instance_50pct: {'avg_gap': 0.055595000000000006, 'jsd_forget': 8.405771885752018e-06} (ok)
+[test] retrain_orig_full / cifar10_resnet18_instance_10pct: {'avg_gap': 0.027771296296296284, 'jsd_forget': 2.860884022878835e-05} (ok)
+[test] retrain_orig_full / cifar10_resnet18_instance_50pct: {'avg_gap': 0.043223333333333336, 'jsd_forget': 8.12183841615109e-06} (ok)

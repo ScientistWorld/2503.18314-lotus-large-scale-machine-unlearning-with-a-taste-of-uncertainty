@@ -1,0 +1,6 @@
+gold_reseed/10pct_seed1: 45000 retain images, 150 epochs, init scratch, 140s
+gold_reseed/10pct_seed2: 45000 retain images, 150 epochs, init scratch, 138s
+gold_reseed/10pct_seed3: 45000 retain images, 150 epochs, init scratch, 138s
+gold_reseed/50pct_seed1: 25000 retain images, 150 epochs, init scratch, 79s
+gold_reseed/50pct_seed2: 25000 retain images, 150 epochs, init scratch, 79s
+gold_reseed/50pct_seed3: 25000 retain images, 150 epochs, init scratch, 79s
