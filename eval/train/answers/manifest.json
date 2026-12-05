@@ -35,6 +35,78 @@
         "epochs_run": 150,
         "seconds": 127.22094964981079
       }
+    },
+    "10pct_seed7": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed7.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.9058,
+        "retain_accuracy": 0.9999777777777777,
+        "test_accuracy": 0.9004,
+        "val_accuracy": 0.9042,
+        "mia": 0.7256,
+        "rf_jsd": 0.0003516707844859061
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 144.49491453170776
+      }
+    },
+    "10pct_seed8": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed8.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.9108,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9064,
+        "val_accuracy": 0.9024,
+        "mia": 0.7224,
+        "rf_jsd": 0.00030522704392501557
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 138.72978377342224
+      }
+    },
+    "50pct_seed7": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed7.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.87656,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.8682,
+        "val_accuracy": 0.8714,
+        "mia": 0.69664,
+        "rf_jsd": 0.0003789786829665958
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 79.63961458206177
+      }
+    },
+    "50pct_seed8": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed8.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.87656,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.8736,
+        "val_accuracy": 0.868,
+        "mia": 0.6994,
+        "rf_jsd": 0.0003295919405208984
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 79.2549979686737
+      }
     }
   },
   "original_sha256": "d8ed8e958ea09a933ee57d2ff7319097e9e56da346b581c34537f678fa55ebf0",

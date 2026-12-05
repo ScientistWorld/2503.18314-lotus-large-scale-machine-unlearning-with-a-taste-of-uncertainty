@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 3 resume (worker node died): assets and alpha search done; continue LoTUS reference 50pct, finetune, variants/shortcuts through hidden test, final scores."
+notes: "Hardening job 4: add hidden seeds 4-6 and dev seeds 7-8 (golds), re-run alpha search on 3 dev instances, extend reference/baseline/variants to new instances, reruns of 5ep/1ep variants, rescore everything with fixed JSD bound, final scores."

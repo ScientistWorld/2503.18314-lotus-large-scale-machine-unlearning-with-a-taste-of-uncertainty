@@ -4,31 +4,31 @@
   "grid": {
     "2": {
       "dev_avg_gap": {
-        "cifar10_resnet18_instance_10pct": 0.08371666666666666,
-        "cifar10_resnet18_instance_50pct": 0.09376999999999999
+        "cifar10_resnet18_instance_10pct": 0.0731648148148148,
+        "cifar10_resnet18_instance_50pct": 0.08456000000000001
       },
-      "weighted": 0.087738
+      "weighted": 0.07772288888888888
     },
     "4": {
       "dev_avg_gap": {
-        "cifar10_resnet18_instance_10pct": 0.07782222222222218,
-        "cifar10_resnet18_instance_50pct": 0.0902
+        "cifar10_resnet18_instance_10pct": 0.06916481481481478,
+        "cifar10_resnet18_instance_50pct": 0.07950666666666666
       },
-      "weighted": 0.08277333333333331
+      "weighted": 0.07330155555555554
     },
     "8": {
       "dev_avg_gap": {
-        "cifar10_resnet18_instance_10pct": 0.04336111111111107,
-        "cifar10_resnet18_instance_50pct": 0.05501
+        "cifar10_resnet18_instance_10pct": 0.03899629629629627,
+        "cifar10_resnet18_instance_50pct": 0.048206666666666655
       },
-      "weighted": 0.04802066666666664
+      "weighted": 0.042680444444444424
     },
     "16": {
       "dev_avg_gap": {
-        "cifar10_resnet18_instance_10pct": 0.10832777777777776,
-        "cifar10_resnet18_instance_50pct": 0.09312999999999999
+        "cifar10_resnet18_instance_10pct": 0.10418703703703704,
+        "cifar10_resnet18_instance_50pct": 0.09727666666666666
       },
-      "weighted": 0.10224866666666665
+      "weighted": 0.1014228888888889
     }
   }
 }

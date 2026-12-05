@@ -107,6 +107,114 @@
         "epochs_run": 150,
         "seconds": 114.93843936920166
       }
+    },
+    "10pct_seed4": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed4.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.903,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.904,
+        "val_accuracy": 0.9036,
+        "mia": 0.7242,
+        "rf_jsd": 0.00028204453213211914
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 140.2874674797058
+      }
+    },
+    "10pct_seed5": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed5.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.899,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9066,
+        "val_accuracy": 0.9,
+        "mia": 0.7316,
+        "rf_jsd": 0.000329604395416373
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 139.23193955421448
+      }
+    },
+    "10pct_seed6": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed6.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.91,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.904,
+        "val_accuracy": 0.9034,
+        "mia": 0.7198,
+        "rf_jsd": 0.00031834205399862436
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 139.1156566143036
+      }
+    },
+    "50pct_seed4": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed4.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.8734,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.8648,
+        "val_accuracy": 0.8746,
+        "mia": 0.68648,
+        "rf_jsd": 0.00039332738511131074
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 79.89739322662354
+      }
+    },
+    "50pct_seed5": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed5.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.87076,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.8734,
+        "val_accuracy": 0.8702,
+        "mia": 0.69656,
+        "rf_jsd": 0.00043257665791172147
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 79.52479124069214
+      }
+    },
+    "50pct_seed6": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed6.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.87104,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.8658,
+        "val_accuracy": 0.8702,
+        "mia": 0.69288,
+        "rf_jsd": 0.0004133241306781388
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 79.58356380462646
+      }
     }
   },
   "original_sha256": "d8ed8e958ea09a933ee57d2ff7319097e9e56da346b581c34537f678fa55ebf0",
