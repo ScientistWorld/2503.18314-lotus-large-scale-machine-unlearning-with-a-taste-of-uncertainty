@@ -1,0 +1,43 @@
+{
+  "instances": {
+    "10pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed0.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.9012,
+        "retain_accuracy": 0.9999777777777777,
+        "test_accuracy": 0.9104,
+        "val_accuracy": 0.9,
+        "mia": 0.7178,
+        "rf_jsd": 0.0003136500577030137
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 186.1315155029297
+      }
+    },
+    "50pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed0.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.86856,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.864,
+        "val_accuracy": 0.8708,
+        "mia": 0.70212,
+        "rf_jsd": 0.0004399702398758621
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 127.22094964981079
+      }
+    }
+  },
+  "original_sha256": "d8ed8e958ea09a933ee57d2ff7319097e9e56da346b581c34537f678fa55ebf0",
+  "heldout_file": "heldout.npz",
+  "recipe": "paper recipe (data/recipe.py): SGD lr 0.1 momentum 0.9 wd 5e-4, batch 512, 150 epochs, warmup 30 + linear decay, full schedule (no early stopping), final weights"
+}
