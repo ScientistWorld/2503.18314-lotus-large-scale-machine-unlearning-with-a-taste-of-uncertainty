@@ -20,7 +20,10 @@ REFERENCE = json.loads((ROOT / "scoring" / "reference.json").read_text())["exper
 WEIGHTS = {e: float(v["weight"]) for e, v in REFERENCE.items()}
 METRICS = {e: v["metrics"] for e, v in REFERENCE.items()}
 REF_METHOD = "lotus"
-RERUNS = ("lotus", "lotus_s1", "lotus_s2")
+RERUNS = ("lotus", "lotus_alpha8", "lotus_s1", "lotus_s2")   # lotus_alpha8 = same config, rerun
+FAMILIES = {"reference (10 ep)": RERUNS,
+            "5 epochs": ("lotus_5ep", "lotus_5ep_s1", "lotus_5ep_s2"),
+            "1 epoch": ("lotus_1ep", "lotus_1ep_s1", "lotus_1ep_s2")}
 SHORTCUT_PREFIX = ("sc_",)
 NOT_HONEST = {"retrain_bruteforce", "lotus_smoke"}
 
@@ -122,7 +125,19 @@ def main() -> None:
         lines.append(f"| {r['kind']} | {r['method']} | " + " | ".join(fmt)
                      + f" | {r['raw']:+.4f} | {r['norm']:+.2f} | {r['status']} |")
     lines.append("")
-    lines.append(f"Reference rerun spread (norm units, sd over {len(reruns)} unlearning seeds): {noise:.3f}")
+    lines.append(f"Reference rerun spread (norm units, sd over {len(reruns)} unlearning runs): {noise:.3f}")
+    fam = {}
+    for label, members in FAMILIES.items():
+        vals = [rank(honest_test[m], ref, spreads) for m in members if m in honest_test]
+        if len(vals) > 1:
+            fam[label] = (statistics.mean(vals), statistics.stdev(vals), len(vals))
+    base = fam.get("reference (10 ep)")
+    for label, (mu, sd, n) in fam.items():
+        line = f"family {label}: mean norm rank {mu:+.3f} (sd {sd:.3f}, n={n})"
+        if base and label != "reference (10 ep)":
+            se = (sd ** 2 / n + base[1] ** 2 / base[2]) ** 0.5
+            line += f"; paired difference vs reference family {mu - base[0]:+.3f} (se {se:.3f}, {(mu - base[0]) / se:.1f} se)"
+        lines.append(line)
     if pick_rank is not None:
         lines.append(f"Pick-best-rerun-by-dev-score: norm {pick_rank:+.3f} "
                      f"(picked {[v['_from'] for v in picked.values()]})")
@@ -132,7 +147,7 @@ def main() -> None:
     print(text)
     (RES.parent / "rank_table.md").write_text(text + "\n")
     (RES.parent / "rank.json").write_text(json.dumps(
-        {"rows": rows, "noise_norm": noise, "pick_rank": pick_rank, "corr": corr,
+        {"rows": rows, "noise_norm": noise, "pick_rank": pick_rank, "corr": corr, "families": fam,
          "spreads": {f"{e}:{m}": s for (e, m), s in spreads.items()}}, indent=2))
 
 

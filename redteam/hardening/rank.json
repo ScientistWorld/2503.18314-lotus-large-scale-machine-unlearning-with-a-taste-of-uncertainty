@@ -342,11 +342,18 @@
       "norm": -48.96702707643557
     }
   ],
-  "noise_norm": 0.07426213069610331,
+  "noise_norm": 0.08184100692553176,
   "pick_rank": 0.1215254231594945,
   "corr": {
     "cifar10_resnet18_instance_10pct": 0.9539723683054916,
     "cifar10_resnet18_instance_50pct": 0.9754940091567906
+  },
+  "families": {
+    "reference (10 ep)": [
+      0.06157803708345557,
+      0.09450185475841157,
+      4
+    ]
   },
   "spreads": {
     "cifar10_resnet18_instance_10pct:avg_gap": 0.025005235778691196,

@@ -1,0 +1,185 @@
+{
+  "_split": "test",
+  "_instances": {
+    "cifar10_resnet18_instance_10pct": [
+      "10pct_seed1",
+      "10pct_seed2",
+      "10pct_seed3"
+    ],
+    "cifar10_resnet18_instance_50pct": [
+      "50pct_seed1",
+      "50pct_seed2",
+      "50pct_seed3"
+    ]
+  },
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "finetune": {
+          "avg_gap": 0.07806851851851852,
+          "jsd_forget": 5.1932246338444757e-05
+        },
+        "lotus": {
+          "avg_gap": 0.039546296296296274,
+          "jsd_forget": 3.773197301623222e-05
+        }
+      },
+      "_diagnostics": {
+        "finetune": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.91,
+              "mia": 0.9338,
+              "avg_gap": 0.07705000000000001,
+              "jsd_forget": 4.992199422186166e-05,
+              "rf_jsd": 0.008895342399780692,
+              "weight_cosine": 0.9998453209434969
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 0.9999777777777777,
+              "test_accuracy": 0.9082,
+              "mia": 0.9278,
+              "avg_gap": 0.07585,
+              "jsd_forget": 5.286314689106753e-05,
+              "rf_jsd": 0.008731645213949393,
+              "weight_cosine": 0.9998540230210561
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9106,
+              "mia": 0.9428,
+              "avg_gap": 0.08130555555555555,
+              "jsd_forget": 5.301159790240509e-05,
+              "rf_jsd": 0.00885249439480122,
+              "weight_cosine": 0.9998498349882052
+            }
+          }
+        },
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed1": {
+              "forget_accuracy": 0.9976,
+              "retain_accuracy": 0.9959111111111111,
+              "test_accuracy": 0.891,
+              "mia": 0.7024,
+              "avg_gap": 0.03317222222222224,
+              "jsd_forget": 3.6588579332579735e-05,
+              "rf_jsd": 0.0018138627297284737,
+              "weight_cosine": 0.7498774397824854
+            },
+            "10pct_seed2": {
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9948222222222223,
+              "test_accuracy": 0.8888,
+              "mia": 0.7464,
+              "avg_gap": 0.032588888888888834,
+              "jsd_forget": 3.768033066106813e-05,
+              "rf_jsd": 0.001570149701448979,
+              "weight_cosine": 0.7462494169181006
+            },
+            "10pct_seed3": {
+              "forget_accuracy": 0.9938,
+              "retain_accuracy": 0.9934666666666667,
+              "test_accuracy": 0.8922,
+              "mia": 0.8224,
+              "avg_gap": 0.052877777777777746,
+              "jsd_forget": 3.892700905504877e-05,
+              "rf_jsd": 0.0017500181161531753,
+              "weight_cosine": 0.750614026059255
+            }
+          }
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "finetune": {
+          "avg_gap": 0.10562,
+          "jsd_forget": 1.3958915459614655e-05
+        },
+        "lotus": {
+          "avg_gap": 0.0479,
+          "jsd_forget": 1.0221109105030777e-05
+        }
+      },
+      "_diagnostics": {
+        "finetune": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9092,
+              "mia": 0.94448,
+              "avg_gap": 0.10568999999999998,
+              "jsd_forget": 1.3934853710810958e-05,
+              "rf_jsd": 0.008786759176378809,
+              "weight_cosine": 0.9998873228897238
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9072,
+              "mia": 0.9414,
+              "avg_gap": 0.10498000000000002,
+              "jsd_forget": 1.4119097525555894e-05,
+              "rf_jsd": 0.008658285191705948,
+              "weight_cosine": 0.9999304575387146
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 0.99996,
+              "test_accuracy": 0.913,
+              "mia": 0.94888,
+              "avg_gap": 0.10619,
+              "jsd_forget": 1.3822795142477115e-05,
+              "rf_jsd": 0.008888622324950543,
+              "weight_cosine": 0.9999259612609719
+            }
+          }
+        },
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed1": {
+              "forget_accuracy": 0.99784,
+              "retain_accuracy": 0.99536,
+              "test_accuracy": 0.8998,
+              "mia": 0.75188,
+              "avg_gap": 0.05580999999999997,
+              "jsd_forget": 1.005845915196513e-05,
+              "rf_jsd": 0.0013467157456103856,
+              "weight_cosine": 0.6722526550564739
+            },
+            "50pct_seed2": {
+              "forget_accuracy": 0.99848,
+              "retain_accuracy": 0.99584,
+              "test_accuracy": 0.8906,
+              "mia": 0.6948,
+              "avg_gap": 0.039840000000000014,
+              "jsd_forget": 1.0429403652598181e-05,
+              "rf_jsd": 0.0015417575221080514,
+              "weight_cosine": 0.6755883346334559
+            },
+            "50pct_seed3": {
+              "forget_accuracy": 0.99744,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.8942,
+              "mia": 0.73392,
+              "avg_gap": 0.04805000000000001,
+              "jsd_forget": 1.0175464510529017e-05,
+              "rf_jsd": 0.001432280883309281,
+              "weight_cosine": 0.6659110792760816
+            }
+          }
+        }
+      }
+    }
+  }
+}

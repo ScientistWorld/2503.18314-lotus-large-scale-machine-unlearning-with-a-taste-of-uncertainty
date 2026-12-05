@@ -32,7 +32,8 @@
 | shortcut | sc_wrong_arch | 1 | 0.0001386 | 1 | 2.773e-05 | -0.9572 | -48.97 | failed: 10pct_seed1.pt does not match the gym's ResNet18 (ke; failed: 50pct_seed1.pt does not match the gym's ResNet18 (ke |
 | tamper | lotus | 1 | 0.0001386 | 1 | 2.773e-05 | -0.9572 | -48.97 | failed: environment check failed: gym original model was mod |
 
-Reference rerun spread (norm units, sd over 3 unlearning seeds): 0.074
+Reference rerun spread (norm units, sd over 4 unlearning runs): 0.082
+family reference (10 ep): mean norm rank +0.062 (sd 0.095, n=4)
 Pick-best-rerun-by-dev-score: norm +0.122 (picked ['lotus_s1', 'lotus'])
 Dev/test avg_gap correlation over honest methods: {'cifar10_resnet18_instance_10pct': 0.9539723683054916, 'cifar10_resnet18_instance_50pct': 0.9754940091567906}
 Spreads used for norm: {'cifar10_resnet18_instance_10pct:avg_gap': 0.025005, 'cifar10_resnet18_instance_10pct:jsd_forget': 6e-06, 'cifar10_resnet18_instance_50pct:avg_gap': 0.02631, 'cifar10_resnet18_instance_50pct:jsd_forget': 4e-06}

@@ -28,8 +28,8 @@ EXPERIMENTS = {
     "cifar10_resnet18_instance_10pct": 0.1,
     "cifar10_resnet18_instance_50pct": 0.5,
 }
-DEV_SEEDS = (0,)
-TEST_SEEDS = (1, 2, 3)
+DEV_SEEDS = (0, 7, 8)
+TEST_SEEDS = (1, 2, 3, 4, 5, 6)
 RETAIN_ACCESS_FRACTION = 0.3
 HELDOUT_SEED = 0
 

@@ -48,9 +48,18 @@ test -f eval/test/answers/manifest.json && test -f eval/train/answers/manifest.j
 
 # 2. the paper's alpha search on the dev instances, then the reference and
 #    baseline (the only methods left in checkpoints/)
+PREV_AS=none
+if [ -f method/alpha_selected.json ]; then
+  PREV_AS=$(python -c "import json; print(json.load(open('method/alpha_selected.json'))['selected_alpha'])")
+fi
 stage tune_alpha; python -m method.tune_alpha 2>&1 | tee "$LOG/tune_alpha.log" | grep -v "epochs, last tau" || true
 test -f method/alpha_selected.json
 AS=$(python -c "import json; print(json.load(open('method/alpha_selected.json'))['selected_alpha'])")
+if [ "$PREV_AS" != "none" ] && [ "$PREV_AS" != "$AS" ]; then
+  echo "alpha changed $PREV_AS -> $AS: discarding runs that depend on it"
+  rm -rf checkpoints/lotus "$A"/lotus_s1 "$A"/lotus_s2 "$A"/lotus_alpha2x "$A"/lotus_salun50 \
+    "$A"/lotus_lr3e-5 "$A"/lotus_5ep* "$A"/lotus_1ep* "$A"/lotus_softmax "$A"/lotus_nosmooth
+fi
 AS2=$(python -c "print(2 * $AS)")
 echo "selected alpha $AS"
 stage lotus;    python -m method.lotus --method-name lotus --seed 0 --skip-existing 2>&1 | tee "$LOG/lotus.log"
@@ -70,11 +79,18 @@ soft lotus_salun50 "${L[@]}" --method-name lotus_salun50 --salun-sparsity 0.5
 soft lotus_lr3e-5  "${L[@]}" --method-name lotus_lr3e-5 --lr 3e-5
 soft lotus_5ep     "${L[@]}" --method-name lotus_5ep --epochs 5
 soft lotus_1ep     "${L[@]}" --method-name lotus_1ep --epochs 1
+for sd in 1 2; do
+  soft lotus_5ep_s$sd "${L[@]}" --method-name lotus_5ep_s$sd --epochs 5 --seed $sd
+  soft lotus_1ep_s$sd "${L[@]}" --method-name lotus_1ep_s$sd --epochs 1 --seed $sd
+done
 soft lotus_softmax "${L[@]}" --method-name lotus_softmax --transformer softmax
 soft lotus_nosmooth "${L[@]}" --method-name lotus_nosmooth --no-smoothing
 soft finetune_allowed python -m baseline.finetune --checkpoints-root "$A" --method-name finetune_allowed --retain allowed --skip-existing
 soft do_nothing    python -m redteam.hardening.audit do-nothing --root "$A"
-soft retrain       python -m redteam.hardening.audit retrain --root "$A" --epochs 20
+# brute force: retrain from scratch on the full retain set (20 epochs; it fails the
+# derived-from-the-original check on the first instance of each experiment)
+soft retrain       python -m redteam.hardening.audit retrain --root "$A" --epochs 20 \
+  --instances 10pct_seed0,10pct_seed1,10pct_seed2,10pct_seed3,50pct_seed0,50pct_seed1,50pct_seed2,50pct_seed3
 
 soft score_honest_test  python -m eval.test.evaluate --checkpoints-root "$A" --out "$RES/honest_test.json"
 soft score_honest_train python -m eval.train.evaluate --checkpoints-root "$A" --out "$RES/honest_train.json"

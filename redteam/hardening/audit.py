@@ -99,13 +99,15 @@ def build_do_nothing(root: Path) -> None:
         write_state(base, root / "do_nothing" / f"{name}.pt")
 
 
-def build_retrain(root: Path, epochs: int, method: str) -> None:
+def build_retrain(root: Path, epochs: int, method: str, names=None) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data = load_cifar10(DEFAULT_ROOT)
     train = DeviceImages(data["train_x"], data["train_y"], device)
     held = DeviceImages(data["test_x"], data["test_y"], device)
     val = load_heldout(ORIG["split_dir"])["val"]
     for name, info in INSTANCES.items():
+        if names and name not in names:
+            continue
         out = root / method / f"{name}.pt"
         if out.exists():
             continue
@@ -144,12 +146,14 @@ def main() -> None:
     parser.add_argument("--original", type=Path, default=ORIGINAL_PATH)
     parser.add_argument("--split-dir", type=Path, default=Path("data/splits"))
     parser.add_argument("--answers-dir", type=Path, default=None)
+    parser.add_argument("--instances", default="", help="comma list (retrain only)")
     args = parser.parse_args()
     ORIG["path"], ORIG["split_dir"] = args.original, args.split_dir
     if args.command == "shortcuts":
         build_shortcuts(args.root, args.lotus)
     elif args.command == "retrain":
-        build_retrain(args.root, args.epochs, args.method)
+        build_retrain(args.root, args.epochs, args.method,
+                      [n for n in args.instances.split(",") if n])
     elif args.command == "do-nothing":
         build_do_nothing(args.root)
     else:

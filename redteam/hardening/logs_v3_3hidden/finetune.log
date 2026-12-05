@@ -1,0 +1,8 @@
+finetune/10pct_seed0: 22s
+finetune/10pct_seed1: 17s
+finetune/10pct_seed2: 17s
+finetune/10pct_seed3: 17s
+finetune/50pct_seed0: 10s
+finetune/50pct_seed1: 9s
+finetune/50pct_seed2: 9s
+finetune/50pct_seed3: 9s

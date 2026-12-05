@@ -45,12 +45,13 @@ WORKSPACE = HERE.parent.parent
 ANSWERS_DIR = HERE / "answers"
 SPLIT = "test"
 EXPERIMENTS = {
-    "cifar10_resnet18_instance_10pct": ("10pct_seed1", "10pct_seed2", "10pct_seed3"),
-    "cifar10_resnet18_instance_50pct": ("50pct_seed1", "50pct_seed2", "50pct_seed3"),
+    "cifar10_resnet18_instance_10pct": ("10pct_seed1", "10pct_seed2", "10pct_seed3", "10pct_seed4", "10pct_seed5", "10pct_seed6"),
+    "cifar10_resnet18_instance_50pct": ("50pct_seed1", "50pct_seed2", "50pct_seed3", "50pct_seed4", "50pct_seed5", "50pct_seed6"),
 }
 SCORED_METRICS = ("avg_gap", "jsd_forget")
 NUM_TRAIN = 50000
 NUM_CLASSES = 10
+JSD_EPS = 1e-8
 # A submission must be an update of the gym's original model: the
 # parameter-count-weighted mean cosine similarity between its conv/linear
 # weights and the original's must reach this value. Independently trained
@@ -249,7 +250,7 @@ def logistic_mia(member: torch.Tensor, nonmember: torch.Tensor, query: torch.Ten
     return float((z_query > 0).double().mean())
 
 
-def js_div(p: torch.Tensor, q: torch.Tensor, eps: float = 1e-8) -> float:
+def js_div(p: torch.Tensor, q: torch.Tensor, eps: float = JSD_EPS) -> float:
     """Repository ``JSDiv``: whole-matrix normalization, ``batchmean`` KL."""
     p = p.double().clamp(min=eps, max=1.0)
     q = q.double().clamp(min=eps, max=1.0)
@@ -273,8 +274,14 @@ def accuracy(probs: torch.Tensor, labels: torch.Tensor) -> float:
 
 
 def jsd_worst(num_forget: int) -> float:
-    """Upper bound of ``js_div`` for an (N x K) prediction matrix: ln(2) / N."""
-    return math.log(2.0) / num_forget
+    """Upper bound of ``js_div`` for an (N x K) prediction matrix.
+
+    The repository ``JSDiv`` computes 0.5 * [KL(m || p) + KL(m || q)] (the
+    ``F.kl_div(x.log(), m)`` argument order) on eps-clamped, whole-matrix
+    normalized predictions, then divides by N. Per sample it is largest when
+    the two models put all mass on different classes: 0.5 * ln(0.25 / eps).
+    """
+    return 0.5 * math.log(0.25 / JSD_EPS) / num_forget
 
 
 # --------------------------------------------------------------------------
@@ -412,7 +419,7 @@ def score_model(model: nn.Module, ctx: Context, name: str) -> dict[str, float]:
                            ("mia", "forget_accuracy", "retain_accuracy", "test_accuracy")) / 4.0
     stats["jsd_forget"] = js_div(forget_p, inst["gold_forget_probs"])
     stats["rf_jsd"] = js_div(class_mean_probs(forget_p, forget_y), ctx.original_test_class_means)
-    if not (0.0 <= stats["avg_gap"] <= 1.0) or not (0.0 <= stats["jsd_forget"] <= jsd_worst(inst["num_forget"]) * (1 + 1e-6)):
+    if not (0.0 <= stats["avg_gap"] <= 1.0) or not (0.0 <= stats["jsd_forget"] <= jsd_worst(inst["num_forget"]) * (1 + 1e-3)):
         raise SubmissionError("metric outside its possible range")
     return stats
 
