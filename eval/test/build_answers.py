@@ -138,7 +138,7 @@ def main() -> None:
     manifest["heldout_file"] = "heldout.npz"
     manifest["recipe"] = ("paper recipe (data/recipe.py): SGD lr 0.1 momentum 0.9 wd 5e-4, "
                           f"batch 512, {args.epochs} epochs, warmup 30 + linear decay, "
-                          "early stop patience 50 on val loss, final weights")
+                          "full schedule (no early stopping), final weights")
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
 
 

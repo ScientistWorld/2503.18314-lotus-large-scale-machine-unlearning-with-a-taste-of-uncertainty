@@ -60,7 +60,7 @@ def main() -> None:
         "file": str(args.out),
         "sha256": digest,
         "recipe": {"epochs": args.epochs, "batch_size": 512, "lr": 0.1, "momentum": 0.9,
-                   "weight_decay": 5e-4, "warmup": 30, "patience": 50, "seed": args.seed,
+                   "weight_decay": 5e-4, "warmup": 30, "early_stopping": None, "seed": args.seed,
                    "augmentation": "RandomCrop(32, padding=4), zero pad, no flip"},
         "epochs_run": stats["epochs_run"],
         "train_accuracy": accuracy(reloaded, train, all_train),

@@ -1,0 +1,32 @@
+  epoch 1/150 train_loss 1.7740 val_loss 1.4916 val_acc 0.4626 (2s)
+  epoch 11/150 train_loss 0.4761 val_loss 0.5946 val_acc 0.8040 (12s)
+  epoch 21/150 train_loss 0.2979 val_loss 0.6683 val_acc 0.8028 (23s)
+  epoch 31/150 train_loss 0.2415 val_loss 0.7162 val_acc 0.7938 (33s)
+  epoch 41/150 train_loss 0.1708 val_loss 0.5454 val_acc 0.8402 (44s)
+  epoch 51/150 train_loss 0.1474 val_loss 0.6837 val_acc 0.8140 (54s)
+  epoch 61/150 train_loss 0.1285 val_loss 0.4872 val_acc 0.8616 (64s)
+  epoch 71/150 train_loss 0.1027 val_loss 0.6314 val_acc 0.8416 (75s)
+  epoch 81/150 train_loss 0.0761 val_loss 0.6054 val_acc 0.8432 (85s)
+  epoch 91/150 train_loss 0.0673 val_loss 0.6440 val_acc 0.8422 (96s)
+  epoch 101/150 train_loss 0.0523 val_loss 0.5362 val_acc 0.8718 (106s)
+  epoch 111/150 train_loss 0.0339 val_loss 0.5657 val_acc 0.8716 (116s)
+  early stop at epoch 111
+{
+  "file": "data/original/resnet18_cifar10_original.pt",
+  "sha256": "f5cede81a9374220c8310c9545ab01956c048f22f371b45f1def5e48c77d2407",
+  "recipe": {
+    "epochs": 150,
+    "batch_size": 512,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "warmup": 30,
+    "patience": 50,
+    "seed": 0,
+    "augmentation": "RandomCrop(32, padding=4), zero pad, no flip"
+  },
+  "epochs_run": 111,
+  "train_accuracy": 0.9760800004005432,
+  "val_accuracy": 0.8718000054359436,
+  "test_accuracy": 0.8619999885559082
+}

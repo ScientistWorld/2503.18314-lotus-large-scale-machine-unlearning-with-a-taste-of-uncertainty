@@ -1,12 +1,19 @@
 """The paper's supervised training recipe for CIFAR-10 ResNet18 (public).
 
 Mirrors the released code (``train.py`` / ``retrain.py`` with
-``--batch_size 512 --epochs 150 --lr 0.1 --is_lr_scheduler True
---is_early_stop True``): SGD (momentum 0.9, weight decay 5e-4), linear warm-up
-for 30 epochs then linear decay to zero, early stopping on validation loss
-with patience 50. The released code stores ``best_model = model.state_dict()``
-without copying, so the model it returns is the one at the last epoch run;
-this recipe returns the same (final) weights.
+``--batch_size 512 --epochs 150 --lr 0.1 --is_lr_scheduler True``): SGD
+(momentum 0.9, weight decay 5e-4), linear warm-up for 30 epochs then linear
+decay to zero, and returns the final weights.
+
+The released command also passes ``--is_early_stop True`` (patience 50 on
+validation loss). Because the released code stores ``best_model =
+model.state_dict()`` without copying, early stopping there returns whatever
+weights the run stopped at. With the paper's ResNet18 the validation loss is
+noisy while the learning rate is high, so that rule stops runs at random
+mid-schedule epochs (67-111 in this gym's first attempt, learning rate still
+0.03-0.07) and the retrained gold models' test accuracy then ranges from 0.77
+to 0.91 across instances. The gym therefore runs the configured 150-epoch
+schedule to its end (``patience=None``); ``patience`` is kept as an option.
 
 Used by the gym to train the original model (all training images) and, in
 ``eval/``, the retrain-from-scratch gold models (retain images only).
@@ -46,7 +53,7 @@ def train_from_scratch(
     momentum: float = 0.9,
     weight_decay: float = 5e-4,
     warmup: int = 30,
-    patience: int = 50,
+    patience: int | None = None,
     log=print,
 ):
     device = train_images.device
@@ -107,7 +114,7 @@ def train_from_scratch(
             no_improve = 0
         else:
             no_improve += 1
-            if no_improve == patience:
+            if patience is not None and no_improve == patience:
                 log(f"  early stop at epoch {epoch + 1}")
                 break
         scheduler.step()

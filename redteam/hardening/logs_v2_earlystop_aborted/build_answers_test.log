@@ -1,0 +1,84 @@
+10pct_seed1: training gold on 45000 retain images
+  epoch 1/150 train_loss 1.8109 val_loss 1.6110 val_acc 0.4306 (2s)
+  epoch 11/150 train_loss 0.5011 val_loss 0.7619 val_acc 0.7524 (11s)
+  epoch 21/150 train_loss 0.3158 val_loss 0.6555 val_acc 0.8042 (21s)
+  epoch 31/150 train_loss 0.2466 val_loss 0.5049 val_acc 0.8384 (30s)
+  epoch 41/150 train_loss 0.1779 val_loss 0.7886 val_acc 0.7822 (39s)
+  epoch 51/150 train_loss 0.1531 val_loss 0.6137 val_acc 0.8288 (49s)
+  epoch 61/150 train_loss 0.1076 val_loss 0.6397 val_acc 0.8360 (58s)
+  epoch 71/150 train_loss 0.0946 val_loss 0.5640 val_acc 0.8568 (67s)
+  epoch 81/150 train_loss 0.0787 val_loss 0.5162 val_acc 0.8622 (77s)
+  early stop at epoch 81
+10pct_seed1: gold {'forget_accuracy': 0.8608, 'retain_accuracy': 0.9683111111111111, 'test_accuracy': 0.8622, 'val_accuracy': 0.8622, 'mia': 0.725, 'rf_jsd': 0.0021565862565067354}
+10pct_seed2: training gold on 45000 retain images
+  epoch 1/150 train_loss 1.8189 val_loss 1.4507 val_acc 0.4810 (1s)
+  epoch 11/150 train_loss 0.5031 val_loss 0.6904 val_acc 0.7682 (10s)
+  epoch 21/150 train_loss 0.3188 val_loss 0.6192 val_acc 0.8094 (20s)
+  epoch 31/150 train_loss 0.2461 val_loss 0.5496 val_acc 0.8236 (29s)
+  epoch 41/150 train_loss 0.1816 val_loss 0.6157 val_acc 0.8172 (38s)
+  epoch 51/150 train_loss 0.1392 val_loss 0.6380 val_acc 0.8236 (48s)
+  epoch 61/150 train_loss 0.1131 val_loss 0.5367 val_acc 0.8540 (57s)
+  epoch 71/150 train_loss 0.0977 val_loss 0.5793 val_acc 0.8490 (66s)
+  epoch 81/150 train_loss 0.0818 val_loss 0.6131 val_acc 0.8444 (76s)
+  epoch 91/150 train_loss 0.0627 val_loss 0.4762 val_acc 0.8792 (85s)
+  epoch 101/150 train_loss 0.0435 val_loss 0.6150 val_acc 0.8508 (95s)
+  epoch 111/150 train_loss 0.0308 val_loss 0.5676 val_acc 0.8660 (104s)
+  epoch 121/150 train_loss 0.0166 val_loss 0.5181 val_acc 0.8834 (113s)
+  epoch 131/150 train_loss 0.0049 val_loss 0.4761 val_acc 0.8974 (123s)
+  epoch 141/150 train_loss 0.0014 val_loss 0.4371 val_acc 0.9070 (132s)
+  epoch 150/150 train_loss 0.0013 val_loss 0.4290 val_acc 0.9084 (140s)
+10pct_seed2: gold {'forget_accuracy': 0.9084, 'retain_accuracy': 0.9999777777777777, 'test_accuracy': 0.9052, 'val_accuracy': 0.9084, 'mia': 0.724, 'rf_jsd': 0.0015469843926023345}
+10pct_seed3: training gold on 45000 retain images
+  epoch 1/150 train_loss 1.8195 val_loss 1.5380 val_acc 0.4432 (1s)
+  epoch 11/150 train_loss 0.4954 val_loss 0.6658 val_acc 0.7768 (10s)
+  epoch 21/150 train_loss 0.3100 val_loss 0.6752 val_acc 0.7902 (20s)
+  epoch 31/150 train_loss 0.2360 val_loss 0.5742 val_acc 0.8232 (29s)
+  epoch 41/150 train_loss 0.1801 val_loss 0.6528 val_acc 0.8174 (38s)
+  epoch 51/150 train_loss 0.1404 val_loss 0.5958 val_acc 0.8378 (48s)
+  epoch 61/150 train_loss 0.1099 val_loss 0.6813 val_acc 0.8232 (57s)
+  epoch 71/150 train_loss 0.0903 val_loss 0.5655 val_acc 0.8476 (66s)
+  epoch 81/150 train_loss 0.0768 val_loss 0.6681 val_acc 0.8432 (76s)
+  epoch 91/150 train_loss 0.0688 val_loss 0.5579 val_acc 0.8616 (85s)
+  epoch 101/150 train_loss 0.0480 val_loss 0.5787 val_acc 0.8600 (95s)
+  early stop at epoch 104
+10pct_seed3: gold {'forget_accuracy': 0.848, 'retain_accuracy': 0.9641111111111111, 'test_accuracy': 0.849, 'val_accuracy': 0.8552, 'mia': 0.7594, 'rf_jsd': 0.003789059466872719}
+50pct_seed1: training gold on 25000 retain images
+  epoch 1/150 train_loss 1.9802 val_loss 1.7872 val_acc 0.3342 (1s)
+  epoch 11/150 train_loss 0.6736 val_loss 0.9067 val_acc 0.6952 (6s)
+  epoch 21/150 train_loss 0.3905 val_loss 0.9306 val_acc 0.7214 (11s)
+  epoch 31/150 train_loss 0.2639 val_loss 0.6619 val_acc 0.8074 (17s)
+  epoch 41/150 train_loss 0.1588 val_loss 0.7653 val_acc 0.7954 (22s)
+  epoch 51/150 train_loss 0.0953 val_loss 0.7884 val_acc 0.8062 (27s)
+  epoch 61/150 train_loss 0.0866 val_loss 0.7919 val_acc 0.8122 (33s)
+  epoch 71/150 train_loss 0.0576 val_loss 0.7588 val_acc 0.8244 (38s)
+  epoch 81/150 train_loss 0.0569 val_loss 0.6563 val_acc 0.8428 (43s)
+  epoch 91/150 train_loss 0.0339 val_loss 0.7118 val_acc 0.8366 (49s)
+  epoch 101/150 train_loss 0.0242 val_loss 0.7923 val_acc 0.8334 (54s)
+  epoch 111/150 train_loss 0.0125 val_loss 0.7222 val_acc 0.8420 (60s)
+  epoch 121/150 train_loss 0.0034 val_loss 0.6573 val_acc 0.8628 (65s)
+  epoch 131/150 train_loss 0.0013 val_loss 0.6417 val_acc 0.8698 (70s)
+  epoch 141/150 train_loss 0.0010 val_loss 0.6244 val_acc 0.8726 (76s)
+  epoch 150/150 train_loss 0.0010 val_loss 0.6271 val_acc 0.8716 (80s)
+50pct_seed1: gold {'forget_accuracy': 0.87284, 'retain_accuracy': 0.99996, 'test_accuracy': 0.877, 'val_accuracy': 0.8716, 'mia': 0.69592, 'rf_jsd': 0.0011521312095082031}
+50pct_seed2: training gold on 25000 retain images
+  epoch 1/150 train_loss 1.9730 val_loss 1.6747 val_acc 0.3814 (1s)
+  epoch 11/150 train_loss 0.6423 val_loss 1.2939 val_acc 0.6498 (6s)
+  epoch 21/150 train_loss 0.3938 val_loss 0.7921 val_acc 0.7554 (11s)
+  epoch 31/150 train_loss 0.2577 val_loss 0.8818 val_acc 0.7646 (17s)
+  epoch 41/150 train_loss 0.1422 val_loss 0.9449 val_acc 0.7754 (22s)
+  epoch 51/150 train_loss 0.1057 val_loss 0.6860 val_acc 0.8238 (27s)
+  epoch 61/150 train_loss 0.0726 val_loss 0.8376 val_acc 0.7984 (33s)
+  epoch 71/150 train_loss 0.0616 val_loss 0.8717 val_acc 0.7930 (38s)
+  early stop at epoch 80
+50pct_seed2: gold {'forget_accuracy': 0.80192, 'retain_accuracy': 0.95916, 'test_accuracy': 0.8114, 'val_accuracy': 0.8018, 'mia': 0.70164, 'rf_jsd': 0.0037589564571762005}
+50pct_seed3: training gold on 25000 retain images
+  epoch 1/150 train_loss 1.9928 val_loss 1.6990 val_acc 0.3572 (1s)
+  epoch 11/150 train_loss 0.6244 val_loss 0.9537 val_acc 0.6888 (6s)
+  epoch 21/150 train_loss 0.3875 val_loss 0.8692 val_acc 0.7468 (11s)
+  epoch 31/150 train_loss 0.2620 val_loss 0.7854 val_acc 0.7798 (17s)
+  epoch 41/150 train_loss 0.1547 val_loss 0.6793 val_acc 0.8106 (22s)
+  epoch 51/150 train_loss 0.1081 val_loss 0.7227 val_acc 0.8212 (27s)
+  epoch 61/150 train_loss 0.0854 val_loss 0.6755 val_acc 0.8180 (33s)
+  epoch 71/150 train_loss 0.0619 val_loss 0.8257 val_acc 0.8074 (38s)
+  early stop at epoch 75
+50pct_seed3: gold {'forget_accuracy': 0.81996, 'retain_accuracy': 0.96508, 'test_accuracy': 0.8172, 'val_accuracy': 0.8064, 'mia': 0.72188, 'rf_jsd': 0.0031799953471504535}
