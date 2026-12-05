@@ -12,12 +12,12 @@
     "cifar10_resnet18_instance_10pct": {
       "results": {
         "finetune": {
-          "avg_gap": 0.0781,
-          "jsd_forget": 3.240657492677808e-05
+          "avg_gap": 0.07880000000000001,
+          "jsd_forget": 5.174471286546676e-05
         },
         "lotus": {
-          "avg_gap": 0.08305555555555555,
-          "jsd_forget": 2.759480421117795e-05
+          "avg_gap": 0.05953888888888886,
+          "jsd_forget": 3.696879286992171e-05
         }
       },
       "_diagnostics": {
@@ -26,13 +26,13 @@
           "instances": {
             "10pct_seed0": {
               "forget_accuracy": 1.0,
-              "retain_accuracy": 1.0,
-              "test_accuracy": 0.9342,
-              "mia": 0.9264,
-              "avg_gap": 0.0781,
-              "jsd_forget": 3.240657492677808e-05,
-              "rf_jsd": 0.00638260997146969,
-              "weight_cosine": 0.9999069535794168
+              "retain_accuracy": 0.9999777777777777,
+              "test_accuracy": 0.9106,
+              "mia": 0.934,
+              "avg_gap": 0.07880000000000001,
+              "jsd_forget": 5.174471286546676e-05,
+              "rf_jsd": 0.008984510946899333,
+              "weight_cosine": 0.9998620590255133
             }
           }
         },
@@ -40,14 +40,14 @@
           "status": "ok",
           "instances": {
             "10pct_seed0": {
-              "forget_accuracy": 0.9926,
-              "retain_accuracy": 0.9831777777777778,
-              "test_accuracy": 0.8918,
-              "mia": 0.904,
-              "avg_gap": 0.08305555555555555,
-              "jsd_forget": 2.759480421117795e-05,
-              "rf_jsd": 0.002685647241580526,
-              "weight_cosine": 0.848061853089742
+              "forget_accuracy": 0.995,
+              "retain_accuracy": 0.9932222222222222,
+              "test_accuracy": 0.8826,
+              "mia": 0.8276,
+              "avg_gap": 0.05953888888888886,
+              "jsd_forget": 3.696879286992171e-05,
+              "rf_jsd": 0.001957959235085162,
+              "weight_cosine": 0.7512175889267316
             }
           }
         }
@@ -56,12 +56,12 @@
     "cifar10_resnet18_instance_50pct": {
       "results": {
         "finetune": {
-          "avg_gap": 0.11185,
-          "jsd_forget": 9.39180543038725e-06
+          "avg_gap": 0.10627,
+          "jsd_forget": 1.4408796669081438e-05
         },
         "lotus": {
-          "avg_gap": 0.09998999999999997,
-          "jsd_forget": 7.235877131506053e-06
+          "avg_gap": 0.04197999999999999,
+          "jsd_forget": 1.0395628631753854e-05
         }
       },
       "_diagnostics": {
@@ -71,12 +71,12 @@
             "50pct_seed0": {
               "forget_accuracy": 1.0,
               "retain_accuracy": 1.0,
-              "test_accuracy": 0.9354,
-              "mia": 0.93376,
-              "avg_gap": 0.11185,
-              "jsd_forget": 9.39180543038725e-06,
-              "rf_jsd": 0.006251958578914976,
-              "weight_cosine": 0.9999562784742678
+              "test_accuracy": 0.9116,
+              "mia": 0.94816,
+              "avg_gap": 0.10627,
+              "jsd_forget": 1.4408796669081438e-05,
+              "rf_jsd": 0.008802957265510735,
+              "weight_cosine": 0.9999255154862766
             }
           }
         },
@@ -84,14 +84,14 @@
           "status": "ok",
           "instances": {
             "50pct_seed0": {
-              "forget_accuracy": 0.99564,
-              "retain_accuracy": 0.98992,
-              "test_accuracy": 0.9136,
-              "mia": 0.9024,
-              "avg_gap": 0.09998999999999997,
-              "jsd_forget": 7.235877131506053e-06,
-              "rf_jsd": 0.0021350423860817327,
-              "weight_cosine": 0.809216305734362
+              "forget_accuracy": 0.99808,
+              "retain_accuracy": 0.9962,
+              "test_accuracy": 0.897,
+              "mia": 0.70052,
+              "avg_gap": 0.04197999999999999,
+              "jsd_forget": 1.0395628631753854e-05,
+              "rf_jsd": 0.001472495540400543,
+              "weight_cosine": 0.6759506636737033
             }
           }
         }
