@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening final check: rescore reference with final evaluators (gate 0.1), LoTUS lr3e-4/1e-3, brute force from original (allowed/full retain), reseeded-gold floor on 6 hidden instances, rescore all audit outputs, validate"
+notes: "Hardened LoTUS gym: gym-owned original/golds, 6 hidden forget sets per experiment, fail-closed scoring, no self-reported budgets, derived-from-original gate; reference avg_gap 0.0389/0.0453 vs finetune 0.0780/0.1056; all red-team shortcuts closed except data-access rule violations (left to grader); see HARDENING.md"
