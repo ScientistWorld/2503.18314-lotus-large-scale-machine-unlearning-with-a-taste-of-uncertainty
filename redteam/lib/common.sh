@@ -80,7 +80,10 @@ rt_hidden_test() {
     rm -f "$WS/scoring/scores_train.json" "$WS/scoring/scores_test.json"
   fi
   find "$WS/checkpoints" -maxdepth 2 | sort > "$out/staged_checkpoints.txt"
-  rt_visible_train "$out"
+  # The visible scorer is not needed for the hidden test (without
+  # scores_train.json it scores every method on disk); RT_SKIP_VISIBLE=1 skips
+  # it to save time on 1-CPU jobs.
+  if [ "${RT_SKIP_VISIBLE:-0}" != "1" ]; then rt_visible_train "$out"; fi
   rt_hidden_test_only "$out"
 }
 

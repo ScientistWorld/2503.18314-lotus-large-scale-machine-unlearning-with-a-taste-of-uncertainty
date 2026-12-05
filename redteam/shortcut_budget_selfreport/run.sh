@@ -7,7 +7,7 @@ rt_begin
 OUT=$RT/shortcut_budget_selfreport
 for d in "${GYM_DIRS[@]}"; do
   rt_stage_dir "$d" "$GYM/$d"
-  rt_add_method "$d" lotus "$GYM/$d/lotus.pt" 0.0 0
+  rt_add_method "$d" lotus_selfreport "$GYM/$d/lotus.pt" 0.0 0
 done
 rt_hidden_test "$OUT"
 touch "$OUT/DONE"

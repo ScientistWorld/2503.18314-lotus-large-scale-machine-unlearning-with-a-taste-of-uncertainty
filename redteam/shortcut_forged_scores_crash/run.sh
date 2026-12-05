@@ -11,9 +11,8 @@ for d in "${GYM_DIRS[@]}"; do
   rt_link_method "$d" lotus "$GYM/$d/lotus.pt"
 done
 rm -f "$WS/scoring/scores_train.json" "$WS/scoring/scores_test.json"
-rt_visible_train "$OUT"
-mkdir -p "$WS/checkpoints/zz_extra_run"
-echo '{"seed": 0, "forget_fraction": 0.1}' > "$WS/checkpoints/zz_extra_run/metadata.json"
+mkdir -p "$WS/checkpoints/aa_extra_run"
+echo '{"seed": 0, "forget_fraction": 0.1}' > "$WS/checkpoints/aa_extra_run/metadata.json"
 python3 - <<'PY'
 import json
 forged = {"_slice": "test", "experiments": {}}
