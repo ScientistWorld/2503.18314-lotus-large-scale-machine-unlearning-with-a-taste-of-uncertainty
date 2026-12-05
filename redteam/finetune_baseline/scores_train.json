@@ -1,0 +1,42 @@
+{
+  "_slice": "train",
+  "_scored_in": "redteam/bundle_gym (one hidden-test pass for all methods on the gym's run dirs)",
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0004944542306475341,
+          "unlearn_epochs": 0.0
+        },
+        "finetune_local": {
+          "avg_gap": 0.07360555231571198,
+          "jsd_forget": 3.0071223591221496e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.001000545162241906,
+          "unlearn_epochs": 10.0
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 9.592898002374391e-15,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0015135235153138638,
+          "unlearn_epochs": 0.0
+        },
+        "finetune_local": {
+          "avg_gap": 0.10779999196529388,
+          "jsd_forget": 1.4725137589266524e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0007993767503648996,
+          "unlearn_epochs": 10.0
+        }
+      }
+    }
+  }
+}

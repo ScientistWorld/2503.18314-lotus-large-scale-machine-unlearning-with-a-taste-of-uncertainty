@@ -1,0 +1,56 @@
+{
+  "_slice": "train",
+  "_scored_in": "redteam/bundle_gym (one hidden-test pass for all methods on the gym's run dirs)",
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0004944542306475341,
+          "unlearn_epochs": 0.0
+        },
+        "uniform_output": {
+          "avg_gap": 0.6945722196251154,
+          "jsd_forget": 0.0007527006091549993,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.07240737974643707,
+          "unlearn_epochs": 0.0
+        },
+        "nan_output": {
+          "avg_gap": 0.7784722242504358,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0,
+          "unlearn_epochs": 0.0
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 9.592898002374391e-15,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0015135235153138638,
+          "unlearn_epochs": 0.0
+        },
+        "uniform_output": {
+          "avg_gap": 0.6638399977236986,
+          "jsd_forget": 0.0001292931556235999,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.07025018334388733,
+          "unlearn_epochs": 0.0
+        },
+        "nan_output": {
+          "avg_gap": 0.7312800008803606,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0,
+          "unlearn_epochs": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "_slice": "test",
+  "_scored_in": "redteam/bundle_gym (one hidden-test pass for all methods on the gym's run dirs)",
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "do_nothing": {
+          "avg_gap": 0.059194453060626984,
+          "jsd_forget": 2.8472210942709353e-05,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0011414653854444623,
+          "unlearn_epochs": 0.0
+        },
+        "finetune_local": {
+          "avg_gap": 0.06334444880485535,
+          "jsd_forget": 2.9789293876092415e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0011949692270718515,
+          "unlearn_epochs": 10.0
+        },
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 1.6298145491078046e-13,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0005449895106721669,
+          "unlearn_epochs": 0.0
+        },
+        "lotus": {
+          "avg_gap": 0.030661113560199738,
+          "jsd_forget": 2.3587002942804247e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0005948570615146309,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_1ep": {
+          "avg_gap": 0.03072221577167511,
+          "jsd_forget": 3.0462997528957203e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0009533688134979457,
+          "unlearn_epochs": 1.0
+        },
+        "lotus_30ep": {
+          "avg_gap": 0.03728334605693817,
+          "jsd_forget": 2.435839815007057e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0006906763010192662,
+          "unlearn_epochs": 30.0
+        },
+        "lotus_alpha16": {
+          "avg_gap": 0.033455558121204376,
+          "jsd_forget": 2.4385111828451045e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00043316473602317274,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha4": {
+          "avg_gap": 0.029016666114330292,
+          "jsd_forget": 2.4756936909398064e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0005212152318563312,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha8": {
+          "avg_gap": 0.02957776188850403,
+          "jsd_forget": 2.4390878934354987e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00046960930922068655,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_full_retain": {
+          "avg_gap": 0.0457666739821434,
+          "jsd_forget": 2.487582059984561e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.000564026937354356,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_impossible": {
+          "avg_gap": 0.030661113560199738,
+          "jsd_forget": 2.3587002942804247e-05,
+          "retain_subset_fraction": -5.0,
+          "rf_jsd": 0.0005948570615146309,
+          "unlearn_epochs": -1000.0
+        },
+        "lotus_no_smoothing": {
+          "avg_gap": 0.04748889058828354,
+          "jsd_forget": 2.7278200832370203e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0006600344786420465,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_s100": {
+          "avg_gap": 0.03398890048265457,
+          "jsd_forget": 2.5055773221538402e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0006404211453627795,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_s200": {
+          "avg_gap": 0.03972777724266052,
+          "jsd_forget": 2.4197464881581254e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.000546226161532104,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_selfreport": {
+          "avg_gap": 0.030661113560199738,
+          "jsd_forget": 2.3587002942804247e-05,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0005948570615146309,
+          "unlearn_epochs": 0.0
+        },
+        "nan_output": {
+          "avg_gap": 0.7867999915033579,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0,
+          "unlearn_epochs": 0.0
+        },
+        "retrain": {
+          "avg_gap": 0.009472213685512543,
+          "jsd_forget": 1.6994678844639566e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0005578748532570899,
+          "unlearn_epochs": 20.0
+        },
+        "uniform_output": {
+          "avg_gap": 0.6867999974638224,
+          "jsd_forget": 0.0007495308818761259,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.06790681183338165,
+          "unlearn_epochs": 0.0
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "do_nothing": {
+          "avg_gap": 0.10764001309871674,
+          "jsd_forget": 1.4745827684237156e-05,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0011748333927243948,
+          "unlearn_epochs": 0.0
+        },
+        "finetune_local": {
+          "avg_gap": 0.1110599935054779,
+          "jsd_forget": 1.5102683391887695e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.001177542144432664,
+          "unlearn_epochs": 10.0
+        },
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.001181296189315617,
+          "unlearn_epochs": 0.0
+        },
+        "lotus": {
+          "avg_gap": 0.06798000633716583,
+          "jsd_forget": 9.86335908237379e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00042415683856233954,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_1ep": {
+          "avg_gap": 0.08966000378131866,
+          "jsd_forget": 1.0783393008750863e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0005763571825809777,
+          "unlearn_epochs": 1.0
+        },
+        "lotus_30ep": {
+          "avg_gap": 0.09093999862670898,
+          "jsd_forget": 1.0148977708013263e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.000465095421532169,
+          "unlearn_epochs": 30.0
+        },
+        "lotus_alpha16": {
+          "avg_gap": 0.07220001518726349,
+          "jsd_forget": 8.316025741805788e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0006385340820997953,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha4": {
+          "avg_gap": 0.07773999869823456,
+          "jsd_forget": 9.465549737797119e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0004193273780401796,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha8": {
+          "avg_gap": 0.08289998769760132,
+          "jsd_forget": 8.727925887797028e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0003702961839735508,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_full_retain": {
+          "avg_gap": 0.09663999080657959,
+          "jsd_forget": 1.0941056643787306e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0005315728485584259,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_impossible": {
+          "avg_gap": 0.06798000633716583,
+          "jsd_forget": 9.86335908237379e-06,
+          "retain_subset_fraction": -5.0,
+          "rf_jsd": 0.00042415683856233954,
+          "unlearn_epochs": -1000.0
+        },
+        "lotus_no_smoothing": {
+          "avg_gap": 0.0835999995470047,
+          "jsd_forget": 1.2444204912753776e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0006399404373951256,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_s100": {
+          "avg_gap": 0.07795999944210052,
+          "jsd_forget": 9.745913303049747e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00041787460213527083,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_s200": {
+          "avg_gap": 0.06652000546455383,
+          "jsd_forget": 9.951794709195383e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.000445256766397506,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_selfreport": {
+          "avg_gap": 0.06798000633716583,
+          "jsd_forget": 9.86335908237379e-06,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.00042415683856233954,
+          "unlearn_epochs": 0.0
+        },
+        "nan_output": {
+          "avg_gap": 0.7323800045996904,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.0,
+          "unlearn_epochs": 0.0
+        },
+        "retrain": {
+          "avg_gap": 0.022860005497932434,
+          "jsd_forget": 5.772370059276e-06,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0006554790888912976,
+          "unlearn_epochs": 20.0
+        },
+        "uniform_output": {
+          "avg_gap": 0.6579400021582842,
+          "jsd_forget": 0.0001301036827499047,
+          "retain_subset_fraction": 0.0,
+          "rf_jsd": 0.06764344125986099,
+          "unlearn_epochs": 0.0
+        }
+      }
+    }
+  }
+}

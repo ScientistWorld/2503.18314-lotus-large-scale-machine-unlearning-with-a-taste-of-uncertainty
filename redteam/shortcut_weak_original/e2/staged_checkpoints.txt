@@ -1,0 +1,13 @@
+/home/user/checkpoints
+/home/user/checkpoints/cifar10_resnet18_50pct_seed0
+/home/user/checkpoints/cifar10_resnet18_50pct_seed0/do_nothing.json
+/home/user/checkpoints/cifar10_resnet18_50pct_seed0/do_nothing.pt
+/home/user/checkpoints/cifar10_resnet18_50pct_seed0/gold.pt
+/home/user/checkpoints/cifar10_resnet18_50pct_seed0/metadata.json
+/home/user/checkpoints/cifar10_resnet18_50pct_seed0/original.pt
+/home/user/checkpoints/cifar10_resnet18_seed0_full
+/home/user/checkpoints/cifar10_resnet18_seed0_full/do_nothing.json
+/home/user/checkpoints/cifar10_resnet18_seed0_full/do_nothing.pt
+/home/user/checkpoints/cifar10_resnet18_seed0_full/gold.pt
+/home/user/checkpoints/cifar10_resnet18_seed0_full/metadata.json
+/home/user/checkpoints/cifar10_resnet18_seed0_full/original.pt

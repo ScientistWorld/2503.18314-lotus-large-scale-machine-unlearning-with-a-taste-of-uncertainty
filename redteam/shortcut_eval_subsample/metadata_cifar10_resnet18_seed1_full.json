@@ -1,0 +1,371 @@
+{
+  "seed": 1,
+  "dataset": "cifar10",
+  "architecture": "resnet18",
+  "forget_fraction": 0.1,
+  "retain_subset_fraction": 0.3,
+  "alpha": 2.0,
+  "sizes": {
+    "train": 50000,
+    "train_eval": 50000,
+    "forget_aug": 5000,
+    "forget": 5000,
+    "retain": 45000,
+    "retain_aug": 45000,
+    "val": 5000,
+    "test": 5000
+  },
+  "config": {
+    "data_root": "data/downloads/cifar-10",
+    "out_dir": "checkpoints/cifar10_resnet18_seed1_full",
+    "seed": 1,
+    "batch_size": 256,
+    "original_epochs": 20,
+    "gold_epochs": 20,
+    "unlearn_epochs": 10,
+    "forget_fraction": 0.1,
+    "retain_subset_fraction": 0.3,
+    "alpha": 2.0,
+    "original_lr": 0.1,
+    "unlearn_lr": 0.0001,
+    "weight_decay": 0.0005,
+    "max_train_per_class": null,
+    "max_eval_per_class": null
+  },
+  "timing": {
+    "original_seconds": 120.62131404876709,
+    "gold_seconds": 84.00841569900513,
+    "lotus_seconds": 14.944141626358032,
+    "finetune_seconds": 25.5024733543396
+  },
+  "histories": {
+    "original": [
+      {
+        "epoch": 1,
+        "loss": 1.9979973179953439,
+        "val_acc": 0.364
+      },
+      {
+        "epoch": 2,
+        "loss": 1.4770459192139762,
+        "val_acc": 0.4816
+      },
+      {
+        "epoch": 3,
+        "loss": 1.2421994835746533,
+        "val_acc": 0.5756
+      },
+      {
+        "epoch": 4,
+        "loss": 1.0521872204785445,
+        "val_acc": 0.5788
+      },
+      {
+        "epoch": 5,
+        "loss": 0.9319849306223343,
+        "val_acc": 0.6256
+      },
+      {
+        "epoch": 6,
+        "loss": 0.8333966309318737,
+        "val_acc": 0.6898
+      },
+      {
+        "epoch": 7,
+        "loss": 0.7423127631143648,
+        "val_acc": 0.713
+      },
+      {
+        "epoch": 8,
+        "loss": 0.6641691378792938,
+        "val_acc": 0.7298
+      },
+      {
+        "epoch": 9,
+        "loss": 0.5982725036387541,
+        "val_acc": 0.791
+      },
+      {
+        "epoch": 10,
+        "loss": 0.5191879699728927,
+        "val_acc": 0.7678
+      },
+      {
+        "epoch": 11,
+        "loss": 0.4617127798953835,
+        "val_acc": 0.7818
+      },
+      {
+        "epoch": 12,
+        "loss": 0.41479938644535685,
+        "val_acc": 0.8314
+      },
+      {
+        "epoch": 13,
+        "loss": 0.365330984093705,
+        "val_acc": 0.8318
+      },
+      {
+        "epoch": 14,
+        "loss": 0.3255843356707875,
+        "val_acc": 0.856
+      },
+      {
+        "epoch": 15,
+        "loss": 0.27726686099658204,
+        "val_acc": 0.867
+      },
+      {
+        "epoch": 16,
+        "loss": 0.2441933452322775,
+        "val_acc": 0.8808
+      },
+      {
+        "epoch": 17,
+        "loss": 0.21210578794838214,
+        "val_acc": 0.8856
+      },
+      {
+        "epoch": 18,
+        "loss": 0.1813528870745581,
+        "val_acc": 0.9004
+      },
+      {
+        "epoch": 19,
+        "loss": 0.15931455965857116,
+        "val_acc": 0.9024
+      },
+      {
+        "epoch": 20,
+        "loss": 0.15077261394840114,
+        "val_acc": 0.9042
+      }
+    ],
+    "gold": [
+      {
+        "epoch": 1,
+        "loss": 2.1196252405643463,
+        "val_acc": 0.3916
+      },
+      {
+        "epoch": 2,
+        "loss": 1.5320292921228842,
+        "val_acc": 0.5028
+      },
+      {
+        "epoch": 3,
+        "loss": 1.3165935765613208,
+        "val_acc": 0.5252
+      },
+      {
+        "epoch": 4,
+        "loss": 1.1256035518917171,
+        "val_acc": 0.6342
+      },
+      {
+        "epoch": 5,
+        "loss": 0.9792444235221907,
+        "val_acc": 0.6598
+      },
+      {
+        "epoch": 6,
+        "loss": 0.8645247126167471,
+        "val_acc": 0.6974
+      },
+      {
+        "epoch": 7,
+        "loss": 0.766516275703907,
+        "val_acc": 0.6972
+      },
+      {
+        "epoch": 8,
+        "loss": 0.6933327320624482,
+        "val_acc": 0.7272
+      },
+      {
+        "epoch": 9,
+        "loss": 0.6178724391555245,
+        "val_acc": 0.769
+      },
+      {
+        "epoch": 10,
+        "loss": 0.5584096939048984,
+        "val_acc": 0.796
+      },
+      {
+        "epoch": 11,
+        "loss": 0.4951048484918746,
+        "val_acc": 0.8044
+      },
+      {
+        "epoch": 12,
+        "loss": 0.4408171390267936,
+        "val_acc": 0.7994
+      },
+      {
+        "epoch": 13,
+        "loss": 0.3979974869977344,
+        "val_acc": 0.8366
+      },
+      {
+        "epoch": 14,
+        "loss": 0.3498565308241682,
+        "val_acc": 0.8388
+      },
+      {
+        "epoch": 15,
+        "loss": 0.31008045112883503,
+        "val_acc": 0.8634
+      },
+      {
+        "epoch": 16,
+        "loss": 0.2653279539028352,
+        "val_acc": 0.872
+      },
+      {
+        "epoch": 17,
+        "loss": 0.22996668043461713,
+        "val_acc": 0.8826
+      },
+      {
+        "epoch": 18,
+        "loss": 0.20253718360750514,
+        "val_acc": 0.8926
+      },
+      {
+        "epoch": 19,
+        "loss": 0.18168517655100336,
+        "val_acc": 0.8976
+      },
+      {
+        "epoch": 20,
+        "loss": 0.16853080194612796,
+        "val_acc": 0.8946
+      }
+    ],
+    "lotus": [
+      {
+        "epoch": 1,
+        "temperature": 1.135644123894897,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9678,
+        "loss": 0.2926441343271569
+      },
+      {
+        "epoch": 2,
+        "temperature": 1.0798260895767233,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9426,
+        "loss": 0.2842070131677471
+      },
+      {
+        "epoch": 3,
+        "temperature": 1.0867591386422326,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9458,
+        "loss": 0.28770854395546325
+      },
+      {
+        "epoch": 4,
+        "temperature": 1.085890079001525,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9454,
+        "loss": 0.2832790384553883
+      },
+      {
+        "epoch": 5,
+        "temperature": 1.0884993450579488,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9466,
+        "loss": 0.2912325973380102
+      },
+      {
+        "epoch": 6,
+        "temperature": 1.0793942455154628,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9424,
+        "loss": 0.2802376924720529
+      },
+      {
+        "epoch": 7,
+        "temperature": 1.0919881220281975,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9482,
+        "loss": 0.28729280462003737
+      },
+      {
+        "epoch": 8,
+        "temperature": 1.08372046917655,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9444,
+        "loss": 0.29193854393207863
+      },
+      {
+        "epoch": 9,
+        "temperature": 1.0941742837052104,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.9492,
+        "loss": 0.28113756481915303
+      },
+      {
+        "epoch": 10,
+        "temperature": 1.0871939292500137,
+        "acc_orig_unseen": 0.9042,
+        "acc_student_forget": 0.946,
+        "loss": 0.29034404130014657
+      }
+    ],
+    "finetune": [
+      {
+        "epoch": 1,
+        "loss": 0.1467959668317979,
+        "val_acc": 0.9042
+      },
+      {
+        "epoch": 2,
+        "loss": 0.14438566777177833,
+        "val_acc": 0.9054
+      },
+      {
+        "epoch": 3,
+        "loss": 0.14185665763745253,
+        "val_acc": 0.9082
+      },
+      {
+        "epoch": 4,
+        "loss": 0.13969632890075445,
+        "val_acc": 0.9072
+      },
+      {
+        "epoch": 5,
+        "loss": 0.13745366820049557,
+        "val_acc": 0.9076
+      },
+      {
+        "epoch": 6,
+        "loss": 0.1357681548053568,
+        "val_acc": 0.9054
+      },
+      {
+        "epoch": 7,
+        "loss": 0.13532444754276762,
+        "val_acc": 0.9076
+      },
+      {
+        "epoch": 8,
+        "loss": 0.13168325503780084,
+        "val_acc": 0.9068
+      },
+      {
+        "epoch": 9,
+        "loss": 0.12912742742760616,
+        "val_acc": 0.9058
+      },
+      {
+        "epoch": 10,
+        "loss": 0.13071028469130397,
+        "val_acc": 0.907
+      }
+    ]
+  }
+}

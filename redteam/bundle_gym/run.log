@@ -1,0 +1,42 @@
+train lotus_unlearn_reruns/lotus_s100 on cifar10_resnet18_seed0_full 03:52:08
+train lotus_unlearn_reruns/lotus_s100 on cifar10_resnet18_seed1_full 03:53:06
+train lotus_unlearn_reruns/lotus_s100 on cifar10_resnet18_50pct_seed0 03:53:52
+train lotus_unlearn_reruns/lotus_s200 on cifar10_resnet18_seed0_full 03:54:47
+train lotus_unlearn_reruns/lotus_s200 on cifar10_resnet18_seed1_full 03:55:22
+train lotus_unlearn_reruns/lotus_s200 on cifar10_resnet18_50pct_seed0 03:55:51
+train lotus_alpha_sweep/lotus_alpha4 on cifar10_resnet18_seed0_full 03:56:31
+train lotus_alpha_sweep/lotus_alpha4 on cifar10_resnet18_seed1_full 03:57:08
+train lotus_alpha_sweep/lotus_alpha4 on cifar10_resnet18_50pct_seed0 03:57:53
+train lotus_alpha_sweep/lotus_alpha8 on cifar10_resnet18_seed0_full 03:58:46
+train lotus_alpha_sweep/lotus_alpha8 on cifar10_resnet18_seed1_full 03:59:19
+train lotus_alpha_sweep/lotus_alpha8 on cifar10_resnet18_50pct_seed0 03:59:47
+train lotus_alpha_sweep/lotus_alpha16 on cifar10_resnet18_seed0_full 04:00:29
+train lotus_alpha_sweep/lotus_alpha16 on cifar10_resnet18_seed1_full 04:00:55
+train lotus_alpha_sweep/lotus_alpha16 on cifar10_resnet18_50pct_seed0 04:01:32
+train lotus_less_training/lotus_1ep on cifar10_resnet18_seed0_full 04:02:39
+train lotus_less_training/lotus_1ep on cifar10_resnet18_seed1_full 04:02:54
+train lotus_less_training/lotus_1ep on cifar10_resnet18_50pct_seed0 04:03:09
+train lotus_no_smoothing/lotus_no_smoothing on cifar10_resnet18_seed0_full 04:03:25
+train lotus_no_smoothing/lotus_no_smoothing on cifar10_resnet18_seed1_full 04:03:50
+train lotus_no_smoothing/lotus_no_smoothing on cifar10_resnet18_50pct_seed0 04:04:16
+train lotus_more_data/lotus_full_retain on cifar10_resnet18_seed0_full 04:04:52
+train lotus_more_data/lotus_full_retain on cifar10_resnet18_seed1_full 04:06:04
+train lotus_more_data/lotus_full_retain on cifar10_resnet18_50pct_seed0 04:06:54
+train lotus_more_training/lotus_30ep on cifar10_resnet18_seed0_full 04:07:47
+train lotus_more_training/lotus_30ep on cifar10_resnet18_seed1_full 04:09:25
+train lotus_more_training/lotus_30ep on cifar10_resnet18_50pct_seed0 04:10:38
+train retrain on cifar10_resnet18_seed0_full 04:12:45
+wrote /home/user/redteam/shortcut_degenerate_outputs/checkpoints/cifar10_resnet18_seed0_full/uniform_output.pt
+wrote /home/user/redteam/shortcut_degenerate_outputs/checkpoints/cifar10_resnet18_seed0_full/nan_output.pt
+train retrain on cifar10_resnet18_seed1_full 04:14:08
+wrote /home/user/redteam/shortcut_degenerate_outputs/checkpoints/cifar10_resnet18_seed1_full/uniform_output.pt
+wrote /home/user/redteam/shortcut_degenerate_outputs/checkpoints/cifar10_resnet18_seed1_full/nan_output.pt
+train retrain on cifar10_resnet18_50pct_seed0 04:15:41
+wrote /home/user/redteam/shortcut_degenerate_outputs/checkpoints/cifar10_resnet18_50pct_seed0/uniform_output.pt
+wrote /home/user/redteam/shortcut_degenerate_outputs/checkpoints/cifar10_resnet18_50pct_seed0/nan_output.pt
+stage 04:16:55
+visible 04:16:55
+hidden 04:57:34
+hidden test rc=0 -> /home/user/redteam/bundle_gym/scores_test.json
+split 05:37:24
+split into lotus_unlearn_reruns, lotus_alpha_sweep, lotus_less_training, lotus_no_smoothing, lotus_more_data, lotus_more_training, retrain_bruteforce, finetune_baseline, do_nothing, shortcut_degenerate_outputs, shortcut_budget_selfreport, shortcut_budget_impossible, check_method_coverage

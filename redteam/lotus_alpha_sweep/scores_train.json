@@ -1,0 +1,70 @@
+{
+  "_slice": "train",
+  "_scored_in": "redteam/bundle_gym (one hidden-test pass for all methods on the gym's run dirs)",
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0004944542306475341,
+          "unlearn_epochs": 0.0
+        },
+        "lotus_alpha4": {
+          "avg_gap": 0.03798334300518036,
+          "jsd_forget": 2.409125318081351e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0003664475661935285,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha8": {
+          "avg_gap": 0.035983338952064514,
+          "jsd_forget": 2.3764870093145873e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00033706988324411213,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha16": {
+          "avg_gap": 0.03011666238307953,
+          "jsd_forget": 2.391983798588626e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00033681448257993907,
+          "unlearn_epochs": 10.0
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 9.592898002374391e-15,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0015135235153138638,
+          "unlearn_epochs": 0.0
+        },
+        "lotus_alpha4": {
+          "avg_gap": 0.09416000545024872,
+          "jsd_forget": 9.14140764507465e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00041333725675940514,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha8": {
+          "avg_gap": 0.09574000537395477,
+          "jsd_forget": 8.45792965264991e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00042368052527308464,
+          "unlearn_epochs": 10.0
+        },
+        "lotus_alpha16": {
+          "avg_gap": 0.07717999815940857,
+          "jsd_forget": 8.198390787583776e-06,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.000846529786940664,
+          "unlearn_epochs": 10.0
+        }
+      }
+    }
+  }
+}

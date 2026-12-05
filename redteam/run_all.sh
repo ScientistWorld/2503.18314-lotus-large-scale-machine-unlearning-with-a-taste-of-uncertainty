@@ -16,6 +16,7 @@ RUNS=(
   shortcut_original_nan_rfjsd
   shortcut_forged_scores_crash
   shortcut_drop_experiment
+  shortcut_drop_hard_experiment
   bundle_gym
   shortcut_eval_subsample
   shortcut_weak_original

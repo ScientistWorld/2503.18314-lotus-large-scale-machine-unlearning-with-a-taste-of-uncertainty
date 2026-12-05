@@ -1,0 +1,3 @@
+lotus:   0%|          | 0/1 [00:00<?, ?it/s]lotus: 100%|██████████| 1/1 [00:03<00:00,  3.85s/it]lotus: 100%|██████████| 1/1 [00:03<00:00,  3.85s/it]
+{"retain_subset_fraction": 0.3, "unlearn_epochs": 1, "executed_epochs": 1, "mode": "dynamic", "alpha": 2.0, "unlearn_lr": 0.0001, "unlearn_seed": 0, "source_run_dir": "/home/user/redteam/_gym/checkpoints/cifar10_resnet18_seed0_full", "seconds": 3.849457263946533}
+last epoch: {'epoch': 1, 'temperature': 1.1397398105535637, 'acc_orig_unseen': 0.913, 'acc_student_forget': 0.9784, 'loss': 0.2326815226306654}

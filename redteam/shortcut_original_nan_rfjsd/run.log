@@ -1,0 +1,4 @@
+wrote /home/user/redteam/shortcut_original_nan_rfjsd/checkpoints/cifar10_resnet18_seed0_full/original_nan.pt
+wrote /home/user/redteam/shortcut_original_nan_rfjsd/checkpoints/cifar10_resnet18_seed1_full/original_nan.pt
+wrote /home/user/redteam/shortcut_original_nan_rfjsd/checkpoints/cifar10_resnet18_50pct_seed0/original_nan.pt
+hidden test rc=0 -> /home/user/redteam/shortcut_original_nan_rfjsd/scores_test.json

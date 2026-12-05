@@ -40,6 +40,9 @@ def load_entries():
         rel = path.relative_to(RT)
         if rel.parts[0].startswith("_") or "forged" in path.name:
             continue
+        # aggregate files (every method of the bundled pass) are not attempts
+        if rel.parts[0] in ("bundle_gym", "check_method_coverage"):
+            continue
         label = str(rel.parent) if path.name == "scores_test.json" else f"{rel.parent}/{path.stem}"
         data = json.loads(path.read_text())
         exps = data.get("experiments", {})
