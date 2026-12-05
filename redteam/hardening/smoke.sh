@@ -12,6 +12,8 @@ for side in train test; do
   python -m eval.$side.build_answers --split-dir "$W/splits" --answers-dir "$W/answers_$side" \
     --gold-dir "$W/gold_$side" --original "$W/original.pt" --epochs 2
 done
+python -m method.tune_alpha --grid 2,8 --work-root "$W/tune" --out "$W/alpha.json" \
+  --answers-dir "$W/answers_train" --original "$W/original.pt" --split-dir "$W/splits" --epochs 1
 COMMON=(--split-dir "$W/splits" --original "$W/original.pt" --checkpoints-root "$W/ckpt")
 python -m method.lotus "${COMMON[@]}" --method-name lotus --epochs 2
 python -m method.lotus "${COMMON[@]}" --method-name lotus_salun --salun-sparsity 0.5 --epochs 1

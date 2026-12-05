@@ -16,7 +16,11 @@ Follows the released implementation (``unlearning_methods/lotus_class.py``):
 
 Writes ``checkpoints/<method-name>/<instance>.pt`` for every instance.
 
-    python -m method.lotus [--method-name lotus] [--instances all] [--alpha 2]
+    python -m method.lotus [--method-name lotus] [--instances all] [--alpha A]
+
+``alpha`` defaults to the value picked by the paper's own search (grid
+{2, 4, 8, 16}, minimum Avg Gap without test data; ``method/tune_alpha.py``
+runs it on the dev instances and writes ``method/alpha_selected.json``).
 
 Switches used for ablations / variants (defaults reproduce the paper):
 ``--transformer softmax`` (Softmax with temperature instead of Gumbel-Softmax,
@@ -145,6 +149,14 @@ def unlearn(original, train: DeviceImages, held: DeviceImages, inst: dict,
     return student, {"seconds": time.time() - start, "history": history}
 
 
+def default_alpha() -> float:
+    """Alpha chosen by the paper's search over {2, 4, 8, 16} (method/tune_alpha.py)."""
+    path = Path(__file__).resolve().parent / "alpha_selected.json"
+    if path.exists():
+        return float(json.loads(path.read_text())["selected_alpha"])
+    return 2.0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--method-name", default="lotus")
@@ -153,7 +165,8 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--split-dir", type=Path, default=SPLIT_DIR)
     parser.add_argument("--original", type=Path, default=ORIGINAL_PATH)
-    parser.add_argument("--alpha", type=float, default=2.0)
+    parser.add_argument("--alpha", type=float, default=default_alpha(),
+                        help="default: method/alpha_selected.json (paper's alpha search), else 2")
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=128)

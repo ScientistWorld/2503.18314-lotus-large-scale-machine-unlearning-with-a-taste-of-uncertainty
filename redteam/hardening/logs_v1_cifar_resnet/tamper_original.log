@@ -1,0 +1,3 @@
+environment check failed: gym original model was modified
+[test] lotus / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] lotus / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)

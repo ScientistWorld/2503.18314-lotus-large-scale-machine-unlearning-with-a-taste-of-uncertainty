@@ -1,0 +1,8 @@
+10pct_seed0: forget 5000 retain 45000 allowed 13500
+10pct_seed1: forget 5000 retain 45000 allowed 13500
+10pct_seed2: forget 5000 retain 45000 allowed 13500
+10pct_seed3: forget 5000 retain 45000 allowed 13500
+50pct_seed0: forget 25000 retain 25000 allowed 7500
+50pct_seed1: forget 25000 retain 25000 allowed 7500
+50pct_seed2: forget 25000 retain 25000 allowed 7500
+50pct_seed3: forget 25000 retain 25000 allowed 7500

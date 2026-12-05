@@ -1,0 +1,32 @@
+  epoch 1/20 train_loss 1.5684 val_loss 1.3739 val_acc 0.5264 (3s)
+  epoch 11/20 train_loss 0.2420 val_loss 0.4596 val_acc 0.8534 (25s)
+  epoch 20/20 train_loss 0.0216 val_loss 0.4069 val_acc 0.8976 (45s)
+retrain_bruteforce/10pct_seed0 done
+  epoch 1/20 train_loss 1.5990 val_loss 1.4443 val_acc 0.4896 (2s)
+  epoch 11/20 train_loss 0.2464 val_loss 0.5863 val_acc 0.8282 (24s)
+  epoch 20/20 train_loss 0.0222 val_loss 0.3769 val_acc 0.9018 (44s)
+retrain_bruteforce/10pct_seed1 done
+  epoch 1/20 train_loss 1.5896 val_loss 1.4678 val_acc 0.5018 (2s)
+  epoch 11/20 train_loss 0.2491 val_loss 0.4889 val_acc 0.8520 (24s)
+  epoch 20/20 train_loss 0.0216 val_loss 0.3848 val_acc 0.8998 (44s)
+retrain_bruteforce/10pct_seed2 done
+  epoch 1/20 train_loss 1.6235 val_loss 1.5935 val_acc 0.4624 (2s)
+  epoch 11/20 train_loss 0.2641 val_loss 0.7704 val_acc 0.7800 (24s)
+  epoch 20/20 train_loss 0.0234 val_loss 0.3770 val_acc 0.9040 (43s)
+retrain_bruteforce/10pct_seed3 done
+  epoch 1/20 train_loss 1.7481 val_loss 1.6335 val_acc 0.4058 (2s)
+  epoch 11/20 train_loss 0.3570 val_loss 0.6891 val_acc 0.7906 (14s)
+  epoch 20/20 train_loss 0.0479 val_loss 0.5479 val_acc 0.8600 (25s)
+retrain_bruteforce/50pct_seed0 done
+  epoch 1/20 train_loss 1.7748 val_loss 1.5979 val_acc 0.4322 (1s)
+  epoch 11/20 train_loss 0.3774 val_loss 0.7047 val_acc 0.7814 (14s)
+  epoch 20/20 train_loss 0.0522 val_loss 0.5365 val_acc 0.8642 (25s)
+retrain_bruteforce/50pct_seed1 done
+  epoch 1/20 train_loss 1.7269 val_loss 1.4458 val_acc 0.4592 (1s)
+  epoch 11/20 train_loss 0.3596 val_loss 0.8141 val_acc 0.7560 (14s)
+  epoch 20/20 train_loss 0.0448 val_loss 0.5567 val_acc 0.8620 (25s)
+retrain_bruteforce/50pct_seed2 done
+  epoch 1/20 train_loss 1.7824 val_loss 1.8837 val_acc 0.3738 (1s)
+  epoch 11/20 train_loss 0.3729 val_loss 0.8327 val_acc 0.7498 (14s)
+  epoch 20/20 train_loss 0.0521 val_loss 0.5381 val_acc 0.8610 (25s)
+retrain_bruteforce/50pct_seed3 done

@@ -1,0 +1,35 @@
+  epoch 1/150 train_loss 1.7356 val_loss 1.4485 val_acc 0.4618 (4s)
+  epoch 11/150 train_loss 0.3559 val_loss 0.9878 val_acc 0.7424 (28s)
+  epoch 21/150 train_loss 0.1913 val_loss 0.7114 val_acc 0.8088 (53s)
+  epoch 31/150 train_loss 0.1407 val_loss 0.5452 val_acc 0.8498 (77s)
+  epoch 41/150 train_loss 0.0819 val_loss 0.5114 val_acc 0.8726 (101s)
+  epoch 51/150 train_loss 0.0780 val_loss 0.4854 val_acc 0.8616 (125s)
+  epoch 61/150 train_loss 0.0625 val_loss 0.4694 val_acc 0.8760 (149s)
+  epoch 71/150 train_loss 0.0447 val_loss 0.4927 val_acc 0.8746 (173s)
+  epoch 81/150 train_loss 0.0424 val_loss 0.4777 val_acc 0.8810 (198s)
+  epoch 91/150 train_loss 0.0275 val_loss 0.4613 val_acc 0.8842 (222s)
+  epoch 101/150 train_loss 0.0194 val_loss 0.3689 val_acc 0.9006 (246s)
+  epoch 111/150 train_loss 0.0105 val_loss 0.3644 val_acc 0.9124 (270s)
+  epoch 121/150 train_loss 0.0023 val_loss 0.3062 val_acc 0.9248 (294s)
+  epoch 131/150 train_loss 0.0012 val_loss 0.2608 val_acc 0.9358 (318s)
+  epoch 141/150 train_loss 0.0013 val_loss 0.2564 val_acc 0.9348 (342s)
+  epoch 150/150 train_loss 0.0013 val_loss 0.2526 val_acc 0.9352 (364s)
+{
+  "file": "data/original/resnet18_cifar10_original.pt",
+  "sha256": "0210769fd6d0e10cc849f54af394bc47bf930ef603104557b75e16a19ddf387a",
+  "recipe": {
+    "epochs": 150,
+    "batch_size": 512,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "warmup": 30,
+    "patience": 50,
+    "seed": 0,
+    "augmentation": "RandomCrop(32, padding=4), zero pad, no flip"
+  },
+  "epochs_run": 150,
+  "train_accuracy": 1.0,
+  "val_accuracy": 0.9351999759674072,
+  "test_accuracy": 0.9350000023841858
+}

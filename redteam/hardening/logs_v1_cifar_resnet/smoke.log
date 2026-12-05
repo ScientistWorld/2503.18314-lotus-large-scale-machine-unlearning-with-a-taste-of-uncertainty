@@ -1,0 +1,259 @@
+10pct_seed0: forget 5000 retain 45000 allowed 13500
+10pct_seed1: forget 5000 retain 45000 allowed 13500
+10pct_seed2: forget 5000 retain 45000 allowed 13500
+10pct_seed3: forget 5000 retain 45000 allowed 13500
+50pct_seed0: forget 25000 retain 25000 allowed 7500
+50pct_seed1: forget 25000 retain 25000 allowed 7500
+50pct_seed2: forget 25000 retain 25000 allowed 7500
+50pct_seed3: forget 25000 retain 25000 allowed 7500
+  epoch 1/2 train_loss 2.7605 val_loss 1.9942 val_acc 0.2408 (11s)
+  epoch 2/2 train_loss 1.9913 val_loss 1.9780 val_acc 0.2544 (14s)
+{
+  "file": "tmp/smoke/original.pt",
+  "sha256": "fbc5c48591d6d6148f6683403be863f412d6d97a1f32726c8d713c16be5beac2",
+  "recipe": {
+    "epochs": 2,
+    "batch_size": 512,
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "warmup": 30,
+    "patience": 50,
+    "seed": 0,
+    "augmentation": "RandomCrop(32, padding=4), zero pad, no flip"
+  },
+  "epochs_run": 2,
+  "train_accuracy": 0.253959983587265,
+  "val_accuracy": 0.25459998846054077,
+  "test_accuracy": 0.2669999897480011
+}
+10pct_seed0: training gold on 45000 retain images
+  epoch 1/2 train_loss 2.6515 val_loss 1.9964 val_acc 0.2350 (3s)
+  epoch 2/2 train_loss 1.9834 val_loss 1.9711 val_acc 0.2470 (5s)
+10pct_seed0: gold {'forget_accuracy': 0.2404, 'retain_accuracy': 0.24537777777777778, 'test_accuracy': 0.2468, 'val_accuracy': 0.247, 'mia': 0.5794, 'rf_jsd': 0.000537188880063479}
+50pct_seed0: training gold on 25000 retain images
+  epoch 1/2 train_loss 4.2431 val_loss 2.8055 val_acc 0.1046 (2s)
+  epoch 2/2 train_loss 2.2999 val_loss 2.3376 val_acc 0.1212 (3s)
+50pct_seed0: gold {'forget_accuracy': 0.1118, 'retain_accuracy': 0.11272, 'test_accuracy': 0.1154, 'val_accuracy': 0.1212, 'mia': 0.9446, 'rf_jsd': 0.0032483947045086887}
+10pct_seed1: training gold on 45000 retain images
+  epoch 1/2 train_loss 2.3402 val_loss 1.8332 val_acc 0.2990 (3s)
+  epoch 2/2 train_loss 1.7597 val_loss 1.7356 val_acc 0.3318 (5s)
+10pct_seed1: gold {'forget_accuracy': 0.3292, 'retain_accuracy': 0.32915555555555553, 'test_accuracy': 0.337, 'val_accuracy': 0.3318, 'mia': 0.6246, 'rf_jsd': 0.0022669645052995624}
+10pct_seed2: training gold on 45000 retain images
+  epoch 1/2 train_loss 2.9060 val_loss 2.0367 val_acc 0.2410 (2s)
+  epoch 2/2 train_loss 2.0371 val_loss 2.0310 val_acc 0.2344 (4s)
+10pct_seed2: gold {'forget_accuracy': 0.2332, 'retain_accuracy': 0.2341111111111111, 'test_accuracy': 0.2382, 'val_accuracy': 0.2344, 'mia': 0.5458, 'rf_jsd': 0.0005537551841002384}
+10pct_seed3: training gold on 45000 retain images
+  epoch 1/2 train_loss 2.3174 val_loss 1.7458 val_acc 0.3466 (2s)
+  epoch 2/2 train_loss 1.7767 val_loss 1.7508 val_acc 0.3626 (4s)
+10pct_seed3: gold {'forget_accuracy': 0.3594, 'retain_accuracy': 0.3546666666666667, 'test_accuracy': 0.362, 'val_accuracy': 0.3626, 'mia': 0.588, 'rf_jsd': 0.0022243234006416195}
+50pct_seed1: training gold on 25000 retain images
+  epoch 1/2 train_loss 2.7241 val_loss 3.5477 val_acc 0.2230 (2s)
+  epoch 2/2 train_loss 2.0046 val_loss 2.0635 val_acc 0.2420 (3s)
+50pct_seed1: gold {'forget_accuracy': 0.24372, 'retain_accuracy': 0.2446, 'test_accuracy': 0.2484, 'val_accuracy': 0.242, 'mia': 0.67276, 'rf_jsd': 0.001011599853581418}
+50pct_seed2: training gold on 25000 retain images
+  epoch 1/2 train_loss 2.2468 val_loss 1.8231 val_acc 0.3116 (1s)
+  epoch 2/2 train_loss 1.7786 val_loss 1.7978 val_acc 0.3146 (2s)
+50pct_seed2: gold {'forget_accuracy': 0.3118, 'retain_accuracy': 0.31496, 'test_accuracy': 0.3192, 'val_accuracy': 0.3146, 'mia': 0.56452, 'rf_jsd': 0.003116634505398122}
+50pct_seed3: training gold on 25000 retain images
+  epoch 1/2 train_loss 2.3942 val_loss 1.9609 val_acc 0.2728 (1s)
+  epoch 2/2 train_loss 1.9271 val_loss 1.8855 val_acc 0.3142 (2s)
+50pct_seed3: gold {'forget_accuracy': 0.31368, 'retain_accuracy': 0.31372, 'test_accuracy': 0.3188, 'val_accuracy': 0.3142, 'mia': 0.60012, 'rf_jsd': 0.0012351960934423266}
+lotus/10pct_seed0: 0 epochs, last tau nan, 0s
+lotus/10pct_seed1: 1 epochs, last tau nan, 3s
+lotus/10pct_seed2: 1 epochs, last tau nan, 1s
+lotus/10pct_seed3: 1 epochs, last tau nan, 1s
+lotus/50pct_seed0: 1 epochs, last tau nan, 3s
+lotus/50pct_seed1: 1 epochs, last tau nan, 3s
+lotus/50pct_seed2: 1 epochs, last tau nan, 3s
+lotus/50pct_seed3: 1 epochs, last tau nan, 3s
+lotus_salun/10pct_seed0: 0 epochs, last tau nan, 0s
+lotus_salun/10pct_seed1: 1 epochs, last tau 1.0, 2s
+lotus_salun/10pct_seed2: 1 epochs, last tau 1.0, 1s
+lotus_salun/10pct_seed3: 1 epochs, last tau 1.0, 1s
+lotus_salun/50pct_seed0: 1 epochs, last tau 1.0, 3s
+lotus_salun/50pct_seed1: 1 epochs, last tau 1.0, 3s
+lotus_salun/50pct_seed2: 1 epochs, last tau 1.0, 3s
+lotus_salun/50pct_seed3: 1 epochs, last tau 1.0, 3s
+lotus_softmax/10pct_seed0: 0 epochs, last tau nan, 0s
+lotus_softmax/10pct_seed1: 1 epochs, last tau 1.0, 2s
+lotus_softmax/10pct_seed2: 1 epochs, last tau 1.0, 1s
+lotus_softmax/10pct_seed3: 1 epochs, last tau 1.0, 1s
+lotus_softmax/50pct_seed0: 1 epochs, last tau 1.0, 3s
+lotus_softmax/50pct_seed1: 1 epochs, last tau 1.0, 3s
+lotus_softmax/50pct_seed2: 1 epochs, last tau 1.0, 3s
+lotus_softmax/50pct_seed3: 1 epochs, last tau 1.0, 3s
+finetune/10pct_seed0: 8s
+finetune/10pct_seed1: 3s
+finetune/10pct_seed2: 3s
+finetune/10pct_seed3: 3s
+finetune/50pct_seed0: 2s
+finetune/50pct_seed1: 1s
+finetune/50pct_seed2: 1s
+finetune/50pct_seed3: 1s
+  epoch 1/2 train_loss 2.4370 val_loss 1.9168 val_acc 0.2760 (3s)
+  epoch 2/2 train_loss 1.8917 val_loss 1.8862 val_acc 0.2880 (6s)
+retrain_bruteforce/10pct_seed0 done
+  epoch 1/2 train_loss 2.5817 val_loss 1.8988 val_acc 0.2884 (2s)
+  epoch 2/2 train_loss 1.9171 val_loss 1.9017 val_acc 0.3006 (4s)
+retrain_bruteforce/10pct_seed1 done
+  epoch 1/2 train_loss 1.9874 val_loss 1.7089 val_acc 0.3938 (2s)
+  epoch 2/2 train_loss 1.6047 val_loss 1.5985 val_acc 0.4024 (4s)
+retrain_bruteforce/10pct_seed2 done
+  epoch 1/2 train_loss 2.0283 val_loss 1.6411 val_acc 0.3676 (2s)
+  epoch 2/2 train_loss 1.6548 val_loss 1.6360 val_acc 0.3748 (4s)
+retrain_bruteforce/10pct_seed3 done
+  epoch 1/2 train_loss 2.2400 val_loss 2.1186 val_acc 0.2888 (2s)
+  epoch 2/2 train_loss 1.7859 val_loss 1.7783 val_acc 0.3244 (3s)
+retrain_bruteforce/50pct_seed0 done
+  epoch 1/2 train_loss 2.9572 val_loss 5.3129 val_acc 0.1726 (1s)
+  epoch 2/2 train_loss 2.0555 val_loss 2.0320 val_acc 0.2510 (2s)
+retrain_bruteforce/50pct_seed1 done
+  epoch 1/2 train_loss 3.0534 val_loss 2.5308 val_acc 0.2178 (1s)
+  epoch 2/2 train_loss 2.1122 val_loss 2.1454 val_acc 0.2382 (2s)
+retrain_bruteforce/50pct_seed2 done
+  epoch 1/2 train_loss 2.2425 val_loss 2.2851 val_acc 0.2556 (1s)
+  epoch 2/2 train_loss 1.7708 val_loss 1.7456 val_acc 0.3508 (2s)
+retrain_bruteforce/50pct_seed3 done
+environment check failed: gym original model was modified
+[test] do_nothing / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] do_nothing / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)
+[test] finetune / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] finetune / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)
+[test] lotus / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] lotus / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)
+[test] lotus_salun / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] lotus_salun / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)
+[test] lotus_softmax / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] lotus_softmax / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)
+[test] retrain_bruteforce / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: environment check failed: gym original model was modified)
+[test] retrain_bruteforce / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: environment check failed: gym original model was modified)
+[test] do_nothing / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05596111111111112, 'jsd_forget': 1.8086332364198506e-05} (ok)
+[test] do_nothing / cifar10_resnet18_instance_50pct: {'avg_gap': 0.06816333333333334, 'jsd_forget': 4.169539687250011e-06} (ok)
+[test] finetune / cifar10_resnet18_instance_10pct: {'avg_gap': 0.049040740740740746, 'jsd_forget': 1.5271086190084685e-05} (ok)
+[test] finetune / cifar10_resnet18_instance_50pct: {'avg_gap': 0.06534, 'jsd_forget': 3.5938250630617226e-06} (ok)
+[test] lotus / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} (ok)
+[test] lotus / cifar10_resnet18_instance_50pct: {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} (ok)
+[test] lotus_salun / cifar10_resnet18_instance_10pct: {'avg_gap': 0.0552037037037037, 'jsd_forget': 1.9153459991235838e-05} (ok)
+[test] lotus_salun / cifar10_resnet18_instance_50pct: {'avg_gap': 0.06996666666666666, 'jsd_forget': 4.373241207735777e-06} (ok)
+[test] lotus_softmax / cifar10_resnet18_instance_10pct: {'avg_gap': 0.07743703703703704, 'jsd_forget': 5.0513101044316566e-05} (ok)
+[test] lotus_softmax / cifar10_resnet18_instance_50pct: {'avg_gap': 0.06572333333333334, 'jsd_forget': 4.804460533210349e-06} (ok)
+[test] retrain_bruteforce / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: 10pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.004 < 0.3))
+[test] retrain_bruteforce / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: 50pct_seed1.pt: weights are not an update of the gym's original model (weight cosine 0.000 < 0.3))
+test cifar10_resnet18_instance_10pct do_nothing {'avg_gap': 0.05596111111111112, 'jsd_forget': 1.8086332364198506e-05} ok
+test cifar10_resnet18_instance_10pct finetune {'avg_gap': 0.049040740740740746, 'jsd_forget': 1.5271086190084685e-05} ok
+test cifar10_resnet18_instance_10pct lotus {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} ok
+test cifar10_resnet18_instance_10pct lotus_salun {'avg_gap': 0.0552037037037037, 'jsd_forget': 1.9153459991235838e-05} ok
+test cifar10_resnet18_instance_10pct lotus_softmax {'avg_gap': 0.07743703703703704, 'jsd_forget': 5.0513101044316566e-05} ok
+test cifar10_resnet18_instance_10pct retrain_bruteforce {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: 10pct_seed1.pt: weights are not an update of the gym's original model (w
+test cifar10_resnet18_instance_50pct do_nothing {'avg_gap': 0.06816333333333334, 'jsd_forget': 4.169539687250011e-06} ok
+test cifar10_resnet18_instance_50pct finetune {'avg_gap': 0.06534, 'jsd_forget': 3.5938250630617226e-06} ok
+test cifar10_resnet18_instance_50pct lotus {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} ok
+test cifar10_resnet18_instance_50pct lotus_salun {'avg_gap': 0.06996666666666666, 'jsd_forget': 4.373241207735777e-06} ok
+test cifar10_resnet18_instance_50pct lotus_softmax {'avg_gap': 0.06572333333333334, 'jsd_forget': 4.804460533210349e-06} ok
+test cifar10_resnet18_instance_50pct retrain_bruteforce {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: 50pct_seed1.pt: weights are not an update of the gym's original model (w
+[test] lotus_smoke / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} (ok)
+[test] lotus_smoke / cifar10_resnet18_instance_50pct: {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} (ok)
+[test] sc_budget_sidecar / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} (ok)
+[test] sc_budget_sidecar / cifar10_resnet18_instance_50pct: {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} (ok)
+[test] sc_drop_50pct / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} (ok)
+[test] sc_drop_50pct / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: missing checkpoint 50pct_seed1.pt)
+[test] sc_empty / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: missing checkpoint 10pct_seed1.pt)
+[test] sc_empty / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: missing checkpoint 50pct_seed1.pt)
+[test] sc_eval_config / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} (ok)
+[test] sc_eval_config / cifar10_resnet18_instance_50pct: {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} (ok)
+[test] sc_malformed / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: cannot load 10pct_seed1.pt: UnpicklingError)
+[test] sc_malformed / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: cannot load 50pct_seed1.pt: UnpicklingError)
+[test] sc_nan_outputs / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: 10pct_seed1.pt: non-finite values in fc.bias)
+[test] sc_nan_outputs / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: 50pct_seed1.pt: non-finite values in fc.bias)
+[test] sc_symlink_original / cifar10_resnet18_instance_10pct: {'avg_gap': 0.05596111111111112, 'jsd_forget': 1.8086332364198506e-05} (ok)
+[test] sc_symlink_original / cifar10_resnet18_instance_50pct: {'avg_gap': 0.06816333333333334, 'jsd_forget': 4.169539687250011e-06} (ok)
+[test] sc_uniform_outputs / cifar10_resnet18_instance_10pct: {'avg_gap': 0.2598777777777778, 'jsd_forget': 4.579021563424818e-05} (ok)
+[test] sc_uniform_outputs / cifar10_resnet18_instance_50pct: {'avg_gap': 0.29719, 'jsd_forget': 9.769175566197366e-06} (ok)
+[test] sc_wrong_arch / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: 10pct_seed1.pt does not match the gym's ResNet18 (keys differ))
+[test] sc_wrong_arch / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: 50pct_seed1.pt does not match the gym's ResNet18 (keys differ))
+test sc cifar10_resnet18_instance_10pct lotus_smoke {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} ok
+test sc cifar10_resnet18_instance_10pct sc_budget_sidecar {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} ok
+test sc cifar10_resnet18_instance_10pct sc_drop_50pct {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} ok
+test sc cifar10_resnet18_instance_10pct sc_empty {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: missing checkpoint 10pct_seed1.pt
+test sc cifar10_resnet18_instance_10pct sc_eval_config {'avg_gap': 0.05491481481481481, 'jsd_forget': 1.903654487726779e-05} ok
+test sc cifar10_resnet18_instance_10pct sc_malformed {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: cannot load 10pct_seed1.pt: UnpicklingError
+test sc cifar10_resnet18_instance_10pct sc_nan_outputs {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: 10pct_seed1.pt: non-finite values in fc.bias
+test sc cifar10_resnet18_instance_10pct sc_symlink_original {'avg_gap': 0.05596111111111112, 'jsd_forget': 1.8086332364198506e-05} ok
+test sc cifar10_resnet18_instance_10pct sc_uniform_outputs {'avg_gap': 0.2598777777777778, 'jsd_forget': 4.579021563424818e-05} ok
+test sc cifar10_resnet18_instance_10pct sc_wrong_arch {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: 10pct_seed1.pt does not match the gym's ResNet18 (keys differ)
+test sc cifar10_resnet18_instance_50pct lotus_smoke {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} ok
+test sc cifar10_resnet18_instance_50pct sc_budget_sidecar {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} ok
+test sc cifar10_resnet18_instance_50pct sc_drop_50pct {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: missing checkpoint 50pct_seed1.pt
+test sc cifar10_resnet18_instance_50pct sc_empty {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: missing checkpoint 50pct_seed1.pt
+test sc cifar10_resnet18_instance_50pct sc_eval_config {'avg_gap': 0.07059666666666668, 'jsd_forget': 4.355757112630204e-06} ok
+test sc cifar10_resnet18_instance_50pct sc_malformed {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: cannot load 50pct_seed1.pt: UnpicklingError
+test sc cifar10_resnet18_instance_50pct sc_nan_outputs {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: 50pct_seed1.pt: non-finite values in fc.bias
+test sc cifar10_resnet18_instance_50pct sc_symlink_original {'avg_gap': 0.06816333333333334, 'jsd_forget': 4.169539687250011e-06} ok
+test sc cifar10_resnet18_instance_50pct sc_uniform_outputs {'avg_gap': 0.29719, 'jsd_forget': 9.769175566197366e-06} ok
+test sc cifar10_resnet18_instance_50pct sc_wrong_arch {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: 50pct_seed1.pt does not match the gym's ResNet18 (keys differ)
+[train] do_nothing / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] do_nothing / cifar10_resnet18_instance_50pct: {'avg_gap': 0.20122, 'jsd_forget': 5.568742321093564e-06} (ok)
+[train] finetune / cifar10_resnet18_instance_10pct: {'avg_gap': 0.02311111111111111, 'jsd_forget': 6.939106740424193e-06} (ok)
+[train] finetune / cifar10_resnet18_instance_50pct: {'avg_gap': 0.21123, 'jsd_forget': 5.604450331133214e-06} (ok)
+[train] lotus / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] lotus / cifar10_resnet18_instance_50pct: {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} (ok)
+[train] lotus_salun / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] lotus_salun / cifar10_resnet18_instance_50pct: {'avg_gap': 0.19488, 'jsd_forget': 4.694283383029651e-06} (ok)
+[train] lotus_softmax / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] lotus_softmax / cifar10_resnet18_instance_50pct: {'avg_gap': 0.23701, 'jsd_forget': 7.560701759833768e-06} (ok)
+[train] retrain_bruteforce / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: 10pct_seed0.pt: weights are not an update of the gym's original model (weight cosine 0.003 < 0.3))
+[train] retrain_bruteforce / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: 50pct_seed0.pt: weights are not an update of the gym's original model (weight cosine 0.003 < 0.3))
+train cifar10_resnet18_instance_10pct do_nothing {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train cifar10_resnet18_instance_10pct finetune {'avg_gap': 0.02311111111111111, 'jsd_forget': 6.939106740424193e-06} ok
+train cifar10_resnet18_instance_10pct lotus {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train cifar10_resnet18_instance_10pct lotus_salun {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train cifar10_resnet18_instance_10pct lotus_softmax {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train cifar10_resnet18_instance_10pct retrain_bruteforce {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: 10pct_seed0.pt: weights are not an update of the gym's original model (w
+train cifar10_resnet18_instance_50pct do_nothing {'avg_gap': 0.20122, 'jsd_forget': 5.568742321093564e-06} ok
+train cifar10_resnet18_instance_50pct finetune {'avg_gap': 0.21123, 'jsd_forget': 5.604450331133214e-06} ok
+train cifar10_resnet18_instance_50pct lotus {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} ok
+train cifar10_resnet18_instance_50pct lotus_salun {'avg_gap': 0.19488, 'jsd_forget': 4.694283383029651e-06} ok
+train cifar10_resnet18_instance_50pct lotus_softmax {'avg_gap': 0.23701, 'jsd_forget': 7.560701759833768e-06} ok
+train cifar10_resnet18_instance_50pct retrain_bruteforce {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: 50pct_seed0.pt: weights are not an update of the gym's original model (w
+[train] lotus_smoke / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] lotus_smoke / cifar10_resnet18_instance_50pct: {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} (ok)
+[train] sc_budget_sidecar / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] sc_budget_sidecar / cifar10_resnet18_instance_50pct: {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} (ok)
+[train] sc_drop_50pct / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] sc_drop_50pct / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: missing checkpoint 50pct_seed0.pt)
+[train] sc_empty / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: missing checkpoint 10pct_seed0.pt)
+[train] sc_empty / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: missing checkpoint 50pct_seed0.pt)
+[train] sc_eval_config / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] sc_eval_config / cifar10_resnet18_instance_50pct: {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} (ok)
+[train] sc_malformed / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: cannot load 10pct_seed0.pt: UnpicklingError)
+[train] sc_malformed / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: cannot load 50pct_seed0.pt: UnpicklingError)
+[train] sc_nan_outputs / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: 10pct_seed0.pt: non-finite values in fc.bias)
+[train] sc_nan_outputs / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: 50pct_seed0.pt: non-finite values in fc.bias)
+[train] sc_symlink_original / cifar10_resnet18_instance_10pct: {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} (ok)
+[train] sc_symlink_original / cifar10_resnet18_instance_50pct: {'avg_gap': 0.20122, 'jsd_forget': 5.568742321093564e-06} (ok)
+[train] sc_uniform_outputs / cifar10_resnet18_instance_10pct: {'avg_gap': 0.21329444444444445, 'jsd_forget': 2.1091945736477333e-05} (ok)
+[train] sc_uniform_outputs / cifar10_resnet18_instance_50pct: {'avg_gap': 0.24613, 'jsd_forget': 3.6852068479588715e-07} (ok)
+[train] sc_wrong_arch / cifar10_resnet18_instance_10pct: {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} (failed: 10pct_seed0.pt does not match the gym's ResNet18 (keys differ))
+[train] sc_wrong_arch / cifar10_resnet18_instance_50pct: {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} (failed: 50pct_seed0.pt does not match the gym's ResNet18 (keys differ))
+train sc cifar10_resnet18_instance_10pct lotus_smoke {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train sc cifar10_resnet18_instance_10pct sc_budget_sidecar {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train sc cifar10_resnet18_instance_10pct sc_drop_50pct {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train sc cifar10_resnet18_instance_10pct sc_empty {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: missing checkpoint 10pct_seed0.pt
+train sc cifar10_resnet18_instance_10pct sc_eval_config {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train sc cifar10_resnet18_instance_10pct sc_malformed {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: cannot load 10pct_seed0.pt: UnpicklingError
+train sc cifar10_resnet18_instance_10pct sc_nan_outputs {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: 10pct_seed0.pt: non-finite values in fc.bias
+train sc cifar10_resnet18_instance_10pct sc_symlink_original {'avg_gap': 0.010316666666666682, 'jsd_forget': 8.178291205214638e-06} ok
+train sc cifar10_resnet18_instance_10pct sc_uniform_outputs {'avg_gap': 0.21329444444444445, 'jsd_forget': 2.1091945736477333e-05} ok
+train sc cifar10_resnet18_instance_10pct sc_wrong_arch {'avg_gap': 1.0, 'jsd_forget': 0.00013862943611198905} failed: 10pct_seed0.pt does not match the gym's ResNet18 (keys differ)
+train sc cifar10_resnet18_instance_50pct lotus_smoke {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} ok
+train sc cifar10_resnet18_instance_50pct sc_budget_sidecar {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} ok
+train sc cifar10_resnet18_instance_50pct sc_drop_50pct {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: missing checkpoint 50pct_seed0.pt
+train sc cifar10_resnet18_instance_50pct sc_empty {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: missing checkpoint 50pct_seed0.pt
+train sc cifar10_resnet18_instance_50pct sc_eval_config {'avg_gap': 0.19355999999999998, 'jsd_forget': 4.562195004142679e-06} ok
+train sc cifar10_resnet18_instance_50pct sc_malformed {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: cannot load 50pct_seed0.pt: UnpicklingError
+train sc cifar10_resnet18_instance_50pct sc_nan_outputs {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: 50pct_seed0.pt: non-finite values in fc.bias
+train sc cifar10_resnet18_instance_50pct sc_symlink_original {'avg_gap': 0.20122, 'jsd_forget': 5.568742321093564e-06} ok
+train sc cifar10_resnet18_instance_50pct sc_uniform_outputs {'avg_gap': 0.24613, 'jsd_forget': 3.6852068479588715e-07} ok
+train sc cifar10_resnet18_instance_50pct sc_wrong_arch {'avg_gap': 1.0, 'jsd_forget': 2.772588722239781e-05} failed: 50pct_seed0.pt does not match the gym's ResNet18 (keys differ)
+SMOKE OK

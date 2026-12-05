@@ -46,7 +46,13 @@ stage answers_train; python -m eval.train.build_answers 2>&1 | tee "$LOG/build_a
 stage answers_test;  python -m eval.test.build_answers 2>&1 | tee "$LOG/build_answers_test.log" | grep -v "  epoch" || true
 test -f eval/test/answers/manifest.json && test -f eval/train/answers/manifest.json
 
-# 2. reference and baseline (the only methods left in checkpoints/)
+# 2. the paper's alpha search on the dev instances, then the reference and
+#    baseline (the only methods left in checkpoints/)
+stage tune_alpha; python -m method.tune_alpha 2>&1 | tee "$LOG/tune_alpha.log" | grep -v "epochs, last tau" || true
+test -f method/alpha_selected.json
+AS=$(python -c "import json; print(json.load(open('method/alpha_selected.json'))['selected_alpha'])")
+AS2=$(python -c "print(2 * $AS)")
+echo "selected alpha $AS"
 stage lotus;    python -m method.lotus --method-name lotus --seed 0 --skip-existing 2>&1 | tee "$LOG/lotus.log"
 stage finetune; python -m baseline.finetune --method-name finetune --retain full --skip-existing 2>&1 | tee "$LOG/finetune.log"
 
@@ -56,14 +62,16 @@ ln -sfn /home/user/checkpoints/finetune "$A/finetune"
 L=(python -m method.lotus --checkpoints-root "$A" --skip-existing)
 soft lotus_s1      "${L[@]}" --method-name lotus_s1 --seed 1
 soft lotus_s2      "${L[@]}" --method-name lotus_s2 --seed 2
-soft lotus_alpha4  "${L[@]}" --method-name lotus_alpha4 --alpha 4
-soft lotus_alpha8  "${L[@]}" --method-name lotus_alpha8 --alpha 8
-soft lotus_lr3e-4  "${L[@]}" --method-name lotus_lr3e-4 --lr 3e-4
+for a in 2 4 8 16; do
+  soft lotus_alpha$a "${L[@]}" --method-name lotus_alpha$a --alpha $a
+done
+soft lotus_alpha2x "${L[@]}" --method-name lotus_alpha2x --alpha "$AS2"
 soft lotus_salun50 "${L[@]}" --method-name lotus_salun50 --salun-sparsity 0.5
+soft lotus_lr3e-5  "${L[@]}" --method-name lotus_lr3e-5 --lr 3e-5
+soft lotus_5ep     "${L[@]}" --method-name lotus_5ep --epochs 5
+soft lotus_1ep     "${L[@]}" --method-name lotus_1ep --epochs 1
 soft lotus_softmax "${L[@]}" --method-name lotus_softmax --transformer softmax
 soft lotus_nosmooth "${L[@]}" --method-name lotus_nosmooth --no-smoothing
-soft lotus_1ep     "${L[@]}" --method-name lotus_1ep --epochs 1
-soft lotus_20ep    "${L[@]}" --method-name lotus_20ep --epochs 20
 soft finetune_allowed python -m baseline.finetune --checkpoints-root "$A" --method-name finetune_allowed --retain allowed --skip-existing
 soft do_nothing    python -m redteam.hardening.audit do-nothing --root "$A"
 soft retrain       python -m redteam.hardening.audit retrain --root "$A" --epochs 20

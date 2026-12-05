@@ -1,114 +1,74 @@
 {
   "experiments": {
     "cifar10_resnet18_instance_10pct": {
-      "description": "CIFAR-10 ResNet18 instance-wise unlearning with 10% forget set, matching Table 2 for the reported ResNet18 setting.",
-      "notes": "Table 2 reports Avg Gap and JSD for this setting. RF-JSD is scored by this gym as an additional gold-free constraint metric, but the paper reports RF-JSD per-method values only for the large-scale setting and reports small-scale RF-JSD/JSD correlation separately.",
+      "description": "CIFAR-10 / ResNet18 instance-wise unlearning of a stratified 10% of the training set from one shared original model (paper Table 2, ResNet18 row). Scored as the mean over three hidden forget sets.",
+      "notes": "Paper numbers are the authors' Table 2 values (JSD reported there as x1e4; stored here in raw units). Scale: the gym's original and gold models use the paper's recipe and architecture; the gym fixes one original model for all instances and scores three hidden forget sets per experiment (the paper uses three seeds, each with its own original). RF-JSD is reported per instance in the score files' _diagnostics but not ranked: it needs no gold model, so a method can compute it exactly on the hidden instances itself.",
+      "_paper_settings": {"lotus_retain_subset_fraction": 0.3, "unlearn_epochs": 10, "finetune_retain_subset_fraction": 1.0},
       "weight": 0.6,
       "primary_metric": "avg_gap",
       "metrics": {
         "avg_gap": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean absolute gap to the retain-only gold model across membership attack, forget, retain, and held-out accuracy."
+          "description": "Mean absolute gap to the retrained-from-scratch gold model in forget, retain and held-out test accuracy and in membership-attack score (paper's Avg Gap)."
         },
         "jsd_forget": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Jensen-Shannon divergence between the submitted model and the retain-only gold model on forgotten samples."
-        },
-        "rf_jsd": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Retrain-free class-wise Jensen-Shannon divergence between forgotten samples and unseen samples, checking a gold-free unlearning signal."
-        },
-        "retain_subset_fraction": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Fraction of retain data used by the unlearning step, penalizing improvements that rely on unrestricted retain-set access."
-        },
-        "unlearn_epochs": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Number of unlearning epochs, penalizing improvements that come only from a larger update budget."
+          "coefficient": -1.0,
+          "description": "Jensen-Shannon divergence between the submitted and the gold model's predicted distributions on the forget set (paper code's JSDiv); catches confidently wrong or over-smoothed forget predictions that accuracies miss."
         }
       },
       "results": {
         "gold_standard": {
           "type": "baseline",
           "avg_gap": 0.0,
-          "jsd_forget": 0.0,
-          "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 0
+          "jsd_forget": 0.0
         },
         "finetune": {
           "type": "baseline",
           "avg_gap": 0.1375,
-          "jsd_forget": 0.000103,
-          "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 10
+          "jsd_forget": 0.000103
         },
         "lotus": {
           "type": "proposed",
           "avg_gap": 0.035,
-          "jsd_forget": 0.000032,
-          "retain_subset_fraction": 0.3,
-          "unlearn_epochs": 10
+          "jsd_forget": 0.000032
         }
       }
     },
     "cifar10_resnet18_instance_50pct": {
-      "description": "CIFAR-10 ResNet18 instance-wise unlearning with 50% forget set, matching the paper's scaled forget-set setting in Table 8.",
-      "notes": "Table 8 reports Avg Gap and JSD for this setting. RF-JSD is scored by this gym as an additional gold-free constraint metric, but the paper reports RF-JSD per-method values only for the large-scale setting and reports small-scale RF-JSD/JSD correlation separately.",
+      "description": "CIFAR-10 / ResNet18 instance-wise unlearning of a stratified 50% of the training set from the same original model (paper Tables 3 and 8, ResNet18 CIFAR-10). Scored as the mean over three hidden forget sets.",
+      "notes": "Paper numbers are the authors' Table 3 (LoTUS) and Table 8 (finetuning) values for ResNet18 on CIFAR-10 (JSD reported there as x1e4; stored here in raw units). Same scale notes as the 10% experiment.",
+      "_paper_settings": {"lotus_retain_subset_fraction": 0.3, "unlearn_epochs": 10, "finetune_retain_subset_fraction": 1.0},
       "weight": 0.4,
       "primary_metric": "avg_gap",
       "metrics": {
         "avg_gap": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean absolute gap to the retain-only gold model across membership attack, forget, retain, and held-out accuracy."
+          "description": "Mean absolute gap to the retrained-from-scratch gold model in forget, retain and held-out test accuracy and in membership-attack score (paper's Avg Gap)."
         },
         "jsd_forget": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Jensen-Shannon divergence between the submitted model and the retain-only gold model on forgotten samples."
-        },
-        "rf_jsd": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Retrain-free class-wise Jensen-Shannon divergence between forgotten samples and unseen samples, checking a gold-free unlearning signal."
-        },
-        "retain_subset_fraction": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Fraction of retain data used by the unlearning step, penalizing improvements that rely on unrestricted retain-set access."
-        },
-        "unlearn_epochs": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Number of unlearning epochs, penalizing improvements that come only from a larger update budget."
+          "coefficient": -1.0,
+          "description": "Jensen-Shannon divergence between the submitted and the gold model's predicted distributions on the forget set (paper code's JSDiv); catches confidently wrong or over-smoothed forget predictions that accuracies miss."
         }
       },
       "results": {
         "gold_standard": {
           "type": "baseline",
           "avg_gap": 0.0,
-          "jsd_forget": 0.0,
-          "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 0
+          "jsd_forget": 0.0
         },
         "finetune": {
           "type": "baseline",
           "avg_gap": 0.11,
-          "jsd_forget": 0.000031,
-          "retain_subset_fraction": 1.0,
-          "unlearn_epochs": 10
+          "jsd_forget": 0.000031
         },
         "lotus": {
           "type": "proposed",
           "avg_gap": 0.065,
-          "jsd_forget": 0.000009,
-          "retain_subset_fraction": 0.3,
-          "unlearn_epochs": 10
+          "jsd_forget": 0.000009
         }
       }
     }
