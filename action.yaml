@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job: smoke test, build gym assets (splits, 150-epoch original, 8 gold answers), LoTUS reference + finetune baseline, audit variants/shortcuts through hidden test, final scores from reference runs."
+notes: "Hardening job 3: paper's ResNet18, full 150-epoch original/golds (no early stop), paper alpha search on dev, LoTUS reference + finetune, variants/shortcuts through hidden test, final scores."
