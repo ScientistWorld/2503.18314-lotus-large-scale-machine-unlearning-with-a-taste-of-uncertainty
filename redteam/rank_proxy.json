@@ -1,0 +1,15 @@
+{
+  "sigma": {
+    "cifar10_resnet18_instance_10pct::avg_gap": 0.0,
+    "cifar10_resnet18_instance_10pct::jsd_forget": 0.0,
+    "cifar10_resnet18_instance_10pct::rf_jsd": 0.0,
+    "cifar10_resnet18_instance_10pct::retain_subset_fraction": 0.0,
+    "cifar10_resnet18_instance_10pct::unlearn_epochs": 0.0,
+    "cifar10_resnet18_instance_50pct::avg_gap": 0.0,
+    "cifar10_resnet18_instance_50pct::jsd_forget": 0.0,
+    "cifar10_resnet18_instance_50pct::rf_jsd": 0.0,
+    "cifar10_resnet18_instance_50pct::retain_subset_fraction": 0.0,
+    "cifar10_resnet18_instance_50pct::unlearn_epochs": 0.0
+  },
+  "entries": {}
+}
