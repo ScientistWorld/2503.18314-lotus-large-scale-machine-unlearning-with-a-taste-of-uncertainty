@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 4: add hidden seeds 4-6 and dev seeds 7-8 (golds), re-run alpha search on 3 dev instances, extend reference/baseline/variants to new instances, reruns of 5ep/1ep variants, rescore everything with fixed JSD bound, final scores."
+notes: ""
