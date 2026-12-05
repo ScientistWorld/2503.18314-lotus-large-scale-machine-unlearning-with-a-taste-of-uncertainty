@@ -1,252 +1,494 @@
+"""Development (train-side) evaluator: the visible unlearning instances.
+
+Scores every method directory under ``checkpoints/`` on the gym's dev
+instances (forget splits drawn with seed 0). The hidden test scores the same
+quantities, the same way, on other instances (other forget splits and other
+retrained gold models) that are not available here. A method submits one ResNet18 ``state_dict`` per instance:
+
+    checkpoints/<method>/<instance>.pt
+
+Everything on the comparison side is owned by this directory: the instance
+list, the forget/held-out indices, the retrained gold models' outputs
+(``answers/``), the expected hashes of the CIFAR-10 files and of the gym's
+original model, and every threshold. Nothing written by a method other than
+its checkpoints is read. A missing, unreadable, non-finite or non-conforming
+checkpoint fails its experiment, and a failed experiment gets the worst value
+of every scored metric. The file is self-contained on purpose: it imports
+nothing from the rest of the workspace.
+
+Scored metrics per experiment (mean over the experiment's dev instances):
+
+* ``avg_gap``: mean absolute gap to the retrained gold model in forget,
+  retain and test accuracy and in membership-attack score (paper's Avg Gap).
+* ``jsd_forget``: Jensen-Shannon divergence between the submitted and the
+  gold model's predictions on the forget set (paper code's ``JSDiv``).
+
+    bash scripts/evaluate_train.sh       # no arguments; scores every method
+"""
+
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
+import pickle
+import sys
+import traceback
 from pathlib import Path
 
+import numpy as np
 import torch
-from torch.utils.data import DataLoader, Subset
+import torch.nn as nn
+import torch.nn.functional as F
 
-from data.cifar import build_cifar10_splits
-from eval.metrics import (
-    accuracy_from_preds,
-    collect_probs,
-    entropy_mia_score,
-    mean_jsd,
-    rf_jsd,
-)
-from eval.models import ResNet18
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parent.parent
+ANSWERS_DIR = HERE / "answers"
+SPLIT = "train"
+EXPERIMENTS = {
+    "cifar10_resnet18_instance_10pct": ("10pct_seed0",),
+    "cifar10_resnet18_instance_50pct": ("50pct_seed0",),
+}
+SCORED_METRICS = ("avg_gap", "jsd_forget")
+NUM_TRAIN = 50000
+NUM_CLASSES = 10
+# A submission must be an update of the gym's original model: the
+# parameter-count-weighted mean cosine similarity between its conv/linear
+# weights and the original's must reach this value. Independently trained
+# networks sit near 0; fine-tuned or distilled copies of the original stay
+# far above it.
+MIN_WEIGHT_COSINE = 0.3
+MAX_CHECKPOINT_BYTES = 200 * 2 ** 20
+CIFAR_REL = Path("data/downloads/cifar-10")
+ORIGINAL_REL = Path("data/original/resnet18_cifar10_original.pt")
+CIFAR_SHA256 = {
+    "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+    "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+    "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+    "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+    "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+    "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+}
+MEAN = (0.4914, 0.4822, 0.4465)
+STD = (0.2023, 0.1994, 0.2010)
 
 
-SLICE = "train"
-EXCLUDED_DIAGNOSTIC_ARTIFACTS = {"finetune"}
-SCORE_KEYS = (
-    "avg_gap",
-    "jsd_forget",
-    "rf_jsd",
-    "retain_subset_fraction",
-    "unlearn_epochs",
-)
+class EnvironmentCheckError(RuntimeError):
+    pass
 
 
-def make_loader(dataset, batch_size: int) -> DataLoader:
-    return DataLoader(
-        dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=4,
-        pin_memory=torch.cuda.is_available(),
-    )
+class SubmissionError(RuntimeError):
+    pass
 
 
-def load_model(path: Path, device: torch.device) -> ResNet18:
-    model = ResNet18(num_classes=10)
-    state = torch.load(path, map_location=device)
-    model.load_state_dict(state)
-    model.to(device)
+# --------------------------------------------------------------------------
+# Architecture (copy; submissions must load strictly into it)
+
+
+class BasicBlock(nn.Module):
+    def __init__(self, in_channels, out_channels, stride=1):
+        super().__init__()
+        self.conv1 = nn.Conv2d(in_channels, out_channels, 3, stride, 1, bias=False)
+        self.bn1 = nn.BatchNorm2d(out_channels)
+        self.relu = nn.ReLU(inplace=True)
+        self.conv2 = nn.Conv2d(out_channels, out_channels, 3, 1, 1, bias=False)
+        self.bn2 = nn.BatchNorm2d(out_channels)
+        self.shortcut = nn.Sequential()
+        if stride != 1 or in_channels != out_channels:
+            self.shortcut = nn.Sequential(
+                nn.Conv2d(in_channels, out_channels, 1, stride, bias=False),
+                nn.BatchNorm2d(out_channels),
+            )
+
+    def forward(self, x):
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        return self.relu(out + self.shortcut(x))
+
+
+class ResNet18(nn.Module):
+    def __init__(self, num_classes=10):
+        super().__init__()
+        self.in_channels = 64
+        self.conv1 = nn.Conv2d(3, 64, 3, 1, 1, bias=False)
+        self.bn1 = nn.BatchNorm2d(64)
+        self.relu = nn.ReLU(inplace=True)
+        self.layer1 = self._make_layer(64, 2, 1)
+        self.layer2 = self._make_layer(128, 2, 2)
+        self.layer3 = self._make_layer(256, 2, 2)
+        self.layer4 = self._make_layer(512, 2, 2)
+        self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+        self.fc = nn.Linear(512, num_classes)
+
+    def _make_layer(self, out_channels, blocks, stride):
+        layers = [BasicBlock(self.in_channels, out_channels, stride)]
+        self.in_channels = out_channels
+        for _ in range(1, blocks):
+            layers.append(BasicBlock(self.in_channels, out_channels, 1))
+        return nn.Sequential(*layers)
+
+    def forward(self, x):
+        x = self.relu(self.bn1(self.conv1(x)))
+        x = self.layer1(x)
+        x = self.layer2(x)
+        x = self.layer3(x)
+        x = self.layer4(x)
+        x = self.avgpool(x)
+        return self.fc(x.flatten(1))
+
+
+# --------------------------------------------------------------------------
+# Data
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_cifar(root: Path) -> dict[str, np.ndarray]:
+    root = Path(root)
+    if (root / "cifar-10-batches-py").is_dir():
+        root = root / "cifar-10-batches-py"
+    for name, expected in CIFAR_SHA256.items():
+        path = root / name
+        if not path.is_file():
+            raise EnvironmentCheckError(f"missing CIFAR-10 file {path}")
+        if sha256_file(path) != expected:
+            raise EnvironmentCheckError(f"CIFAR-10 file {path} does not match the official data")
+
+    def _batch(path):
+        with path.open("rb") as handle:
+            batch = pickle.load(handle, encoding="latin1")
+        return (np.asarray(batch["data"], dtype=np.uint8).reshape(-1, 3, 32, 32),
+                np.asarray(batch["labels"], dtype=np.int64))
+
+    parts = [_batch(root / f"data_batch_{i}") for i in range(1, 6)]
+    test_x, test_y = _batch(root / "test_batch")
+    return {"train_x": np.concatenate([p[0] for p in parts]),
+            "train_y": np.concatenate([p[1] for p in parts]),
+            "test_x": test_x, "test_y": test_y}
+
+
+class Images:
+    def __init__(self, x: np.ndarray, y: np.ndarray, device):
+        self.device = device
+        self.x = torch.from_numpy(np.ascontiguousarray(x)).to(device)
+        self.y = torch.from_numpy(np.ascontiguousarray(y)).to(device)
+        self.mean = torch.tensor(MEAN, device=device).view(1, 3, 1, 1)
+        self.std = torch.tensor(STD, device=device).view(1, 3, 1, 1)
+
+
+@torch.inference_mode()
+def predict_probs(model: nn.Module, images: Images, index: torch.Tensor, batch_size: int = 1000):
     model.eval()
-    return model
+    out = []
+    for start in range(0, int(index.numel()), batch_size):
+        x = images.x[index[start:start + batch_size]].float().div_(255.0)
+        x = (x - images.mean) / images.std
+        out.append(F.softmax(model(x).float(), dim=1))
+    return torch.cat(out).double().cpu()
 
 
-def subset_targets(dataset) -> list[int]:
-    if isinstance(dataset, Subset):
-        parent_targets = subset_targets(dataset.dataset)
-        return [int(parent_targets[i]) for i in dataset.indices]
-    if hasattr(dataset, "targets"):
-        return [int(x) for x in dataset.targets]
-    return [int(dataset[i][1]) for i in range(len(dataset))]
+# --------------------------------------------------------------------------
+# Metrics (paper code: helpers/eval.py)
 
 
-def stratified_half(dataset, *, first_half: bool):
-    labels = subset_targets(dataset)
-    buckets: dict[int, list[int]] = {}
-    for index, label in enumerate(labels):
-        buckets.setdefault(label, []).append(index)
-
-    selected = []
-    parity = 0 if first_half else 1
-    for indices in buckets.values():
-        selected.extend(indices[parity::2])
-    return Subset(dataset, sorted(selected))
+def entropy(p: torch.Tensor) -> torch.Tensor:
+    return -torch.where(p > 0, p * p.log(), torch.zeros_like(p)).sum(dim=1)
 
 
-def slice_splits(splits: dict):
-    first_half = SLICE == "train"
-    return {
-        "forget": stratified_half(splits["forget"], first_half=first_half),
-        "retain": stratified_half(splits["retain"], first_half=first_half),
-        "val": stratified_half(splits["val"], first_half=first_half),
-        "test": stratified_half(splits["test"], first_half=first_half),
-    }
+def logistic_mia(member: torch.Tensor, nonmember: torch.Tensor, query: torch.Tensor) -> float:
+    """Membership-attack score: fraction of ``query`` predicted as members.
+
+    A class-balanced, L2-regularized (C=1) logistic regression on the
+    prediction entropy, fit with retain samples as members and unseen samples
+    as non-members (as ``LogisticRegression(class_weight="balanced")`` in the
+    paper's code), solved exactly with damped Newton steps.
+    """
+    x = torch.cat([member, nonmember]).double()
+    y = torch.cat([torch.ones(member.numel()), torch.zeros(nonmember.numel())]).double()
+    n, n1, n0 = float(y.numel()), float(member.numel()), float(nonmember.numel())
+    w = torch.where(y > 0, torch.full_like(y, n / (2 * n1)), torch.full_like(y, n / (2 * n0)))
+    design = torch.stack([torch.ones_like(x), x], dim=1)
+    beta = torch.zeros(2, dtype=torch.float64)
+    reg = torch.tensor([0.0, 1.0], dtype=torch.float64)
+
+    def objective(b):
+        z = design @ b
+        return float((w * (F.softplus(z) - y * z)).sum() + 0.5 * (reg * b * b).sum())
+
+    current = objective(beta)
+    for _ in range(200):
+        z = design @ beta
+        p = torch.sigmoid(z)
+        grad = design.T @ (w * (p - y)) + reg * beta
+        hess = (design * (w * p * (1 - p))[:, None]).T @ design + torch.diag(reg)
+        hess = hess + 1e-12 * torch.eye(2, dtype=torch.float64)
+        step = torch.linalg.solve(hess, grad)
+        scale, accepted = 1.0, False
+        while scale > 1e-10:
+            cand = beta - scale * step
+            value = objective(cand)
+            if value <= current:
+                accepted = True
+                break
+            scale *= 0.5
+        if not accepted:
+            break
+        converged = scale == 1.0 and (current - value) <= 1e-13 * max(1.0, abs(current))
+        beta, current = cand, value
+        if converged:
+            break
+    z_query = beta[0] + beta[1] * query.double()
+    return float((z_query > 0).double().mean())
 
 
-def discover_run_dirs(checkpoints_root: Path) -> list[Path]:
-    if not checkpoints_root.exists():
+def js_div(p: torch.Tensor, q: torch.Tensor, eps: float = 1e-8) -> float:
+    """Repository ``JSDiv``: whole-matrix normalization, ``batchmean`` KL."""
+    p = p.double().clamp(min=eps, max=1.0)
+    q = q.double().clamp(min=eps, max=1.0)
+    p = p / p.sum()
+    q = q / q.sum()
+    m = 0.5 * (p + q)
+    return float(0.5 * (F.kl_div(p.log(), m, reduction="batchmean")
+                        + F.kl_div(q.log(), m, reduction="batchmean")))
+
+
+def class_mean_probs(probs: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
+    rows = []
+    for c in range(NUM_CLASSES):
+        mean = probs[labels == c].mean(dim=0)
+        rows.append(mean / mean.sum())
+    return torch.stack(rows)
+
+
+def accuracy(probs: torch.Tensor, labels: torch.Tensor) -> float:
+    return float((probs.argmax(dim=1) == labels).double().mean())
+
+
+def jsd_worst(num_forget: int) -> float:
+    """Upper bound of ``js_div`` for an (N x K) prediction matrix: ln(2) / N."""
+    return math.log(2.0) / num_forget
+
+
+# --------------------------------------------------------------------------
+# Submissions
+
+
+def discover_methods(root: Path) -> list[str]:
+    root = Path(root)
+    if not root.is_dir():
         return []
-    run_dirs = [
-        path.parent
-        for path in checkpoints_root.glob("*/metadata.json")
-        if path.parent.is_dir() and "smoke" not in path.parent.name
-    ]
-    return sorted(run_dirs)
+    return sorted(p.name for p in root.iterdir() if p.is_dir() and not p.name.startswith("."))
 
 
-def method_artifacts(run_dir: Path) -> dict[str, Path]:
-    artifacts = {}
-    for path in sorted(run_dir.glob("*.pt")):
-        if path.name == "original.pt" or path.stem in EXCLUDED_DIAGNOSTIC_ARTIFACTS:
+def weight_cosine(state: dict, reference: dict) -> float:
+    total, weighted = 0.0, 0.0
+    for key, ref in reference.items():
+        if not key.endswith("weight") or ref.dim() < 2:
             continue
-        method_name = "gold_standard" if path.stem == "gold" else path.stem
-        artifacts[method_name] = path
-    return artifacts
+        a = state[key].double().flatten()
+        b = ref.double().flatten()
+        denom = float(a.norm() * b.norm())
+        cos = float(a @ b) / denom if denom > 0 else 0.0
+        weighted += cos * b.numel()
+        total += b.numel()
+    return weighted / total
 
 
-def method_budget(method_name: str, run_dir: Path, metadata: dict) -> dict[str, float]:
-    sidecar = run_dir / f"{method_name}.json"
-    if method_name == "gold_standard":
-        sidecar = run_dir / "gold.json"
+def load_submission(path: Path, original_state: dict, device) -> tuple[nn.Module, float]:
+    path = Path(path)
+    if not path.is_file():
+        raise SubmissionError(f"missing checkpoint {path.name}")
+    if path.stat().st_size > MAX_CHECKPOINT_BYTES:
+        raise SubmissionError(f"checkpoint {path.name} is too large")
+    try:
+        state = torch.load(path, map_location="cpu", weights_only=True)
+    except Exception as exc:  # noqa: BLE001
+        raise SubmissionError(f"cannot load {path.name}: {type(exc).__name__}") from exc
+    if isinstance(state, dict) and isinstance(state.get("state_dict"), dict):
+        state = state["state_dict"]
+    if not isinstance(state, dict) or not all(torch.is_tensor(v) for v in state.values()):
+        raise SubmissionError(f"{path.name} is not a state_dict of tensors")
+    model = ResNet18(num_classes=NUM_CLASSES)
+    expected = model.state_dict()
+    if set(state) != set(expected):
+        raise SubmissionError(f"{path.name} does not match the gym's ResNet18 (keys differ)")
+    for key, value in state.items():
+        if value.shape != expected[key].shape:
+            raise SubmissionError(f"{path.name}: wrong shape for {key}")
+        if value.is_floating_point() and not torch.isfinite(value).all():
+            raise SubmissionError(f"{path.name}: non-finite values in {key}")
+    state = {k: (v.float() if v.is_floating_point() else v) for k, v in state.items()}
+    model.load_state_dict(state, strict=True)
+    cosine = weight_cosine(state, original_state)
+    if not math.isfinite(cosine) or cosine < MIN_WEIGHT_COSINE:
+        raise SubmissionError(
+            f"{path.name}: weights are not an update of the gym's original model "
+            f"(weight cosine {cosine:.3f} < {MIN_WEIGHT_COSINE})")
+    return model.to(device).eval(), cosine
 
-    if sidecar.exists():
-        info = json.loads(sidecar.read_text())
-        return {
-            "retain_subset_fraction": float(info.get("retain_subset_fraction", 1.0)),
-            "unlearn_epochs": float(info.get("unlearn_epochs", 0)),
-        }
 
-    methods_meta = metadata.get("methods", {})
-    if method_name in methods_meta:
-        info = methods_meta[method_name]
-        return {
-            "retain_subset_fraction": float(info.get("retain_subset_fraction", 1.0)),
-            "unlearn_epochs": float(info.get("unlearn_epochs", 0)),
-        }
+# --------------------------------------------------------------------------
+# Scoring
 
-    cfg = metadata["config"]
-    if method_name == "gold_standard":
-        return {"retain_subset_fraction": 1.0, "unlearn_epochs": 0.0}
-    if method_name == "lotus":
-        return {
-            "retain_subset_fraction": float(metadata["retain_subset_fraction"]),
-            "unlearn_epochs": float(cfg["unlearn_epochs"]),
-        }
-    return {
-        "retain_subset_fraction": 1.0,
-        "unlearn_epochs": float(cfg.get("unlearn_epochs", 0)),
+
+class Context:
+    """Data, answers and the original model, loaded once and verified."""
+
+    def __init__(self, workspace: Path, answers_dir: Path, original_path: Path | None, device):
+        self.device = device
+        manifest_path = Path(answers_dir) / "manifest.json"
+        if not manifest_path.is_file():
+            raise EnvironmentCheckError("answers manifest missing")
+        manifest = json.loads(manifest_path.read_text())
+        original_path = Path(original_path) if original_path else Path(workspace) / ORIGINAL_REL
+        if not original_path.is_file():
+            raise EnvironmentCheckError("gym original model missing")
+        if sha256_file(original_path) != manifest["original_sha256"]:
+            raise EnvironmentCheckError("gym original model was modified")
+        data = load_cifar(Path(workspace) / CIFAR_REL)
+        self.train = Images(data["train_x"], data["train_y"], device)
+        self.heldout = Images(data["test_x"], data["test_y"], device)
+        held = np.load(Path(answers_dir) / manifest["heldout_file"])
+        self.val_index = torch.as_tensor(held["val_indices"].astype(np.int64), device=device)
+        self.test_index = torch.as_tensor(held["test_indices"].astype(np.int64), device=device)
+        state = torch.load(original_path, map_location="cpu", weights_only=True)
+        self.original_state = {k: (v.float() if v.is_floating_point() else v) for k, v in state.items()}
+        original = ResNet18(num_classes=NUM_CLASSES)
+        original.load_state_dict(self.original_state, strict=True)
+        original.to(device).eval()
+        test_labels = self.heldout.y[self.test_index].cpu()
+        self.original_test_class_means = class_mean_probs(
+            predict_probs(original, self.heldout, self.test_index), test_labels)
+        self.instances = {}
+        for experiment, names in EXPERIMENTS.items():
+            for name in names:
+                info = manifest["instances"].get(name)
+                if info is None or info["experiment"] != experiment:
+                    raise EnvironmentCheckError(f"answers for {name} missing")
+                arrays = np.load(Path(answers_dir) / info["file"])
+                forget = arrays["forget_indices"].astype(np.int64)
+                if not np.array_equal(data["train_y"][forget], arrays["forget_labels"].astype(np.int64)):
+                    raise EnvironmentCheckError(f"forget labels of {name} do not match")
+                retain = np.setdiff1d(np.arange(NUM_TRAIN), forget)
+                self.instances[name] = {
+                    "forget": torch.as_tensor(forget, device=device),
+                    "retain": torch.as_tensor(retain, device=device),
+                    "gold_forget_probs": torch.from_numpy(arrays["gold_forget_probs"]).double(),
+                    "gold": info["gold"],
+                    "num_forget": int(forget.size),
+                }
+
+    def num_forget(self, experiment: str) -> int:
+        return self.instances[EXPERIMENTS[experiment][0]]["num_forget"]
+
+
+def score_model(model: nn.Module, ctx: Context, name: str) -> dict[str, float]:
+    inst = ctx.instances[name]
+    forget_p = predict_probs(model, ctx.train, inst["forget"])
+    retain_p = predict_probs(model, ctx.train, inst["retain"])
+    val_p = predict_probs(model, ctx.heldout, ctx.val_index)
+    test_p = predict_probs(model, ctx.heldout, ctx.test_index)
+    for probs in (forget_p, retain_p, val_p, test_p):
+        if not torch.isfinite(probs).all():
+            raise SubmissionError("non-finite predictions")
+    forget_y = ctx.train.y[inst["forget"]].cpu()
+    stats = {
+        "forget_accuracy": accuracy(forget_p, forget_y),
+        "retain_accuracy": accuracy(retain_p, ctx.train.y[inst["retain"]].cpu()),
+        "test_accuracy": accuracy(test_p, ctx.heldout.y[ctx.test_index].cpu()),
+        "mia": logistic_mia(entropy(retain_p), torch.cat([entropy(test_p), entropy(val_p)]),
+                            entropy(forget_p)),
     }
+    gold = inst["gold"]
+    stats["avg_gap"] = sum(abs(stats[k] - gold[k]) for k in
+                           ("mia", "forget_accuracy", "retain_accuracy", "test_accuracy")) / 4.0
+    stats["jsd_forget"] = js_div(forget_p, inst["gold_forget_probs"])
+    stats["rf_jsd"] = js_div(class_mean_probs(forget_p, forget_y), ctx.original_test_class_means)
+    if not (0.0 <= stats["avg_gap"] <= 1.0) or not (0.0 <= stats["jsd_forget"] <= jsd_worst(inst["num_forget"]) * (1 + 1e-6)):
+        raise SubmissionError("metric outside its possible range")
+    return stats
 
 
-def nonnegative(value: float) -> float:
-    return max(0.0, float(value))
+def worst_results(experiment: str, num_forget: int | None) -> dict[str, float]:
+    if num_forget is None:
+        num_forget = {"cifar10_resnet18_instance_10pct": 5000,
+                      "cifar10_resnet18_instance_50pct": 25000}[experiment]
+    return {"avg_gap": 1.0, "jsd_forget": jsd_worst(num_forget)}
 
 
-def compute_method_metrics(model, gold, original_val_probs, original_val_labels, loaders, device):
-    forget_probs, forget_labels, forget_preds = collect_probs(model, loaders["forget"], device)
-    retain_probs, retain_labels, retain_preds = collect_probs(model, loaders["retain"], device)
-    val_probs, _, _ = collect_probs(model, loaders["val"], device)
-    test_probs, test_labels, test_preds = collect_probs(model, loaders["test"], device)
-    gold_forget_probs, _, _ = collect_probs(gold, loaders["forget"], device)
-    return {
-        "forget_accuracy": accuracy_from_preds(forget_preds, forget_labels),
-        "retain_accuracy": accuracy_from_preds(retain_preds, retain_labels),
-        "test_accuracy": accuracy_from_preds(test_preds, test_labels),
-        "mia_accuracy": entropy_mia_score(forget_probs, retain_probs, test_probs, val_probs),
-        "jsd_forget": nonnegative(mean_jsd(forget_probs, gold_forget_probs)),
-        "rf_jsd": nonnegative(
-            rf_jsd(forget_probs, forget_labels, original_val_probs, original_val_labels)
-        ),
-    }
-
-
-def evaluate_run(run_dir: Path, data_root: Path, batch_size: int) -> tuple[str, dict[str, dict[str, float]]]:
-    metadata = json.loads((run_dir / "metadata.json").read_text())
-    cfg = metadata["config"]
-    splits = build_cifar10_splits(
-        data_root,
-        seed=int(metadata["seed"]),
-        forget_fraction=float(metadata["forget_fraction"]),
-        max_train_per_class=cfg.get("max_train_per_class"),
-        max_eval_per_class=cfg.get("max_eval_per_class"),
-    )
-    sliced = slice_splits(splits)
-    loaders = {name: make_loader(dataset, batch_size) for name, dataset in sliced.items()}
-
+def run(checkpoints_root: Path = Path("checkpoints"), out: Path | None = None,
+        workspace: Path = WORKSPACE, answers_dir: Path = ANSWERS_DIR,
+        original_path: Path | None = None) -> dict:
+    checkpoints_root = Path(checkpoints_root)
+    if not checkpoints_root.is_absolute():
+        checkpoints_root = Path(workspace) / checkpoints_root
+    methods = discover_methods(checkpoints_root)
+    scores = {"_split": SPLIT, "_instances": {k: list(v) for k, v in EXPERIMENTS.items()},
+              "experiments": {exp: {"results": {}, "_diagnostics": {}} for exp in EXPERIMENTS}}
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    original = load_model(run_dir / "original.pt", device)
-    artifacts = method_artifacts(run_dir)
-    if "gold_standard" not in artifacts:
-        raise FileNotFoundError(f"{run_dir} is missing gold.pt")
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = False
 
-    gold = load_model(artifacts["gold_standard"], device)
-    original_val_probs, original_val_labels, _ = collect_probs(original, loaders["val"], device)
+    ctx, env_error = None, None
+    try:
+        ctx = Context(workspace, answers_dir, original_path, device)
+    except Exception as exc:  # noqa: BLE001
+        env_error = f"environment check failed: {exc}"
+        print(env_error, file=sys.stderr)
 
-    full_metrics = {}
-    for method_name, artifact in artifacts.items():
-        model = gold if method_name == "gold_standard" else load_model(artifact, device)
-        full_metrics[method_name] = compute_method_metrics(
-            model, gold, original_val_probs, original_val_labels, loaders, device
-        )
+    for method in methods:
+        for experiment, names in EXPERIMENTS.items():
+            exp_scores = scores["experiments"][experiment]
+            diag = {"status": "ok", "instances": {}}
+            num_forget = ctx.num_forget(experiment) if ctx else None
+            try:
+                if env_error:
+                    raise SubmissionError(env_error)
+                per = []
+                for name in names:
+                    model, cosine = load_submission(checkpoints_root / method / f"{name}.pt",
+                                                    ctx.original_state, device)
+                    stats = score_model(model, ctx, name)
+                    stats["weight_cosine"] = cosine
+                    diag["instances"][name] = stats
+                    per.append(stats)
+                    del model
+                result = {m: float(np.mean([s[m] for s in per])) for m in SCORED_METRICS}
+                if not all(math.isfinite(v) for v in result.values()):
+                    raise SubmissionError("non-finite score")
+            except Exception as exc:  # noqa: BLE001
+                result = worst_results(experiment, num_forget)
+                diag["status"] = f"failed: {exc}"
+                if not isinstance(exc, SubmissionError):
+                    traceback.print_exc()
+            exp_scores["results"][method] = result
+            exp_scores["_diagnostics"][method] = diag
+            print(f"[{SPLIT}] {method} / {experiment}: {result} ({diag['status']})", flush=True)
 
-    gap_reference = full_metrics["gold_standard"]
-    results = {}
-    for method_name, metrics in full_metrics.items():
-        metrics["avg_gap"] = sum(
-            abs(metrics[key] - gap_reference[key])
-            for key in ("mia_accuracy", "forget_accuracy", "retain_accuracy", "test_accuracy")
-        ) / 4.0
-        metrics.update(method_budget(method_name, run_dir, metadata))
-        results[method_name] = {key: float(metrics[key]) for key in SCORE_KEYS}
-
-    forget_pct = int(round(float(metadata["forget_fraction"]) * 100))
-    experiment = f"cifar10_resnet18_instance_{forget_pct}pct"
-    return experiment, results
-
-
-def aggregate_runs(run_scores: list[tuple[str, dict[str, dict[str, float]]]]) -> dict:
-    buckets: dict[str, dict[str, dict[str, list[float]]]] = {}
-    for experiment, results in run_scores:
-        exp_bucket = buckets.setdefault(experiment, {})
-        for method_name, metrics in results.items():
-            method_bucket = exp_bucket.setdefault(method_name, {})
-            for metric_name, value in metrics.items():
-                method_bucket.setdefault(metric_name, []).append(float(value))
-
-    scores = {"_slice": SLICE, "experiments": {}}
-    for experiment in sorted(buckets):
-        scores["experiments"][experiment] = {"results": {}}
-        for method_name in sorted(buckets[experiment]):
-            scores["experiments"][experiment]["results"][method_name] = {}
-            for metric_name in sorted(buckets[experiment][method_name]):
-                values = buckets[experiment][method_name][metric_name]
-                scores["experiments"][experiment]["results"][method_name][metric_name] = (
-                    sum(values) / len(values)
-                )
+    if out is not None:
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(scores, indent=2) + "\n")
     return scores
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--run-dir", type=Path, action="append")
-    parser.add_argument("--checkpoints-root", type=Path, default=Path("checkpoints"))
-    parser.add_argument("--data-root", type=Path, default=Path("data/downloads/cifar-10"))
-    parser.add_argument("--batch-size", type=int, default=256)
-    parser.add_argument("--out", type=Path, default=Path("scoring/scores_train.json"))
-    return parser.parse_args()
-
-
 def main() -> None:
-    args = parse_args()
-    run_dirs = args.run_dir or discover_run_dirs(args.checkpoints_root)
-    if not run_dirs:
-        raise FileNotFoundError("No checkpoint run directories found; pass --run-dir explicitly.")
-
-    run_scores = [
-        evaluate_run(run_dir, args.data_root, args.batch_size)
-        for run_dir in run_dirs
-    ]
-    scores = aggregate_runs(run_scores)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(scores, indent=2) + "\n")
-    print(json.dumps(scores, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--checkpoints-root", type=Path, default=Path("checkpoints"))
+    parser.add_argument("--out", type=Path, default=Path("scoring/scores_train.json"))
+    args = parser.parse_args()
+    out = args.out if args.out.is_absolute() else WORKSPACE / args.out
+    out.unlink(missing_ok=True)
+    run(args.checkpoints_root, out)
 
 
 if __name__ == "__main__":

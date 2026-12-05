@@ -1,3 +1,9 @@
+"""CIFAR-sized ResNet18 used by every model in this gym.
+
+Submissions must be ``state_dict``s of exactly this architecture (strict
+loading); the evaluators keep their own copies of this definition.
+"""
+
 import torch.nn as nn
 
 

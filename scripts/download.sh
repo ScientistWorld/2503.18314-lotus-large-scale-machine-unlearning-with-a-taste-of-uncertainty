@@ -13,7 +13,10 @@
 # Estimated disk usage after extraction: 0.18 GB
 #
 # This script downloads into workspace-local paths so a future user with just
-# this repository can run it on a fresh machine.
+# this repository can run it on a fresh machine. Everything else the gym needs
+# (the fixed splits in data/splits/, the shared original model in
+# data/original/, and the evaluators' answers) is committed to git; the
+# evaluators verify the CIFAR-10 files against the official SHA-256 hashes.
 
 set -euo pipefail
 

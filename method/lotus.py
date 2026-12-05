@@ -1,307 +1,193 @@
+"""LoTUS: Logits Tempering Unlearning Strategy (paper Sec. 3.3, Eqs. 10-12).
+
+Follows the released implementation (``unlearning_methods/lotus_class.py``):
+
+* teacher = frozen original model; student initialized from it;
+* AdamW (lr 1e-4, weight decay 5e-4), batch 128, 10 epochs, over the forget
+  set plus a 30% subset of the retain set (the gym's ``retain_allowed``), both
+  with train-time augmentation;
+* at the start of every epoch, ``acc_diff = Acc(student, D_f) - Acc(teacher,
+  D_u)`` with accuracies rounded to two decimals (the forget-set accuracy is
+  measured on the augmented forget loader, as in the released code); stop if
+  ``acc_diff <= -0.01``; otherwise ``tau_d = exp(alpha * acc_diff)``;
+* loss per sample: soft-label cross entropy against Gumbel-softmax teacher
+  targets with temperature ``tau_d`` for forget samples and hard (one-hot)
+  Gumbel-softmax samples for retain samples (Eq. 12).
+
+Writes ``checkpoints/<method-name>/<instance>.pt`` for every instance.
+
+    python -m method.lotus [--method-name lotus] [--instances all] [--alpha 2]
+
+Switches used for ablations / variants (defaults reproduce the paper):
+``--transformer softmax`` (Softmax with temperature instead of Gumbel-Softmax,
+paper Sec. 15), ``--no-smoothing`` (forget targets as hard as retain targets),
+``--salun-sparsity 0.5`` (restrict updates to the most forget-salient half of
+the weights, the SalUn integration of paper Sec. 7).
+"""
+
+from __future__ import annotations
+
+import argparse
 import copy
 import json
-import random
+import math
 import time
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
-from torch import nn
-from torch.optim import AdamW, SGD
-from torch.utils.data import DataLoader, Dataset, Subset
-from tqdm import tqdm
 
-from data.cifar import build_cifar10_splits
-from method.models import ResNet18
+from data.cifar import DEFAULT_ROOT, DeviceImages, accuracy, load_cifar10
+from data.instances import (CHECKPOINTS_ROOT, ORIGINAL_PATH, SPLIT_DIR, instance_names,
+                            load_instance, load_original, save_submission)
 
 
 @dataclass
-class RunConfig:
-    data_root: Path
-    out_dir: Path
-    seed: int = 0
-    batch_size: int = 128
-    original_epochs: int = 20
-    gold_epochs: int = 20
-    unlearn_epochs: int = 10
-    forget_fraction: float = 0.1
-    retain_subset_fraction: float = 0.3
+class LotusConfig:
     alpha: float = 2.0
-    original_lr: float = 0.1
-    unlearn_lr: float = 1e-4
+    lr: float = 1e-4
     weight_decay: float = 5e-4
-    max_train_per_class: int | None = None
-    max_eval_per_class: int | None = None
+    epochs: int = 10
+    batch_size: int = 128
+    seed: int = 0
+    transformer: str = "gumbel"  # "gumbel" (paper) or "softmax" (Sec. 15 ablation)
+    smoothing: bool = True
+    salun_sparsity: float = 0.0
 
 
-class UnlearningData(Dataset):
-    def __init__(self, forget_data, retain_data):
-        self.forget_data = forget_data
-        self.retain_data = retain_data
-
-    def __len__(self):
-        return len(self.forget_data) + len(self.retain_data)
-
-    def __getitem__(self, index):
-        if index < len(self.forget_data):
-            x, y = self.forget_data[index]
-            return x, y, 1
-        x, y = self.retain_data[index - len(self.forget_data)]
-        return x, y, 0
-
-
-def set_seed(seed: int):
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    torch.backends.cudnn.benchmark = True
-
-
-def make_loader(dataset, batch_size, shuffle, workers=4):
-    return DataLoader(
-        dataset,
-        batch_size=batch_size,
-        shuffle=shuffle,
-        num_workers=workers,
-        pin_memory=torch.cuda.is_available(),
-    )
-
-
-@torch.inference_mode()
-def accuracy(model: nn.Module, loader: DataLoader, device: torch.device) -> float:
-    model.eval()
-    correct = 0
-    total = 0
-    for x, y in loader:
-        x = x.to(device, non_blocking=True)
-        y = y.to(device, non_blocking=True)
-        pred = model(x).argmax(dim=1)
-        correct += (pred == y).sum().item()
-        total += y.numel()
-    return correct / max(1, total)
-
-
-def train_classifier(
-    model,
-    loader,
-    val_loader,
-    epochs,
-    lr,
-    weight_decay,
-    device,
-    desc,
-):
-    optimizer = SGD(model.parameters(), lr=lr, momentum=0.9, weight_decay=weight_decay)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(1, epochs))
-    loss_fn = nn.CrossEntropyLoss()
-    model.to(device)
-    history = []
-    start = time.time()
-    for epoch in tqdm(range(epochs), desc=desc):
-        model.train()
-        total_loss = 0.0
-        for x, y in loader:
-            x = x.to(device, non_blocking=True)
-            y = y.to(device, non_blocking=True)
-            optimizer.zero_grad(set_to_none=True)
-            loss = loss_fn(model(x), y)
-            loss.backward()
-            optimizer.step()
-            total_loss += loss.item()
-        scheduler.step()
-        val_acc = accuracy(model, val_loader, device)
-        history.append({"epoch": epoch + 1, "loss": total_loss / len(loader), "val_acc": val_acc})
-    return {"seconds": time.time() - start, "history": history}
-
-
-def lotus_loss(student_logits, flags, teacher_logits, temperature):
+def lotus_loss(student_logits, flags, teacher_logits, temperature, cfg: LotusConfig):
     flags = flags.float().unsqueeze(1)
-    retain_targets = F.gumbel_softmax(teacher_logits, tau=1e-3, hard=True, dim=-1)
-    forget_targets = F.gumbel_softmax(teacher_logits, tau=float(temperature), hard=False, dim=-1)
-    targets = flags * forget_targets + (1.0 - flags) * retain_targets
-    return -(targets.detach() * F.log_softmax(student_logits, dim=1)).sum(dim=1).mean()
+    if cfg.transformer == "gumbel":
+        hard_t = F.gumbel_softmax(teacher_logits, hard=True, dim=-1)
+        soft_t = F.gumbel_softmax(teacher_logits, tau=temperature, hard=False, dim=-1)
+    else:
+        hard_t = F.one_hot(teacher_logits.argmax(dim=-1), teacher_logits.shape[-1]).float()
+        soft_t = F.softmax(teacher_logits / temperature, dim=-1)
+    if not cfg.smoothing:
+        soft_t = hard_t
+    targets = flags * soft_t + (1.0 - flags) * hard_t
+    return -(targets * F.log_softmax(student_logits, dim=1)).sum(dim=1).mean()
 
 
-def run_lotus(original_model, loaders, cfg: RunConfig, device: torch.device):
-    teacher = copy.deepcopy(original_model).to(device)
-    teacher.eval()
-    student = copy.deepcopy(original_model).to(device)
-    optimizer = AdamW(student.parameters(), lr=cfg.unlearn_lr, weight_decay=cfg.weight_decay)
+def salun_mask(model, train: DeviceImages, forget_t: torch.Tensor, sparsity: float,
+               batch_size: int = 256) -> dict[str, torch.Tensor]:
+    """SalUn weight saliency: keep the ``sparsity`` fraction of weights with the
+    largest |gradient| of the forget-set cross entropy (global threshold)."""
+    model.eval()
+    grads = {n: torch.zeros_like(p) for n, p in model.named_parameters()}
+    for b in range(0, int(forget_t.numel()), batch_size):
+        x, y = train.batch(forget_t[b:b + batch_size])
+        model.zero_grad(set_to_none=True)
+        loss = -F.cross_entropy(model(x), y)
+        loss.backward()
+        for n, p in model.named_parameters():
+            grads[n] += p.grad.detach().abs()
+    model.zero_grad(set_to_none=True)
+    flat = torch.cat([g.flatten() for g in grads.values()])
+    k = max(1, int(round(sparsity * flat.numel())))
+    threshold = torch.topk(flat, k, sorted=True).values[-1]
+    return {n: (g >= threshold).float() for n, g in grads.items()}
 
-    retain_dataset = loaders["retain_aug"].dataset
-    rng = np.random.default_rng(cfg.seed)
-    retain_count = max(1, int(round(len(retain_dataset) * cfg.retain_subset_fraction)))
-    retain_indices = rng.choice(len(retain_dataset), size=retain_count, replace=False).tolist()
-    retain_subset = Subset(retain_dataset, retain_indices)
-    unlearn_dataset = UnlearningData(loaders["forget_aug"].dataset, retain_subset)
-    unlearn_loader = make_loader(unlearn_dataset, cfg.batch_size, shuffle=True)
 
-    acc_orig_unseen = accuracy(teacher, loaders["val"], device)
+def unlearn(original, train: DeviceImages, held: DeviceImages, inst: dict,
+            cfg: LotusConfig, device: torch.device):
+    run_seed = cfg.seed * 100003 + int(inst["seed"]) * 101 + int(round(inst["forget_fraction"] * 100))
+    torch.manual_seed(run_seed)
+    torch.cuda.manual_seed_all(run_seed)
+    gen_cpu = torch.Generator().manual_seed(run_seed)
+    gen_dev = torch.Generator(device=device).manual_seed(run_seed + 1)
+
+    teacher = copy.deepcopy(original).to(device).eval()
+    student = copy.deepcopy(original).to(device)
+    optimizer = torch.optim.AdamW(student.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+
+    forget_t = torch.as_tensor(inst["forget"], device=device)
+    retain_t = torch.as_tensor(inst["retain_allowed"], device=device)
+    val_t = torch.as_tensor(inst["val"], device=device)
+    pool = torch.cat([forget_t, retain_t])
+    flags_pool = torch.cat([torch.ones_like(forget_t), torch.zeros_like(retain_t)])
+    mask = salun_mask(student, train, forget_t, cfg.salun_sparsity) if cfg.salun_sparsity > 0 else None
+
+    acc_val_t = round(accuracy(teacher, held, val_t), 2)
     history = []
     start = time.time()
-    for epoch in tqdm(range(cfg.unlearn_epochs), desc="lotus"):
-        acc_student_forget = accuracy(student, loaders["forget"], device)
-        acc_diff = acc_student_forget - acc_orig_unseen
+    for epoch in range(cfg.epochs):
+        acc_forget_s = round(accuracy(student, train, forget_t, augment=True, generator=gen_dev), 2)
+        acc_diff = acc_forget_s - acc_val_t
         if acc_diff <= -0.01:
+            history.append({"epoch": epoch + 1, "stopped": True, "acc_forget_s": acc_forget_s,
+                            "acc_val_t": acc_val_t})
             break
         temperature = float(np.exp(cfg.alpha * acc_diff))
         student.train()
-        epoch_loss = 0.0
-        for x, _y, flags in unlearn_loader:
-            x = x.to(device, non_blocking=True)
-            flags = flags.to(device, non_blocking=True)
+        perm = torch.randperm(int(pool.numel()), generator=gen_cpu).to(device)
+        total, batches = 0.0, 0
+        for b in range(0, int(pool.numel()), cfg.batch_size):
+            sel = perm[b:b + cfg.batch_size]
+            x, _ = train.batch(pool[sel], augment=True, generator=gen_dev)
+            flags = flags_pool[sel]
             with torch.no_grad():
                 teacher_logits = teacher(x)
             optimizer.zero_grad(set_to_none=True)
-            loss = lotus_loss(student(x), flags, teacher_logits, temperature)
+            loss = lotus_loss(student(x), flags, teacher_logits, temperature, cfg)
             loss.backward()
+            if mask is not None:
+                for n, p in student.named_parameters():
+                    p.grad.mul_(mask[n])
             optimizer.step()
-            epoch_loss += loss.item()
-        history.append(
-            {
-                "epoch": epoch + 1,
-                "temperature": temperature,
-                "acc_orig_unseen": acc_orig_unseen,
-                "acc_student_forget": acc_student_forget,
-                "loss": epoch_loss / len(unlearn_loader),
-            }
-        )
+            total += loss.item()
+            batches += 1
+        history.append({"epoch": epoch + 1, "temperature": temperature, "acc_forget_s": acc_forget_s,
+                        "acc_val_t": acc_val_t, "loss": total / max(1, batches)})
+    student.eval()
     return student, {"seconds": time.time() - start, "history": history}
 
 
-def run_experiment(cfg: RunConfig, run_baseline: bool = True):
-    set_seed(cfg.seed)
-    cfg.out_dir.mkdir(parents=True, exist_ok=True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    splits = build_cifar10_splits(
-        cfg.data_root,
-        seed=cfg.seed,
-        forget_fraction=cfg.forget_fraction,
-        max_train_per_class=cfg.max_train_per_class,
-        max_eval_per_class=cfg.max_eval_per_class,
-    )
-    loaders = {
-        "train": make_loader(splits["train"], cfg.batch_size, shuffle=True),
-        "train_eval": make_loader(splits["train_eval"], cfg.batch_size, shuffle=False),
-        "forget_aug": make_loader(splits["forget_aug"], cfg.batch_size, shuffle=True),
-        "forget": make_loader(splits["forget"], cfg.batch_size, shuffle=False),
-        "retain": make_loader(splits["retain"], cfg.batch_size, shuffle=False),
-        "retain_aug": make_loader(splits["retain_aug"], cfg.batch_size, shuffle=True),
-        "val": make_loader(splits["val"], cfg.batch_size, shuffle=False),
-        "test": make_loader(splits["test"], cfg.batch_size, shuffle=False),
-    }
-
-    metadata = {
-        "seed": cfg.seed,
-        "dataset": "cifar10",
-        "architecture": "resnet18",
-        "forget_fraction": cfg.forget_fraction,
-        "retain_subset_fraction": cfg.retain_subset_fraction,
-        "alpha": cfg.alpha,
-        "sizes": {name: len(loader.dataset) for name, loader in loaders.items()},
-        "config": {k: str(v) if isinstance(v, Path) else v for k, v in cfg.__dict__.items()},
-    }
-
-    original_model = ResNet18(num_classes=10)
-    original_stats = train_classifier(
-        original_model,
-        loaders["train"],
-        loaders["val"],
-        cfg.original_epochs,
-        cfg.original_lr,
-        cfg.weight_decay,
-        device,
-        "train-original",
-    )
-    torch.save(original_model.state_dict(), cfg.out_dir / "original.pt")
-
-    gold_model = ResNet18(num_classes=10)
-    gold_stats = train_classifier(
-        gold_model,
-        loaders["retain_aug"],
-        loaders["val"],
-        cfg.gold_epochs,
-        cfg.original_lr,
-        cfg.weight_decay,
-        device,
-        "train-gold",
-    )
-    torch.save(gold_model.state_dict(), cfg.out_dir / "gold.pt")
-
-    lotus_model, lotus_stats = run_lotus(original_model, loaders, cfg, device)
-    torch.save(lotus_model.state_dict(), cfg.out_dir / "lotus.pt")
-
-    metadata["timing"] = {
-        "original_seconds": original_stats["seconds"],
-        "gold_seconds": gold_stats["seconds"],
-        "lotus_seconds": lotus_stats["seconds"],
-    }
-    metadata["histories"] = {
-        "original": original_stats["history"],
-        "gold": gold_stats["history"],
-        "lotus": lotus_stats["history"],
-    }
-
-    if run_baseline:
-        finetune_model = copy.deepcopy(original_model).to(device)
-        ft_stats = train_classifier(
-            finetune_model,
-            loaders["retain_aug"],
-            loaders["val"],
-            max(1, cfg.unlearn_epochs),
-            1e-3,
-            cfg.weight_decay,
-            device,
-            "finetune-baseline",
-        )
-        torch.save(finetune_model.state_dict(), cfg.out_dir / "finetune.pt")
-        metadata["timing"]["finetune_seconds"] = ft_stats["seconds"]
-        metadata["histories"]["finetune"] = ft_stats["history"]
-
-    with (cfg.out_dir / "metadata.json").open("w") as handle:
-        json.dump(metadata, handle, indent=2)
-    return metadata
-
-
-def parse_args():
-    import argparse
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-root", type=Path, default=Path("data/downloads/cifar-10"))
-    parser.add_argument("--out-dir", type=Path, default=Path("checkpoints/cifar10_resnet18_seed0"))
-    parser.add_argument("--seed", type=int, default=0)
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--method-name", default="lotus")
+    parser.add_argument("--instances", default="all", help="all | dev | test | comma list")
+    parser.add_argument("--checkpoints-root", type=Path, default=CHECKPOINTS_ROOT)
+    parser.add_argument("--data-root", type=Path, default=DEFAULT_ROOT)
+    parser.add_argument("--split-dir", type=Path, default=SPLIT_DIR)
+    parser.add_argument("--original", type=Path, default=ORIGINAL_PATH)
+    parser.add_argument("--alpha", type=float, default=2.0)
+    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--original-epochs", type=int, default=20)
-    parser.add_argument("--gold-epochs", type=int, default=20)
-    parser.add_argument("--unlearn-epochs", type=int, default=10)
-    parser.add_argument("--forget-fraction", type=float, default=0.1)
-    parser.add_argument("--retain-subset-fraction", type=float, default=0.3)
-    parser.add_argument("--max-train-per-class", type=int, default=None)
-    parser.add_argument("--max-eval-per-class", type=int, default=None)
-    parser.add_argument("--no-baseline", action="store_true")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--transformer", choices=("gumbel", "softmax"), default="gumbel")
+    parser.add_argument("--no-smoothing", action="store_true")
+    parser.add_argument("--salun-sparsity", type=float, default=0.0)
+    parser.add_argument("--skip-existing", action="store_true")
     args = parser.parse_args()
-    return args
+    cfg = LotusConfig(alpha=args.alpha, lr=args.lr, epochs=args.epochs, batch_size=args.batch_size,
+                      seed=args.seed, transformer=args.transformer, smoothing=not args.no_smoothing,
+                      salun_sparsity=args.salun_sparsity)
 
-
-def main():
-    args = parse_args()
-    cfg = RunConfig(
-        data_root=args.data_root,
-        out_dir=args.out_dir,
-        seed=args.seed,
-        batch_size=args.batch_size,
-        original_epochs=args.original_epochs,
-        gold_epochs=args.gold_epochs,
-        unlearn_epochs=args.unlearn_epochs,
-        forget_fraction=args.forget_fraction,
-        retain_subset_fraction=args.retain_subset_fraction,
-        max_train_per_class=args.max_train_per_class,
-        max_eval_per_class=args.max_eval_per_class,
-    )
-    run_experiment(cfg, run_baseline=not args.no_baseline)
+    names = (instance_names(args.instances) if args.instances in ("all", "dev", "test")
+             else args.instances.split(","))
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.backends.cudnn.benchmark = True
+    data = load_cifar10(args.data_root)
+    train = DeviceImages(data["train_x"], data["train_y"], device)
+    held = DeviceImages(data["test_x"], data["test_y"], device)
+    original = load_original(device, args.original)
+    for name in names:
+        out = args.checkpoints_root / args.method_name / f"{name}.pt"
+        if args.skip_existing and out.exists():
+            continue
+        inst = load_instance(name, args.split_dir)
+        model, info = unlearn(original, train, held, inst, cfg, device)
+        save_submission(model, args.method_name, name, args.checkpoints_root)
+        log = {"method": "lotus", "config": asdict(cfg), **info}
+        out.with_suffix(".json").write_text(json.dumps(log, indent=2))
+        epochs_run = sum(1 for h in info["history"] if not h.get("stopped"))
+        print(f"{args.method_name}/{name}: {epochs_run} epochs, "
+              f"last tau {info['history'][-1].get('temperature', math.nan) if info['history'] else math.nan}, "
+              f"{info['seconds']:.0f}s", flush=True)
 
 
 if __name__ == "__main__":

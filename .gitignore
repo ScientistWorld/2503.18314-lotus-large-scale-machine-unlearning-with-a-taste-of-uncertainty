@@ -232,3 +232,12 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Gym-owned assets that ARE committed despite the global *.pt / *.npz rules:
+# the shared original model (public input) and the evaluators' answers.
+!data/original/resnet18_cifar10_original.pt
+!eval/test/answers/*.npz
+!eval/train/answers/*.npz
+# Retrained gold weights stay local (they regenerate the answers).
+eval/test/gold_weights/
+eval/train/gold_weights/
