@@ -1,6 +1,9 @@
 #!/bin/bash
-# Hardening iteration, final job: rescore the reference with the final
-# evaluators and run the remaining audit checks (see the script's header).
+# Reproduce the reference end to end (scripts/reproduce.sh): rebuild any
+# missing gym asset, run the paper's alpha search on the dev instances, run
+# LoTUS and the finetuning baseline on every instance, and score them on the
+# dev and hidden instances. The hardening audit is separate:
+# redteam/hardening/audit_main.sh and redteam/hardening/audit_extra.sh.
 set -euo pipefail
 cd /home/user
-bash redteam/hardening/audit_extra.sh
+bash scripts/reproduce.sh

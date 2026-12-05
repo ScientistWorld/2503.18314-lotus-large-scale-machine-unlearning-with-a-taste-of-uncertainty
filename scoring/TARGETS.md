@@ -29,7 +29,8 @@ penalized in the same number.
 
 The forget-set predicted distributions must match the gold model's. This
 penalizes over-smoothed or confidently wrong forget predictions (the paper's
-Streisand-effect argument). Lower is better.
+Streisand-effect argument). Lower is better. Ranked with half the
+coefficient of `avg_gap` (0.5 vs 1.0).
 Reference (hidden test): 3.73e-5 (10%), 1.02e-5 (50%). Finetuning: 5.18e-5,
 1.41e-5. Paper: 3.2e-5, 0.9e-5.
 

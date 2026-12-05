@@ -15,9 +15,10 @@ deletion requests. On the hidden requests it should come closer to the
 retrained gold models in accuracy, membership-attack exposure and predicted
 distributions (`avg_gap`, `jsd_forget`), without reading more data than
 allowed and without retraining. The reference has headroom in both
-experiments: its `avg_gap` (0.039 / 0.045) is far above what two retrained
-models differing only in seed reach, and simple changes to its schedule
-already move it by more than its run-to-run noise.
+experiments. Its `avg_gap` (0.039 / 0.045) is ten times what two gold models
+retrained with different seeds reach (0.004 / 0.002). Its `jsd_forget`
+(3.7e-5 / 1.0e-5) is above the floor of 2.7e-5 / 6.9e-6 between those
+golds.
 
 ## Approach Scope
 

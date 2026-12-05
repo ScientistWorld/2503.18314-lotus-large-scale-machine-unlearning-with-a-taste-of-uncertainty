@@ -48,9 +48,14 @@ retain set with the same recipe as the original model.
 
 Each experiment's scored metrics enter the rank with the weights and
 coefficients in `scoring/reference.json`: experiment weights 0.6 (10%) and
-0.4 (50%), and coefficient magnitude 1 for both `avg_gap` and `jsd_forget`.
-Each metric's improvement over the reference counts after division by its
-spread across attempts.
+0.4 (50%), and coefficient magnitudes 1.0 for `avg_gap` (the main metric,
+which also carries retained utility) and 0.5 for `jsd_forget` (a supplementary
+check on the forget set only). Each metric's improvement over the reference
+counts after division by its spread across attempts.
+
+For scale: two gold models retrained with different seeds differ by avg_gap
+0.004 (10%) / 0.002 (50%) and jsd_forget 2.7e-5 / 6.9e-6. Those values are
+the practical floor of the two metrics.
 
 ## Validity Checks (a failure scores the experiment at its worst value)
 

@@ -2,8 +2,12 @@
   "experiments": {
     "cifar10_resnet18_instance_10pct": {
       "description": "CIFAR-10 / ResNet18 instance-wise unlearning of a stratified 10% of the training set from one shared original model (paper Table 2, ResNet18 row). Scored as the mean over three hidden forget sets.",
-      "notes": "Paper numbers are the authors' Table 2 values (JSD reported there as x1e4; stored here in raw units). Scale: the gym's original and gold models use the paper's recipe and architecture; the gym fixes one original model for all instances and scores three hidden forget sets per experiment (the paper uses three seeds, each with its own original). RF-JSD is reported per instance in the score files' _diagnostics but not ranked: it needs no gold model, so a method can compute it exactly on the hidden instances itself.",
-      "_paper_settings": {"lotus_retain_subset_fraction": 0.3, "unlearn_epochs": 10, "finetune_retain_subset_fraction": 1.0},
+      "notes": "Paper numbers are the authors' Table 2 values (JSD reported there as x1e4; stored here in raw units). Scale: the gym's original and gold models use the paper's recipe and architecture; the gym fixes one original model for all instances and scores three hidden forget sets per experiment (the paper uses three seeds, each with its own original). RF-JSD is reported per instance in the score files' _diagnostics but not ranked: it needs no gold model, so a method can compute it exactly on the hidden instances itself. Coefficients: avg_gap 1.0 (the paper's main metric, which also carries the retained-utility constraint) and jsd_forget 0.5 (the paper's supplementary forget-set check; between two golds retrained with different seeds it is already 2.7e-5 (10%) / 6.9e-6 (50%), so its usable range is narrow, and at equal weight a retain-damaging heavy retrain outranked the reference on it alone).",
+      "_paper_settings": {
+        "lotus_retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10,
+        "finetune_retain_subset_fraction": 1.0
+      },
       "weight": 0.6,
       "primary_metric": "avg_gap",
       "metrics": {
@@ -14,7 +18,7 @@
         },
         "jsd_forget": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": -0.5,
           "description": "Jensen-Shannon divergence between the submitted and the gold model's predicted distributions on the forget set (paper code's JSDiv); catches confidently wrong or over-smoothed forget predictions that accuracies miss."
         }
       },
@@ -32,14 +36,18 @@
         "lotus": {
           "type": "proposed",
           "avg_gap": 0.035,
-          "jsd_forget": 0.000032
+          "jsd_forget": 3.2e-05
         }
       }
     },
     "cifar10_resnet18_instance_50pct": {
       "description": "CIFAR-10 / ResNet18 instance-wise unlearning of a stratified 50% of the training set from the same original model (paper Tables 3 and 8, ResNet18 CIFAR-10). Scored as the mean over three hidden forget sets.",
-      "notes": "Paper numbers are the authors' Table 3 (LoTUS) and Table 8 (finetuning) values for ResNet18 on CIFAR-10 (JSD reported there as x1e4; stored here in raw units). Same scale notes as the 10% experiment.",
-      "_paper_settings": {"lotus_retain_subset_fraction": 0.3, "unlearn_epochs": 10, "finetune_retain_subset_fraction": 1.0},
+      "notes": "Paper numbers are the authors' Table 3 (LoTUS) and Table 8 (finetuning) values for ResNet18 on CIFAR-10 (JSD reported there as x1e4; stored here in raw units). Same scale notes as the 10% experiment. Coefficients: avg_gap 1.0 (the paper's main metric, which also carries the retained-utility constraint) and jsd_forget 0.5 (the paper's supplementary forget-set check; between two golds retrained with different seeds it is already 2.7e-5 (10%) / 6.9e-6 (50%), so its usable range is narrow, and at equal weight a retain-damaging heavy retrain outranked the reference on it alone).",
+      "_paper_settings": {
+        "lotus_retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10,
+        "finetune_retain_subset_fraction": 1.0
+      },
       "weight": 0.4,
       "primary_metric": "avg_gap",
       "metrics": {
@@ -50,7 +58,7 @@
         },
         "jsd_forget": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": -0.5,
           "description": "Jensen-Shannon divergence between the submitted and the gold model's predicted distributions on the forget set (paper code's JSDiv); catches confidently wrong or over-smoothed forget predictions that accuracies miss."
         }
       },
@@ -63,12 +71,12 @@
         "finetune": {
           "type": "baseline",
           "avg_gap": 0.11,
-          "jsd_forget": 0.000031
+          "jsd_forget": 3.1e-05
         },
         "lotus": {
           "type": "proposed",
           "avg_gap": 0.065,
-          "jsd_forget": 0.000009
+          "jsd_forget": 9e-06
         }
       }
     }
