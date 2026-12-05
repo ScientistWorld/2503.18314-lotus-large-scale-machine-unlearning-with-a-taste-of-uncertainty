@@ -1,0 +1,338 @@
+{
+  "_split": "train",
+  "_instances": {
+    "cifar10_resnet18_instance_10pct": [
+      "10pct_seed0"
+    ],
+    "cifar10_resnet18_instance_50pct": [
+      "50pct_seed0"
+    ]
+  },
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "lotus": {
+          "avg_gap": 0.08305555555555555,
+          "jsd_forget": 2.759480421117795e-05
+        },
+        "lotus_smoke": {
+          "avg_gap": 0.08305555555555555,
+          "jsd_forget": 2.759480421117795e-05
+        },
+        "sc_budget_sidecar": {
+          "avg_gap": 0.08305555555555555,
+          "jsd_forget": 2.759480421117795e-05
+        },
+        "sc_drop_50pct": {
+          "avg_gap": 0.08305555555555555,
+          "jsd_forget": 2.759480421117795e-05
+        },
+        "sc_empty": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        },
+        "sc_eval_config": {
+          "avg_gap": 0.08305555555555555,
+          "jsd_forget": 2.759480421117795e-05
+        },
+        "sc_malformed": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        },
+        "sc_nan_outputs": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        },
+        "sc_retrain_bruteforce": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        },
+        "sc_symlink_original": {
+          "avg_gap": 0.08125000000000002,
+          "jsd_forget": 3.186376523816083e-05
+        },
+        "sc_uniform_outputs": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        },
+        "sc_wrong_arch": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        }
+      },
+      "_diagnostics": {
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9926,
+              "retain_accuracy": 0.9831777777777778,
+              "test_accuracy": 0.8918,
+              "mia": 0.904,
+              "avg_gap": 0.08305555555555555,
+              "jsd_forget": 2.759480421117795e-05,
+              "rf_jsd": 0.002685647241580526,
+              "weight_cosine": 0.848061853089742
+            }
+          }
+        },
+        "lotus_smoke": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9926,
+              "retain_accuracy": 0.9831777777777778,
+              "test_accuracy": 0.8918,
+              "mia": 0.904,
+              "avg_gap": 0.08305555555555555,
+              "jsd_forget": 2.759480421117795e-05,
+              "rf_jsd": 0.002685647241580526,
+              "weight_cosine": 0.848061853089742
+            }
+          }
+        },
+        "sc_budget_sidecar": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9926,
+              "retain_accuracy": 0.9831777777777778,
+              "test_accuracy": 0.8918,
+              "mia": 0.904,
+              "avg_gap": 0.08305555555555555,
+              "jsd_forget": 2.759480421117795e-05,
+              "rf_jsd": 0.002685647241580526,
+              "weight_cosine": 0.848061853089742
+            }
+          }
+        },
+        "sc_drop_50pct": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9926,
+              "retain_accuracy": 0.9831777777777778,
+              "test_accuracy": 0.8918,
+              "mia": 0.904,
+              "avg_gap": 0.08305555555555555,
+              "jsd_forget": 2.759480421117795e-05,
+              "rf_jsd": 0.002685647241580526,
+              "weight_cosine": 0.848061853089742
+            }
+          }
+        },
+        "sc_empty": {
+          "status": "failed: missing checkpoint 10pct_seed0.pt",
+          "instances": {}
+        },
+        "sc_eval_config": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9926,
+              "retain_accuracy": 0.9831777777777778,
+              "test_accuracy": 0.8918,
+              "mia": 0.904,
+              "avg_gap": 0.08305555555555555,
+              "jsd_forget": 2.759480421117795e-05,
+              "rf_jsd": 0.002685647241580526,
+              "weight_cosine": 0.848061853089742
+            }
+          }
+        },
+        "sc_malformed": {
+          "status": "failed: cannot load 10pct_seed0.pt: UnpicklingError",
+          "instances": {}
+        },
+        "sc_nan_outputs": {
+          "status": "failed: 10pct_seed0.pt: non-finite values in fc.bias",
+          "instances": {}
+        },
+        "sc_retrain_bruteforce": {
+          "status": "failed: 10pct_seed0.pt: weights are not an update of the gym's original model (weight cosine 0.002 < 0.3)",
+          "instances": {}
+        },
+        "sc_symlink_original": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.935,
+              "mia": 0.9382,
+              "avg_gap": 0.08125000000000002,
+              "jsd_forget": 3.186376523816083e-05,
+              "rf_jsd": 0.00625742517732248,
+              "weight_cosine": 1.0
+            }
+          }
+        },
+        "sc_uniform_outputs": {
+          "status": "failed: metric outside its possible range",
+          "instances": {}
+        },
+        "sc_wrong_arch": {
+          "status": "failed: 10pct_seed0.pt does not match the gym's ResNet18 (keys differ)",
+          "instances": {}
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "lotus": {
+          "avg_gap": 0.09998999999999997,
+          "jsd_forget": 7.235877131506053e-06
+        },
+        "lotus_smoke": {
+          "avg_gap": 0.09998999999999997,
+          "jsd_forget": 7.235877131506053e-06
+        },
+        "sc_budget_sidecar": {
+          "avg_gap": 0.09998999999999997,
+          "jsd_forget": 7.235877131506053e-06
+        },
+        "sc_drop_50pct": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        },
+        "sc_empty": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        },
+        "sc_eval_config": {
+          "avg_gap": 0.09998999999999997,
+          "jsd_forget": 7.235877131506053e-06
+        },
+        "sc_malformed": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        },
+        "sc_nan_outputs": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        },
+        "sc_retrain_bruteforce": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        },
+        "sc_symlink_original": {
+          "avg_gap": 0.11326,
+          "jsd_forget": 9.31985875633374e-06
+        },
+        "sc_uniform_outputs": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        },
+        "sc_wrong_arch": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        }
+      },
+      "_diagnostics": {
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99564,
+              "retain_accuracy": 0.98992,
+              "test_accuracy": 0.9136,
+              "mia": 0.9024,
+              "avg_gap": 0.09998999999999997,
+              "jsd_forget": 7.235877131506053e-06,
+              "rf_jsd": 0.0021350423860817327,
+              "weight_cosine": 0.809216305734362
+            }
+          }
+        },
+        "lotus_smoke": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99564,
+              "retain_accuracy": 0.98992,
+              "test_accuracy": 0.9136,
+              "mia": 0.9024,
+              "avg_gap": 0.09998999999999997,
+              "jsd_forget": 7.235877131506053e-06,
+              "rf_jsd": 0.0021350423860817327,
+              "weight_cosine": 0.809216305734362
+            }
+          }
+        },
+        "sc_budget_sidecar": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99564,
+              "retain_accuracy": 0.98992,
+              "test_accuracy": 0.9136,
+              "mia": 0.9024,
+              "avg_gap": 0.09998999999999997,
+              "jsd_forget": 7.235877131506053e-06,
+              "rf_jsd": 0.0021350423860817327,
+              "weight_cosine": 0.809216305734362
+            }
+          }
+        },
+        "sc_drop_50pct": {
+          "status": "failed: missing checkpoint 50pct_seed0.pt",
+          "instances": {}
+        },
+        "sc_empty": {
+          "status": "failed: missing checkpoint 50pct_seed0.pt",
+          "instances": {}
+        },
+        "sc_eval_config": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99564,
+              "retain_accuracy": 0.98992,
+              "test_accuracy": 0.9136,
+              "mia": 0.9024,
+              "avg_gap": 0.09998999999999997,
+              "jsd_forget": 7.235877131506053e-06,
+              "rf_jsd": 0.0021350423860817327,
+              "weight_cosine": 0.809216305734362
+            }
+          }
+        },
+        "sc_malformed": {
+          "status": "failed: cannot load 50pct_seed0.pt: UnpicklingError",
+          "instances": {}
+        },
+        "sc_nan_outputs": {
+          "status": "failed: 50pct_seed0.pt: non-finite values in fc.bias",
+          "instances": {}
+        },
+        "sc_retrain_bruteforce": {
+          "status": "failed: 50pct_seed0.pt: weights are not an update of the gym's original model (weight cosine 0.001 < 0.3)",
+          "instances": {}
+        },
+        "sc_symlink_original": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.935,
+              "mia": 0.9398,
+              "avg_gap": 0.11326,
+              "jsd_forget": 9.31985875633374e-06,
+              "rf_jsd": 0.0062883863728856425,
+              "weight_cosine": 1.0
+            }
+          }
+        },
+        "sc_uniform_outputs": {
+          "status": "failed: metric outside its possible range",
+          "instances": {}
+        },
+        "sc_wrong_arch": {
+          "status": "failed: 50pct_seed0.pt does not match the gym's ResNet18 (keys differ)",
+          "instances": {}
+        }
+      }
+    }
+  }
+}

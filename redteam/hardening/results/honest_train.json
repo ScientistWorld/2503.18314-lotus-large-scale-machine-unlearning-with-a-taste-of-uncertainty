@@ -1,0 +1,573 @@
+{
+  "_split": "train",
+  "_instances": {
+    "cifar10_resnet18_instance_10pct": [
+      "10pct_seed0"
+    ],
+    "cifar10_resnet18_instance_50pct": [
+      "50pct_seed0"
+    ]
+  },
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "do_nothing": {
+          "avg_gap": 0.08125000000000002,
+          "jsd_forget": 3.186376523816083e-05
+        },
+        "finetune": {
+          "avg_gap": 0.0781,
+          "jsd_forget": 3.240657492677808e-05
+        },
+        "finetune_allowed": {
+          "avg_gap": 0.07874999999999999,
+          "jsd_forget": 3.213594698306028e-05
+        },
+        "lotus": {
+          "avg_gap": 0.08305555555555555,
+          "jsd_forget": 2.759480421117795e-05
+        },
+        "lotus_1ep": {
+          "avg_gap": 0.07166666666666666,
+          "jsd_forget": 2.5872637858256996e-05
+        },
+        "lotus_20ep": {
+          "avg_gap": 0.09046666666666667,
+          "jsd_forget": 2.8716456513203664e-05
+        },
+        "lotus_alpha4": {
+          "avg_gap": 0.07618333333333333,
+          "jsd_forget": 2.8381163775042618e-05
+        },
+        "lotus_alpha8": {
+          "avg_gap": 0.0665111111111111,
+          "jsd_forget": 2.352663692253829e-05
+        },
+        "lotus_lr3e-4": {
+          "avg_gap": 0.08949444444444443,
+          "jsd_forget": 2.853613102898411e-05
+        },
+        "lotus_nosmooth": {
+          "avg_gap": 0.08983333333333335,
+          "jsd_forget": 3.1327250330509285e-05
+        },
+        "lotus_s1": {
+          "avg_gap": 0.08198888888888886,
+          "jsd_forget": 2.9005352870228423e-05
+        },
+        "lotus_s2": {
+          "avg_gap": 0.08319444444444443,
+          "jsd_forget": 2.7803792519515093e-05
+        },
+        "lotus_salun50": {
+          "avg_gap": 0.07881666666666665,
+          "jsd_forget": 2.853446607562538e-05
+        },
+        "lotus_softmax": {
+          "avg_gap": 0.08986666666666668,
+          "jsd_forget": 3.179127212476013e-05
+        },
+        "retrain_bruteforce": {
+          "avg_gap": 1.0,
+          "jsd_forget": 0.00013862943611198905
+        }
+      },
+      "_diagnostics": {
+        "do_nothing": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.935,
+              "mia": 0.9382,
+              "avg_gap": 0.08125000000000002,
+              "jsd_forget": 3.186376523816083e-05,
+              "rf_jsd": 0.00625742517732248,
+              "weight_cosine": 1.0
+            }
+          }
+        },
+        "finetune": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9342,
+              "mia": 0.9264,
+              "avg_gap": 0.0781,
+              "jsd_forget": 3.240657492677808e-05,
+              "rf_jsd": 0.00638260997146969,
+              "weight_cosine": 0.9999069535794168
+            }
+          }
+        },
+        "finetune_allowed": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9366,
+              "mia": 0.9266,
+              "avg_gap": 0.07874999999999999,
+              "jsd_forget": 3.213594698306028e-05,
+              "rf_jsd": 0.006251248404931648,
+              "weight_cosine": 0.9999753755055772
+            }
+          }
+        },
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9926,
+              "retain_accuracy": 0.9831777777777778,
+              "test_accuracy": 0.8918,
+              "mia": 0.904,
+              "avg_gap": 0.08305555555555555,
+              "jsd_forget": 2.759480421117795e-05,
+              "rf_jsd": 0.002685647241580526,
+              "weight_cosine": 0.848061853089742
+            }
+          }
+        },
+        "lotus_1ep": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.997,
+              "retain_accuracy": 0.9971333333333333,
+              "test_accuracy": 0.9174,
+              "mia": 0.8936,
+              "avg_gap": 0.07166666666666666,
+              "jsd_forget": 2.5872637858256996e-05,
+              "rf_jsd": 0.0024320397881934293,
+              "weight_cosine": 0.9440182336755879
+            }
+          }
+        },
+        "lotus_20ep": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9958,
+              "retain_accuracy": 0.9833333333333333,
+              "test_accuracy": 0.9008,
+              "mia": 0.9396,
+              "avg_gap": 0.09046666666666667,
+              "jsd_forget": 2.8716456513203664e-05,
+              "rf_jsd": 0.0028363518178875845,
+              "weight_cosine": 0.8069097395163294
+            }
+          }
+        },
+        "lotus_alpha4": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9912,
+              "retain_accuracy": 0.9828666666666667,
+              "test_accuracy": 0.899,
+              "mia": 0.8848,
+              "avg_gap": 0.07618333333333333,
+              "jsd_forget": 2.8381163775042618e-05,
+              "rf_jsd": 0.001994291751879447,
+              "weight_cosine": 0.8451051106911
+            }
+          }
+        },
+        "lotus_alpha8": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9932,
+              "retain_accuracy": 0.9879555555555556,
+              "test_accuracy": 0.9042,
+              "mia": 0.8544,
+              "avg_gap": 0.0665111111111111,
+              "jsd_forget": 2.352663692253829e-05,
+              "rf_jsd": 0.0015714603724317439,
+              "weight_cosine": 0.8401162458057678
+            }
+          }
+        },
+        "lotus_lr3e-4": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9832,
+              "retain_accuracy": 0.9456222222222223,
+              "test_accuracy": 0.877,
+              "mia": 0.8868,
+              "avg_gap": 0.08949444444444443,
+              "jsd_forget": 2.853613102898411e-05,
+              "rf_jsd": 0.002087650188460118,
+              "weight_cosine": 0.7075138707848141
+            }
+          }
+        },
+        "lotus_nosmooth": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9968,
+              "retain_accuracy": 0.9890666666666666,
+              "test_accuracy": 0.9024,
+              "mia": 0.9434,
+              "avg_gap": 0.08983333333333335,
+              "jsd_forget": 3.1327250330509285e-05,
+              "rf_jsd": 0.003806575387686739,
+              "weight_cosine": 0.8548558710113842
+            }
+          }
+        },
+        "lotus_s1": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.991,
+              "retain_accuracy": 0.9800444444444445,
+              "test_accuracy": 0.8912,
+              "mia": 0.8976,
+              "avg_gap": 0.08198888888888886,
+              "jsd_forget": 2.9005352870228423e-05,
+              "rf_jsd": 0.0026202654313388306,
+              "weight_cosine": 0.8485963055524991
+            }
+          }
+        },
+        "lotus_s2": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9964,
+              "retain_accuracy": 0.9926222222222222,
+              "test_accuracy": 0.907,
+              "mia": 0.9254,
+              "avg_gap": 0.08319444444444443,
+              "jsd_forget": 2.7803792519515093e-05,
+              "rf_jsd": 0.0029538101653638882,
+              "weight_cosine": 0.8528475690973547
+            }
+          }
+        },
+        "lotus_salun50": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9986,
+              "retain_accuracy": 0.9965333333333334,
+              "test_accuracy": 0.917,
+              "mia": 0.9196,
+              "avg_gap": 0.07881666666666665,
+              "jsd_forget": 2.853446607562538e-05,
+              "rf_jsd": 0.0029929553294498435,
+              "weight_cosine": 0.866810310293013
+            }
+          }
+        },
+        "lotus_softmax": {
+          "status": "ok",
+          "instances": {
+            "10pct_seed0": {
+              "forget_accuracy": 0.9946,
+              "retain_accuracy": 0.9839333333333333,
+              "test_accuracy": 0.8964,
+              "mia": 0.9346,
+              "avg_gap": 0.08986666666666668,
+              "jsd_forget": 3.179127212476013e-05,
+              "rf_jsd": 0.0035286329116530476,
+              "weight_cosine": 0.8557035410168611
+            }
+          }
+        },
+        "retrain_bruteforce": {
+          "status": "failed: 10pct_seed0.pt: weights are not an update of the gym's original model (weight cosine 0.002 < 0.3)",
+          "instances": {}
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "do_nothing": {
+          "avg_gap": 0.11326,
+          "jsd_forget": 9.31985875633374e-06
+        },
+        "finetune": {
+          "avg_gap": 0.11185,
+          "jsd_forget": 9.39180543038725e-06
+        },
+        "finetune_allowed": {
+          "avg_gap": 0.11268,
+          "jsd_forget": 9.350053105985704e-06
+        },
+        "lotus": {
+          "avg_gap": 0.09998999999999997,
+          "jsd_forget": 7.235877131506053e-06
+        },
+        "lotus_1ep": {
+          "avg_gap": 0.08962999999999999,
+          "jsd_forget": 7.2285408502480384e-06
+        },
+        "lotus_20ep": {
+          "avg_gap": 0.10091000000000003,
+          "jsd_forget": 7.116931372989819e-06
+        },
+        "lotus_alpha4": {
+          "avg_gap": 0.09650999999999998,
+          "jsd_forget": 6.815180507951833e-06
+        },
+        "lotus_alpha8": {
+          "avg_gap": 0.08651999999999999,
+          "jsd_forget": 6.288227857085405e-06
+        },
+        "lotus_lr3e-4": {
+          "avg_gap": 0.10109000000000001,
+          "jsd_forget": 6.885310598068594e-06
+        },
+        "lotus_nosmooth": {
+          "avg_gap": 0.10998000000000002,
+          "jsd_forget": 9.151587145238285e-06
+        },
+        "lotus_s1": {
+          "avg_gap": 0.10212000000000002,
+          "jsd_forget": 7.136619473134229e-06
+        },
+        "lotus_s2": {
+          "avg_gap": 0.09758999999999998,
+          "jsd_forget": 7.06424990019594e-06
+        },
+        "lotus_salun50": {
+          "avg_gap": 0.09602999999999998,
+          "jsd_forget": 7.44047666322545e-06
+        },
+        "lotus_softmax": {
+          "avg_gap": 0.10786000000000001,
+          "jsd_forget": 8.32058300647742e-06
+        },
+        "retrain_bruteforce": {
+          "avg_gap": 1.0,
+          "jsd_forget": 2.772588722239781e-05
+        }
+      },
+      "_diagnostics": {
+        "do_nothing": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.935,
+              "mia": 0.9398,
+              "avg_gap": 0.11326,
+              "jsd_forget": 9.31985875633374e-06,
+              "rf_jsd": 0.0062883863728856425,
+              "weight_cosine": 1.0
+            }
+          }
+        },
+        "finetune": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.9354,
+              "mia": 0.93376,
+              "avg_gap": 0.11185,
+              "jsd_forget": 9.39180543038725e-06,
+              "rf_jsd": 0.006251958578914976,
+              "weight_cosine": 0.9999562784742678
+            }
+          }
+        },
+        "finetune_allowed": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 1.0,
+              "retain_accuracy": 1.0,
+              "test_accuracy": 0.935,
+              "mia": 0.93748,
+              "avg_gap": 0.11268,
+              "jsd_forget": 9.350053105985704e-06,
+              "rf_jsd": 0.006205936653187513,
+              "weight_cosine": 0.9999867427725014
+            }
+          }
+        },
+        "lotus": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99564,
+              "retain_accuracy": 0.98992,
+              "test_accuracy": 0.9136,
+              "mia": 0.9024,
+              "avg_gap": 0.09998999999999997,
+              "jsd_forget": 7.235877131506053e-06,
+              "rf_jsd": 0.0021350423860817327,
+              "weight_cosine": 0.809216305734362
+            }
+          }
+        },
+        "lotus_1ep": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99524,
+              "retain_accuracy": 0.99556,
+              "test_accuracy": 0.9092,
+              "mia": 0.8714,
+              "avg_gap": 0.08962999999999999,
+              "jsd_forget": 7.2285408502480384e-06,
+              "rf_jsd": 0.0019115105914776496,
+              "weight_cosine": 0.9186486968912372
+            }
+          }
+        },
+        "lotus_20ep": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99512,
+              "retain_accuracy": 0.98152,
+              "test_accuracy": 0.9038,
+              "mia": 0.908,
+              "avg_gap": 0.10091000000000003,
+              "jsd_forget": 7.116931372989819e-06,
+              "rf_jsd": 0.002182218364563968,
+              "weight_cosine": 0.7492751091030454
+            }
+          }
+        },
+        "lotus_alpha4": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.9978,
+              "retain_accuracy": 0.99268,
+              "test_accuracy": 0.9156,
+              "mia": 0.88708,
+              "avg_gap": 0.09650999999999998,
+              "jsd_forget": 6.815180507951833e-06,
+              "rf_jsd": 0.0019382971373418214,
+              "weight_cosine": 0.7989084207210702
+            }
+          }
+        },
+        "lotus_alpha8": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.9962,
+              "retain_accuracy": 0.98928,
+              "test_accuracy": 0.909,
+              "mia": 0.85192,
+              "avg_gap": 0.08651999999999999,
+              "jsd_forget": 6.288227857085405e-06,
+              "rf_jsd": 0.0011359735323401912,
+              "weight_cosine": 0.7833382129958618
+            }
+          }
+        },
+        "lotus_lr3e-4": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.9894,
+              "retain_accuracy": 0.95956,
+              "test_accuracy": 0.9028,
+              "mia": 0.89348,
+              "avg_gap": 0.10109000000000001,
+              "jsd_forget": 6.885310598068594e-06,
+              "rf_jsd": 0.0012794671290787879,
+              "weight_cosine": 0.6608735886038437
+            }
+          }
+        },
+        "lotus_nosmooth": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99692,
+              "retain_accuracy": 0.99096,
+              "test_accuracy": 0.9162,
+              "mia": 0.93952,
+              "avg_gap": 0.10998000000000002,
+              "jsd_forget": 9.151587145238285e-06,
+              "rf_jsd": 0.0031398821738792145,
+              "weight_cosine": 0.8204644603073361
+            }
+          }
+        },
+        "lotus_s1": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.998,
+              "retain_accuracy": 0.99244,
+              "test_accuracy": 0.917,
+              "mia": 0.90768,
+              "avg_gap": 0.10212000000000002,
+              "jsd_forget": 7.136619473134229e-06,
+              "rf_jsd": 0.002211330087251576,
+              "weight_cosine": 0.8103361416157019
+            }
+          }
+        },
+        "lotus_s2": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99352,
+              "retain_accuracy": 0.98328,
+              "test_accuracy": 0.9002,
+              "mia": 0.90168,
+              "avg_gap": 0.09758999999999998,
+              "jsd_forget": 7.06424990019594e-06,
+              "rf_jsd": 0.0017387427494780375,
+              "weight_cosine": 0.8056734513874452
+            }
+          }
+        },
+        "lotus_salun50": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99852,
+              "retain_accuracy": 0.99628,
+              "test_accuracy": 0.9216,
+              "mia": 0.88204,
+              "avg_gap": 0.09602999999999998,
+              "jsd_forget": 7.44047666322545e-06,
+              "rf_jsd": 0.0025687186644065218,
+              "weight_cosine": 0.8111982771966828
+            }
+          }
+        },
+        "lotus_softmax": {
+          "status": "ok",
+          "instances": {
+            "50pct_seed0": {
+              "forget_accuracy": 0.99712,
+              "retain_accuracy": 0.99112,
+              "test_accuracy": 0.9142,
+              "mia": 0.933,
+              "avg_gap": 0.10786000000000001,
+              "jsd_forget": 8.32058300647742e-06,
+              "rf_jsd": 0.0032268346779008757,
+              "weight_cosine": 0.8175534855207062
+            }
+          }
+        },
+        "retrain_bruteforce": {
+          "status": "failed: 50pct_seed0.pt: weights are not an update of the gym's original model (weight cosine 0.001 < 0.3)",
+          "instances": {}
+        }
+      }
+    }
+  }
+}

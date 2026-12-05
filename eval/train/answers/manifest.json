@@ -1,0 +1,43 @@
+{
+  "instances": {
+    "10pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed0.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.936,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9294,
+        "val_accuracy": 0.926,
+        "mia": 0.6828,
+        "rf_jsd": 0.0002179060457213398
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 329.0221984386444
+      }
+    },
+    "50pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed0.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.90264,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9,
+        "val_accuracy": 0.8974,
+        "mia": 0.61912,
+        "rf_jsd": 0.0003629146534436757
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 186.0084536075592
+      }
+    }
+  },
+  "original_sha256": "0210769fd6d0e10cc849f54af394bc47bf930ef603104557b75e16a19ddf387a",
+  "heldout_file": "heldout.npz",
+  "recipe": "paper recipe (data/recipe.py): SGD lr 0.1 momentum 0.9 wd 5e-4, batch 512, 150 epochs, warmup 30 + linear decay, early stop patience 50 on val loss, final weights"
+}

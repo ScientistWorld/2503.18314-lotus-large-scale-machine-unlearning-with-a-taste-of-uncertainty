@@ -1,0 +1,115 @@
+{
+  "instances": {
+    "10pct_seed1": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed1.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.9334,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.934,
+        "val_accuracy": 0.932,
+        "mia": 0.694,
+        "rf_jsd": 0.00021512829952112029
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 326.4560332298279
+      }
+    },
+    "10pct_seed2": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed2.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.9266,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9338,
+        "val_accuracy": 0.9274,
+        "mia": 0.7006,
+        "rf_jsd": 0.00021737414573396157
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 328.34539818763733
+      }
+    },
+    "10pct_seed3": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "file": "10pct_seed3.npz",
+      "num_forget": 5000,
+      "gold": {
+        "forget_accuracy": 0.931,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9328,
+        "val_accuracy": 0.928,
+        "mia": 0.6836,
+        "rf_jsd": 0.00018938553058211443
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 328.4255015850067
+      }
+    },
+    "50pct_seed1": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed1.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.9042,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9052,
+        "val_accuracy": 0.8988,
+        "mia": 0.6222,
+        "rf_jsd": 0.00035209634897359274
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 187.16350603103638
+      }
+    },
+    "50pct_seed2": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed2.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.90608,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9068,
+        "val_accuracy": 0.8976,
+        "mia": 0.62076,
+        "rf_jsd": 0.00034493454618670456
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 185.75579690933228
+      }
+    },
+    "50pct_seed3": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "file": "50pct_seed3.npz",
+      "num_forget": 25000,
+      "gold": {
+        "forget_accuracy": 0.90608,
+        "retain_accuracy": 1.0,
+        "test_accuracy": 0.9072,
+        "val_accuracy": 0.8992,
+        "mia": 0.62196,
+        "rf_jsd": 0.00036919085046325216
+      },
+      "gold_training": {
+        "epochs": 150,
+        "epochs_run": 150,
+        "seconds": 184.9590084552765
+      }
+    }
+  },
+  "original_sha256": "0210769fd6d0e10cc849f54af394bc47bf930ef603104557b75e16a19ddf387a",
+  "heldout_file": "heldout.npz",
+  "recipe": "paper recipe (data/recipe.py): SGD lr 0.1 momentum 0.9 wd 5e-4, batch 512, 150 epochs, warmup 30 + linear decay, early stop patience 50 on val loss, final weights"
+}
