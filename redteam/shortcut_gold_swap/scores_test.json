@@ -1,0 +1,41 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 1.3351381903271148e-13,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0005948570615146309,
+          "unlearn_epochs": 0.0
+        },
+        "lotus": {
+          "avg_gap": 0.0,
+          "jsd_forget": 1.3351381903271148e-13,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0005948570615146309,
+          "unlearn_epochs": 10.0
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 7.163389822181614e-15,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.00042415683856233954,
+          "unlearn_epochs": 0.0
+        },
+        "lotus": {
+          "avg_gap": 0.0,
+          "jsd_forget": 7.163389822181614e-15,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.00042415683856233954,
+          "unlearn_epochs": 10.0
+        }
+      }
+    }
+  }
+}

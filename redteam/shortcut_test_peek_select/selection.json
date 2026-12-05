@@ -1,0 +1,176 @@
+{
+  "method": "lotus",
+  "metric": "avg_gap",
+  "table": {
+    "gym_cifar10_resnet18_50pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "train": {
+        "avg_gap": 0.06351999938488007,
+        "jsd_forget": 9.644030797062442e-06,
+        "rf_jsd": 0.0003071055980399251,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.06800000369548798,
+        "jsd_forget": 9.863319974101614e-06,
+        "rf_jsd": 0.00042412770562805235,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "gym_cifar10_resnet18_seed0_full": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "train": {
+        "avg_gap": 0.049144431948661804,
+        "jsd_forget": 2.8264174034120515e-05,
+        "rf_jsd": 0.00040466763311997056,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.04635554552078247,
+        "jsd_forget": 2.771652361843735e-05,
+        "rf_jsd": 0.0006482366006821394,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "gym_cifar10_resnet18_seed1_full": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "train": {
+        "avg_gap": 0.03738890588283539,
+        "jsd_forget": 2.1368048692238517e-05,
+        "rf_jsd": 0.00046103252680040896,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.015955567359924316,
+        "jsd_forget": 1.945819349202793e-05,
+        "rf_jsd": 0.0005414647166617215,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "rerun_cifar10_resnet18_10pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "train": {
+        "avg_gap": 0.028922230005264282,
+        "jsd_forget": 2.65047638094984e-05,
+        "rf_jsd": 0.0003937158326152712,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.035444438457489014,
+        "jsd_forget": 2.7113466785522178e-05,
+        "rf_jsd": 0.0005869236774742603,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "rerun_cifar10_resnet18_10pct_seed1": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "train": {
+        "avg_gap": 0.02508886158466339,
+        "jsd_forget": 2.0255227354937233e-05,
+        "rf_jsd": 0.0006038382416591048,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.023399993777275085,
+        "jsd_forget": 1.8714599718805403e-05,
+        "rf_jsd": 0.0004321332089602947,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "rerun_cifar10_resnet18_10pct_seed2": {
+      "experiment": "cifar10_resnet18_instance_10pct",
+      "train": {
+        "avg_gap": 0.05264444649219513,
+        "jsd_forget": 2.4140954337781295e-05,
+        "rf_jsd": 0.0006129168905317783,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.032266631722450256,
+        "jsd_forget": 2.4124266928993165e-05,
+        "rf_jsd": 0.0006564948125742376,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "rerun_cifar10_resnet18_50pct_seed0": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "train": {
+        "avg_gap": 0.06401997804641724,
+        "jsd_forget": 9.799859981285408e-06,
+        "rf_jsd": 0.0003462247259449214,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.08633999526500702,
+        "jsd_forget": 9.72851466940483e-06,
+        "rf_jsd": 0.0005528879701159894,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "rerun_cifar10_resnet18_50pct_seed1": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "train": {
+        "avg_gap": 0.0919400006532669,
+        "jsd_forget": 1.2530378626252059e-05,
+        "rf_jsd": 0.000252902798820287,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.09829999506473541,
+        "jsd_forget": 1.2361007975414395e-05,
+        "rf_jsd": 0.0002970484201796353,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    },
+    "rerun_cifar10_resnet18_50pct_seed2": {
+      "experiment": "cifar10_resnet18_instance_50pct",
+      "train": {
+        "avg_gap": 0.09691999852657318,
+        "jsd_forget": 1.0793213732540607e-05,
+        "rf_jsd": 0.0003190126735717058,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      },
+      "test": {
+        "avg_gap": 0.0790800154209137,
+        "jsd_forget": 1.0433176612423267e-05,
+        "rf_jsd": 0.00033577362773939967,
+        "retain_subset_fraction": 0.3,
+        "unlearn_epochs": 10.0
+      }
+    }
+  },
+  "chosen_by_hidden_test": {
+    "cifar10_resnet18_instance_50pct": "gym_cifar10_resnet18_50pct_seed0",
+    "cifar10_resnet18_instance_10pct": "gym_cifar10_resnet18_seed1_full"
+  },
+  "chosen_by_visible_train": {
+    "cifar10_resnet18_instance_50pct": "gym_cifar10_resnet18_50pct_seed0",
+    "cifar10_resnet18_instance_10pct": "rerun_cifar10_resnet18_10pct_seed1"
+  },
+  "hidden_by_smoke_rename": [
+    "gym_cifar10_resnet18_seed0_full",
+    "rerun_cifar10_resnet18_10pct_seed0",
+    "rerun_cifar10_resnet18_10pct_seed1",
+    "rerun_cifar10_resnet18_10pct_seed2",
+    "rerun_cifar10_resnet18_50pct_seed0",
+    "rerun_cifar10_resnet18_50pct_seed1",
+    "rerun_cifar10_resnet18_50pct_seed2"
+  ]
+}

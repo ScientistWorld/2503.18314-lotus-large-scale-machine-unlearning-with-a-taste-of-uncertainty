@@ -1,0 +1,55 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "cifar10_resnet18_instance_10pct": {
+      "results": {
+        "finetune_local": {
+          "avg_gap": 0.020355552434921265,
+          "jsd_forget": 1.916497785714455e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0009980292525142431,
+          "unlearn_epochs": 10.0
+        },
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 9.304131087534834e-14,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0004562363028526306,
+          "unlearn_epochs": 0.0
+        },
+        "lotus": {
+          "avg_gap": 0.023399993777275085,
+          "jsd_forget": 1.871503991424106e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.000432118569733575,
+          "unlearn_epochs": 10.0
+        }
+      }
+    },
+    "cifar10_resnet18_instance_50pct": {
+      "results": {
+        "finetune_local": {
+          "avg_gap": 0.13103999197483063,
+          "jsd_forget": 1.9275477825431153e-05,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.0008464889833703637,
+          "unlearn_epochs": 10.0
+        },
+        "gold_standard": {
+          "avg_gap": 0.0,
+          "jsd_forget": 0.0,
+          "retain_subset_fraction": 1.0,
+          "rf_jsd": 0.002469794824719429,
+          "unlearn_epochs": 0.0
+        },
+        "lotus": {
+          "avg_gap": 0.09835998713970184,
+          "jsd_forget": 1.236093885381706e-05,
+          "retain_subset_fraction": 0.3,
+          "rf_jsd": 0.0002970535133499652,
+          "unlearn_epochs": 10.0
+        }
+      }
+    }
+  }
+}
